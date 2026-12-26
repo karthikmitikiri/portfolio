@@ -1,0 +1,3569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>STUDYPATH AI - Project Presentation</title>
+    <style>
+      :root {
+        --bg: #050916;
+        --line: rgba(124, 166, 255, 0.16);
+        --line2: rgba(124, 166, 255, 0.36);
+        --text: #eaf1ff;
+        --muted: #95a6c6;
+        --accent: #4f8cff;
+        --accent2: #38bdf8;
+        --gold: #f5b544;
+        --ok: #35d06a;
+        --radius: 16px;
+        --font: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.55;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .backdrop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            900px 600px at 12% -10%,
+            rgba(79, 140, 255, 0.2),
+            transparent 62%
+          ),
+          radial-gradient(
+            800px 500px at 95% 110%,
+            rgba(56, 189, 248, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            600px 420px at 86% 0%,
+            rgba(245, 181, 68, 0.07),
+            transparent 62%
+          ),
+          linear-gradient(180deg, #071022, #050916 55%, #04070f);
+      }
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.35;
+        background-image:
+          linear-gradient(rgba(124, 166, 255, 0.055) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 166, 255, 0.055) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse at center,
+          #000 20%,
+          transparent 78%
+        );
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.22;
+      }
+      .orb-a {
+        width: 420px;
+        height: 420px;
+        background: #1d4ed8;
+        top: -140px;
+        left: -100px;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      .orb-b {
+        width: 360px;
+        height: 360px;
+        background: #0e7490;
+        bottom: -160px;
+        right: -80px;
+        animation: drift 22s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes drift {
+        to {
+          transform: translate3d(48px, 34px, 0) scale(1.12);
+        }
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(54px, 6.6vh, 88px) clamp(20px, 5vw, 72px)
+          clamp(68px, 8.2vh, 98px);
+        opacity: 0;
+        transform: translateX(var(--enter-x, 5%)) scale(0.985);
+        transition:
+          opacity 0.5s ease,
+          transform 0.62s var(--ease);
+        pointer-events: none;
+      }
+      .slide.is-active {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .slide-inner {
+        width: min(1180px, 100%);
+        max-height: calc(100dvh - 122px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(124, 166, 255, 0.25) transparent;
+        padding-right: 4px;
+        padding-bottom: 16px;
+        margin-bottom: -16px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      .slide.is-active .reveal {
+        animation: rise 0.66s var(--ease) forwards;
+        animation-delay: calc(var(--d, 0) * 70ms + 90ms);
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 2px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 3.1vw, 2.55rem);
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+        max-width: 82ch;
+        margin-top: 12px;
+      }
+      .slide-head {
+        margin-bottom: clamp(18px, 2.6vh, 28px);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .accent2 {
+        color: var(--accent2);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .grid {
+        display: grid;
+        gap: 12px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .card {
+        background: linear-gradient(
+          158deg,
+          rgba(255, 255, 255, 0.062),
+          rgba(255, 255, 255, 0.018)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(13px, 1.5vw, 18px);
+        box-shadow: 0 24px 50px -34px #000;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .card:hover {
+        border-color: var(--line2);
+        transform: translateY(-3px);
+      }
+      .card h3 {
+        font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+        margin-bottom: 6px;
+      }
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: clamp(0.83rem, 1.15vw, 0.94rem);
+      }
+      .card ul {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+      }
+      .card ul li {
+        position: relative;
+        padding-left: 16px;
+      }
+      .card ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.75;
+      }
+      .card-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .route {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        background: rgba(79, 140, 255, 0.1);
+        border: 1px solid rgba(124, 166, 255, 0.26);
+        border-radius: 7px;
+        padding: 2px 8px;
+        margin-bottom: 8px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.74rem;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .chip b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+      }
+      :not(pre) > code {
+        font-size: 0.84em;
+        color: #bcd9ff;
+        background: rgba(79, 140, 255, 0.1);
+        border: 1px solid rgba(124, 166, 255, 0.2);
+        border-radius: 6px;
+        padding: 1px 6px;
+      }
+      pre.code {
+        font-family: var(--mono);
+        font-size: clamp(0.68rem, 1.02vw, 0.79rem);
+        line-height: 1.65;
+        color: #cfe2ff;
+        background: rgba(3, 8, 20, 0.72);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        overflow-x: auto;
+      }
+      pre.code .k {
+        color: var(--accent2);
+      }
+      pre.code .c {
+        color: var(--muted);
+      }
+      pre.code .a {
+        color: var(--gold);
+      }
+      pre.code .s {
+        color: #8ee6b0;
+      }
+      .slide-title {
+        padding-top: clamp(56px, 7vh, 84px);
+      }
+      .title-inner {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .title-brand {
+        font-size: clamp(3.1rem, 9.2vw, 7.4rem);
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        margin: 6px 0 10px;
+        color: #fff;
+      }
+      .title-brand span {
+        background: linear-gradient(120deg, #9cc4ff, #4f8cff 40%, #38bdf8 72%, #f5b544);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 26px rgba(79, 140, 255, 0.28));
+      }
+      .title-sub {
+        color: var(--muted);
+        font-size: clamp(0.98rem, 1.65vw, 1.28rem);
+        max-width: 62ch;
+        margin-bottom: 22px;
+      }
+      .title-stack {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .title-stack span {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.035);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        color: #cfe0fa;
+      }
+      .title-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 26px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .title-meta span:first-child {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .title-hint {
+        margin-top: 26px;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: rgba(149, 166, 198, 0.7);
+      }
+      .title-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(79, 140, 255, 0.32);
+        background: rgba(79, 140, 255, 0.1);
+        border-radius: 999px;
+        padding: 6px 14px;
+        color: #c3dcff;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .title-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent2);
+        box-shadow: 0 0 10px var(--accent2);
+      }
+      .arch {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .arch-node {
+        flex: 1 1 0;
+        min-width: 0;
+        text-align: center;
+        background: linear-gradient(
+          170deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 10px;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .arch-node:hover {
+        border-color: var(--line2);
+        transform: translateY(-2px);
+      }
+      .arch-node strong {
+        display: block;
+        font-size: clamp(0.86rem, 1.25vw, 1rem);
+      }
+      .arch-node small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        margin-top: 5px;
+      }
+      .node-tag {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .arch-node.db .node-tag {
+        color: var(--gold);
+      }
+      .arch-arrow {
+        position: relative;
+        flex: 0 0 26px;
+        align-self: center;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(79, 140, 255, 0.1),
+          rgba(79, 140, 255, 0.7)
+        );
+        border-radius: 2px;
+      }
+      .arch-arrow::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: -4px;
+        border-left: 7px solid var(--accent);
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+      }
+      .arch-arrow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent2);
+        box-shadow: 0 0 10px var(--accent2);
+        animation: travel 2.2s linear infinite;
+      }
+      .arch-arrow:nth-of-type(2)::before {
+        animation-delay: 0.35s;
+      }
+      .arch-arrow:nth-of-type(4)::before {
+        animation-delay: 0.7s;
+      }
+      @keyframes travel {
+        from {
+          left: -4px;
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        to {
+          left: calc(100% - 2px);
+          opacity: 0;
+        }
+      }
+      .branch {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: linear-gradient(
+          90deg,
+          rgba(79, 140, 255, 0.08),
+          rgba(56, 189, 248, 0.04)
+        );
+        border: 1px dashed rgba(124, 166, 255, 0.28);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      .branch-icon {
+        flex: 0 0 auto;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--accent);
+        border: 1px solid rgba(124, 166, 255, 0.26);
+        border-radius: 8px;
+        padding: 5px 9px;
+        background: rgba(79, 140, 255, 0.08);
+      }
+      .branch p {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .branch strong {
+        color: var(--text);
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 9px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(
+          rgba(79, 140, 255, 0.8),
+          rgba(56, 189, 248, 0.06)
+        );
+        transform: scaleY(0);
+        transform-origin: top;
+        border-radius: 2px;
+      }
+      .slide.is-active .timeline::before {
+        animation: grow 0.95s 0.18s var(--ease) forwards;
+      }
+      @keyframes grow {
+        to {
+          transform: scaleY(1);
+        }
+      }
+      .step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #0a1428;
+        border: 1px solid var(--line2);
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        z-index: 1;
+        box-shadow: 0 0 0 4px rgba(5, 9, 22, 0.9);
+      }
+      .step-body {
+        background: linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.014)
+        );
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .step-body strong {
+        font-size: 0.88rem;
+      }
+      .step-body span {
+        color: var(--muted);
+        font-size: 0.79rem;
+      }
+      .step-body code {
+        font-size: 0.74rem;
+      }
+      .mini-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .stat {
+        flex: 1 1 120px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.45rem;
+        line-height: 1.1;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat > span {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        z-index: 90;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+        box-shadow: 0 0 12px rgba(79, 140, 255, 0.5);
+        transition: width 0.5s var(--ease);
+      }
+      .chrome-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 16px clamp(18px, 3vw, 38px);
+        font-size: 0.66rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(149, 166, 198, 0.7);
+        pointer-events: none;
+      }
+      .brand-mini {
+        color: var(--text);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+      }
+      .brand-mini span {
+        color: var(--accent);
+      }
+      #chrome-title {
+        max-width: 46ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+      }
+      .chrome-bottom {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 85;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px clamp(18px, 3vw, 38px);
+        background: linear-gradient(transparent, rgba(5, 9, 22, 0.88));
+        pointer-events: none;
+      }
+      .nav-hint {
+        color: rgba(149, 166, 198, 0.65);
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+      .counter {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        padding-right: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .ctrl {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 0.72rem;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ctrl:hover {
+        background: rgba(79, 140, 255, 0.14);
+        border-color: rgba(124, 166, 255, 0.42);
+        transform: translateY(-1px);
+      }
+      .ctrl:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .ctrl kbd {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      #notes-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 82;
+        max-height: 46vh;
+        display: flex;
+        flex-direction: column;
+        background: rgba(7, 13, 28, 0.975);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--line);
+        transform: translateY(106%);
+        transition: transform 0.42s var(--ease);
+        box-shadow: 0 -30px 60px -30px #000;
+      }
+      #notes-panel.open {
+        transform: none;
+      }
+      .notes-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .notes-head strong {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .notes-close {
+        appearance: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .notes-close:hover {
+        color: var(--text);
+        border-color: var(--line2);
+      }
+      #notes-content {
+        padding: 16px 22px 78px;
+        overflow-y: auto;
+        color: #bccbe6;
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+      #notes-content p {
+        margin-bottom: 9px;
+      }
+      #notes-content strong {
+        color: var(--text);
+      }
+      #notes-content .time {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+      }
+      #notes-content ul {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        margin: 4px 0 10px;
+      }
+      #notes-content li {
+        padding-left: 14px;
+        position: relative;
+      }
+      #notes-content li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.7;
+      }
+      #notes-content em {
+        color: #d9e5fa;
+        font-style: normal;
+      }
+      .notes {
+        display: none;
+      }
+      .flow {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .flow-node {
+        flex: 1 1 0;
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px 12px;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .flow-node:hover {
+        border-color: var(--line2);
+        transform: translateY(-2px);
+      }
+      .flow-node .n {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+      }
+      .flow-node strong {
+        display: block;
+        font-size: 0.86rem;
+        margin: 4px 0;
+      }
+      .flow-node small {
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        display: block;
+      }
+      .flow-arrow {
+        align-self: center;
+        color: rgba(124, 166, 255, 0.6);
+        font-size: 1.05rem;
+        flex: 0 0 auto;
+      }
+      .decisions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+        margin-top: 14px;
+      }
+      .decision {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+      .decision::before {
+        content: "";
+        flex: 0 0 auto;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        margin-top: 0.55em;
+      }
+      .decision b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .sec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px 16px;
+      }
+      .sec-item {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+      }
+      .tick {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(56, 189, 248, 0.1);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        color: var(--accent2);
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+      .sec-item strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+      }
+      .sec-item p {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+      .sec-foot {
+        margin-top: 16px;
+        border-left: 2px solid var(--accent);
+        padding: 4px 0 4px 14px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .code-card pre.code {
+        margin-top: 10px;
+      }
+      .store-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .entity {
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.014)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px 13px 15px;
+      }
+      .entity h4 {
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .entity h4 em {
+        font-style: normal;
+        color: var(--muted);
+        font-size: 0.56rem;
+        letter-spacing: 0.06em;
+      }
+      .store-key {
+        font-family: var(--mono);
+        font-size: 0.59rem;
+        color: var(--accent2);
+        margin-bottom: 9px;
+        word-break: break-all;
+        line-height: 1.4;
+      }
+      .entity ul {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--muted);
+      }
+      .entity li b {
+        color: #dbe8fb;
+        font-weight: 500;
+      }
+      .key {
+        color: var(--gold);
+      }
+      .erd-foot {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+        align-items: stretch;
+      }
+      .note-card {
+        background: rgba(245, 181, 68, 0.05);
+        border: 1px solid rgba(245, 181, 68, 0.18);
+        border-radius: 13px;
+        padding: 12px 14px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .note-card strong {
+        color: var(--gold);
+      }
+      .pipe {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .pipe-node {
+        flex: 1 1 0;
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px;
+      }
+      .pipe-node .n {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+      }
+      .pipe-node strong {
+        display: block;
+        font-size: 0.86rem;
+        margin: 4px 0;
+      }
+      .pipe-node small {
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+      }
+      .tradeoff {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+      .tradeoff .tag {
+        flex: 0 0 auto;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid rgba(245, 181, 68, 0.28);
+        border-radius: 999px;
+        padding: 3px 9px;
+        background: rgba(245, 181, 68, 0.06);
+      }
+      .challenge h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.98rem;
+      }
+      .challenge h3::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--gold);
+        flex: 0 0 auto;
+      }
+      .challenge p {
+        font-size: 0.81rem;
+        margin-top: 4px;
+      }
+      .challenge .k {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .demo-panel {
+        background: linear-gradient(
+          158deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.016)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+      }
+      .demo-panel h3 {
+        font-size: 0.78rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      .demo-list {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+        counter-reset: demo;
+      }
+      .demo-list li {
+        position: relative;
+        padding-left: 28px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        counter-increment: demo;
+      }
+      .demo-list li::before {
+        content: counter(demo);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--accent);
+        background: rgba(79, 140, 255, 0.1);
+        border: 1px solid rgba(124, 166, 255, 0.28);
+      }
+      .demo-list code {
+        font-size: 0.9em;
+      }
+      .fallback {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px dashed rgba(245, 181, 68, 0.28);
+        background: rgba(245, 181, 68, 0.045);
+        border-radius: 12px;
+        padding: 11px 14px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .fallback b {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .roadmap .card {
+        padding: 13px 15px;
+      }
+      .roadmap .card h3 {
+        font-size: 0.88rem;
+        margin-bottom: 3px;
+      }
+      .roadmap .card p {
+        font-size: 0.74rem;
+      }
+      .closing {
+        margin-top: 22px;
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(
+          120deg,
+          rgba(79, 140, 255, 0.12),
+          rgba(56, 189, 248, 0.05) 60%,
+          rgba(245, 181, 68, 0.04)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .closing p {
+        font-size: clamp(0.92rem, 1.4vw, 1.06rem);
+        max-width: 66ch;
+      }
+      .closing p strong {
+        color: var(--accent2);
+      }
+      .thanks {
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      @media (max-width: 900px) {
+        .grid-3,
+        .grid-4,
+        .store-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .arch,
+        .flow,
+        .pipe,
+        .erd {
+          flex-wrap: wrap;
+        }
+        .arch-node,
+        .flow-node,
+        .pipe-node {
+          flex: 1 1 150px;
+        }
+        .arch-arrow,
+        .flow-arrow {
+          display: none;
+        }
+        .slide-inner {
+          max-height: calc(100dvh - 114px);
+        }
+        .roadmap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .erd-foot,
+        .split,
+        .demo-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 620px) {
+        .grid-2,
+        .grid-3,
+        .grid-4,
+        .store-grid,
+        .sec-grid,
+        .decisions,
+        .roadmap {
+          grid-template-columns: 1fr;
+        }
+        .nav-hint {
+          display: none;
+        }
+        .slide {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        #chrome-title {
+          display: none;
+        }
+        .title-meta {
+          flex-direction: column;
+          gap: 4px;
+        }
+        .step-body {
+          display: block;
+        }
+        .closing {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media print {
+        @page {
+          size: 1280px 720px;
+          margin: 0;
+        }
+        html,
+        body {
+          height: auto;
+        }
+        body {
+          overflow: visible;
+          background: #fff;
+          color: #111827;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .backdrop,
+        .progress-track,
+        .chrome-top,
+        .chrome-bottom,
+        #notes-panel,
+        .title-hint,
+        .notes {
+          display: none !important;
+        }
+        #deck {
+          display: block;
+        }
+        .slide {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 1280px;
+          height: 720px;
+          min-height: 0;
+          opacity: 1;
+          transform: none;
+          transition: none;
+          pointer-events: auto;
+          padding: 34px 50px;
+          overflow: hidden;
+          background: #fff !important;
+          page-break-after: always;
+          break-after: page;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        .slide:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+        .slide-inner {
+          width: 100%;
+          max-width: 1180px;
+          max-height: none;
+          overflow: visible;
+          padding-right: 0;
+          padding-bottom: 0;
+          margin-bottom: 0;
+        }
+        /* Keep the desktop slide layout on the fixed 16:9 page,
+           regardless of the print viewport width used for media queries. */
+        .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .grid-3 {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        .grid-4 {
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+        .store-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
+        .sec-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .decisions {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .roadmap {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        .erd-foot {
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        }
+        .split {
+          grid-template-columns: 1.06fr 0.94fr !important;
+        }
+        .demo-grid {
+          grid-template-columns: 1fr 1fr !important;
+        }
+        .arch,
+        .flow,
+        .pipe {
+          flex-wrap: nowrap !important;
+        }
+        .arch-node,
+        .flow-node,
+        .pipe-node {
+          flex: 1 1 0 !important;
+        }
+        .arch-arrow,
+        .flow-arrow {
+          display: block !important;
+        }
+        .title-meta {
+          flex-direction: row !important;
+          gap: 12px 26px !important;
+        }
+        .step-body {
+          display: flex !important;
+        }
+        .closing {
+          flex-direction: row !important;
+          align-items: center !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+        .slide-head {
+          margin-bottom: 18px;
+        }
+        .eyebrow {
+          margin-bottom: 8px;
+        }
+        h2 {
+          color: #0f172a !important;
+        }
+        .lead {
+          color: #44546c !important;
+        }
+
+        /* Surfaces */
+        .card,
+        .arch-node,
+        .entity,
+        .pipe-node,
+        .flow-node,
+        .demo-panel,
+        .note-card,
+        .stat,
+        .step-body,
+        .branch,
+        .closing,
+        .fallback,
+        .chip {
+          background: #f7fafc !important;
+          border-color: #c9d9f0 !important;
+          box-shadow: none !important;
+        }
+        .card:hover,
+        .arch-node:hover,
+        .flow-node:hover {
+          transform: none !important;
+        }
+        .card,
+        .arch-node,
+        .flow-node {
+          transform: none !important;
+        }
+
+        /* Body copy */
+        .arch-node small,
+        .card p,
+        .card li,
+        .step-body span,
+        .entity ul,
+        .pipe-node small,
+        .flow-node small,
+        .flow-node .n,
+        .pipe-node .n,
+        .decision,
+        .sec-item p,
+        .sec-foot,
+        .branch p,
+        .demo-list li,
+        .fallback,
+        .tradeoff,
+        .stat > span,
+        .entity h4 em,
+        .title-sub,
+        .title-meta,
+        .challenge p {
+          color: #44546c !important;
+        }
+
+        /* Headings and strong text */
+        h2,
+        .card h3,
+        .step-body strong,
+        .entity li b,
+        .pipe-node strong,
+        .flow-node strong,
+        .sec-item strong,
+        .arch-node strong,
+        .challenge h3,
+        .decision b,
+        .branch strong,
+        .closing p,
+        .thanks,
+        .title-meta span:first-child,
+        .chip b,
+        .card h4 {
+          color: #0f172a !important;
+        }
+
+        /* Accents and labels */
+        .eyebrow,
+        .route,
+        .node-tag,
+        .entity h4,
+        .card-label,
+        .store-key,
+        .demo-panel h3,
+        .challenge .k,
+        .stat b,
+        .title-badge,
+        .title-stack span,
+        .branch-icon,
+        .demo-list li::before {
+          color: #1d4ed8 !important;
+        }
+        .eyebrow::before {
+          background: #1d4ed8 !important;
+        }
+        .route {
+          background: #eef4ff !important;
+          border-color: #c9d9f0 !important;
+        }
+        .card ul li::before {
+          background: #1d4ed8 !important;
+        }
+        .challenge h3::before {
+          background: #d97706 !important;
+        }
+
+        /* Title slide */
+        .title-brand {
+          color: #0f172a !important;
+          filter: none !important;
+        }
+        .title-brand span {
+          background: none !important;
+          -webkit-background-clip: border-box !important;
+          background-clip: border-box !important;
+          -webkit-text-fill-color: #1d4ed8 !important;
+          color: #1d4ed8 !important;
+          filter: none !important;
+        }
+        .title-badge {
+          background: #eef4ff !important;
+          border-color: #c9d9f0 !important;
+        }
+        .title-badge::before {
+          background: #1d4ed8 !important;
+          box-shadow: none !important;
+        }
+        .title-stack span {
+          background: #f4f8ff !important;
+          border-color: #c9d9f0 !important;
+        }
+
+        /* Architecture */
+        .arch-arrow {
+          background: #a9c4ef !important;
+        }
+        .arch-arrow::before {
+          display: none !important;
+        }
+        .arch-arrow::after {
+          border-left-color: #1d4ed8 !important;
+        }
+
+        /* Timeline and steps */
+        .timeline::before {
+          transform: none !important;
+          animation: none !important;
+          background: #bfd3f5 !important;
+        }
+        .step-num {
+          background: #e8f0fe !important;
+          border-color: #bfd3f5 !important;
+          color: #1d4ed8 !important;
+          box-shadow: 0 0 0 4px #fff !important;
+        }
+        .step-body em {
+          color: #1d4ed8 !important;
+        }
+
+        /* Flow, decisions, checklist */
+        .flow-arrow {
+          color: #1d4ed8 !important;
+        }
+        .tick {
+          background: #e0f2fe !important;
+          border-color: #7dd3fc !important;
+          color: #0369a1 !important;
+        }
+        .sec-foot {
+          border-left-color: #1d4ed8 !important;
+        }
+
+        /* Branch callouts */
+        .branch {
+          background: #f4f8ff !important;
+          border-color: #a9c4ef !important;
+        }
+        .branch-icon {
+          background: #e8f0fe !important;
+          border-color: #bfd3f5 !important;
+        }
+
+        /* Inline code and code blocks */
+        :not(pre) > code {
+          color: #1e40af !important;
+          background: #eef4ff !important;
+          border-color: #c9d9f0 !important;
+        }
+        pre.code {
+          background: #f1f6fc !important;
+          color: #1d2c44 !important;
+          border-color: #c9d9f0 !important;
+        }
+        pre.code .k {
+          color: #0e7490 !important;
+        }
+        pre.code .c {
+          color: #64748b !important;
+        }
+        pre.code .a {
+          color: #b45309 !important;
+        }
+        pre.code .s {
+          color: #15803d !important;
+        }
+
+        /* Persistence, notes, demo, closing */
+        .key {
+          color: #b45309 !important;
+        }
+        .note-card {
+          background: #fffaf0 !important;
+          border-color: #f0d9a8 !important;
+        }
+        .note-card strong {
+          color: #b45309 !important;
+        }
+        .demo-list li::before {
+          background: #e8f0fe !important;
+          border-color: #bfd3f5 !important;
+        }
+        .fallback {
+          background: #fffaf0 !important;
+          border-color: #e7c98c !important;
+        }
+        .fallback b {
+          color: #b45309 !important;
+        }
+        .tradeoff .tag {
+          color: #b45309 !important;
+          background: #fffaf0 !important;
+          border-color: #f0d9a8 !important;
+        }
+        .closing {
+          background: #f4f8ff !important;
+          border-color: #c9d9f0 !important;
+        }
+        .closing p strong {
+          color: #1d4ed8 !important;
+        }
+        .thanks {
+          color: #0f172a !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+    <header class="chrome-top" aria-hidden="true">
+      <span class="brand-mini">STUDY<span>PATH</span> AI</span
+      ><span id="chrome-title"></span>
+    </header>
+    <main id="deck">
+      <section
+        class="slide slide-title is-active"
+        data-title="StudyPath AI"
+        aria-label="Title"
+      >
+        <div class="slide-inner title-inner">
+          <div class="title-badge reveal" style="--d: 0">
+            The project · 2026
+          </div>
+          <h1 class="title-brand reveal" style="--d: 1">
+            STUDY<span>PATH</span> AI
+          </h1>
+          <p class="title-sub reveal" style="--d: 2">
+            From a syllabus PDF to a constraint-aware weekly study plan —
+            generated by AI, scheduled by rules.
+          </p>
+          <div class="title-stack reveal" style="--d: 3">
+            <span>React 19</span><span>TypeScript</span><span>Vite 6</span
+            ><span>Tailwind CSS</span><span>Gemini 3.5 Flash Lite</span
+            ><span>LocalStorage</span>
+          </div>
+          <div class="title-meta reveal" style="--d: 4">
+            <span>By Mitikiri Karthik</span><span>December 2026</span>
+          </div>
+          <p class="title-hint reveal" style="--d: 5">
+            Use → or Space to move · N for speaker notes · F for fullscreen
+          </p>
+        </div>
+        <div class="notes">
+          <p class="time">0:00-0:45 · Opening</p>
+          <p>
+            <strong>Say:</strong> "Most study planners are either an empty
+            calendar or a generic AI answer. StudyPath AI turns a real syllabus
+            — PDF, DOCX, or plain text — into a dated weekly plan that respects
+            the student's actual constraints: study days, hours per day, start
+            date, and work already scheduled in other subjects."
+          </p>
+          <p>
+            Introduce yourself in one line, then set the roadmap:
+            <em
+              >the brief, stack, architecture, one generated plan, the
+              constraint scheduler, the workspace, persistence, the hardening
+              pass, results, and a short demo.</em
+            >
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let me start with the problem it
+            replaces."
+          </p>
+          <p>
+            <strong>If you only have 10 minutes:</strong> slides 1, 2, 4, 5, 7,
+            9, 12, 14, 15. Keep the demo to 90 seconds.
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The brief" aria-label="The brief">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">02 · The brief</p>
+            <h2 class="reveal" style="--d: 1">A syllabus is not a schedule</h2>
+            <p class="lead reveal" style="--d: 2">
+              Students get a dense document and are told to figure out the
+              pacing themselves. Generic AI chat gives advice — not dated tasks
+              that fit the week they actually have.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Where it started</div>
+              <ul>
+                <li>Syllabus PDFs and DOCX files read once, never turned into a plan</li>
+                <li>Study plans kept in notes apps or spreadsheets, quickly stale</li>
+                <li>Chat prompts return topics, not dated tasks with workload limits</li>
+                <li>Plans ignore what is already scheduled in other subjects</li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Where it is now</div>
+              <ul>
+                <li>Upload or paste a syllabus; AI extracts themes and actionable tasks</li>
+                <li>A deterministic scheduler enforces every preference as a hard rule</li>
+                <li>Five connected views: Dashboard, Calendar, Tasks, Exam Prep, AI Tutor</li>
+                <li>Full offline persistence for subjects, progress, exam prep, and chat</li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 5">
+            <span class="branch-icon">advice → plan</span>
+            <p>
+              <strong>The LLM proposes the content; a pure TypeScript scheduler
+              owns the calendar.</strong> Dates, workload limits, and study days
+              are never left to chance.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 6">
+            <div class="stat">
+              <b><span class="count" data-count="100">0</span>%</b
+              ><span>Constraint satisfaction</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="98">0</span>%</b
+              ><span>JSON compliance</span>
+            </div>
+            <div class="stat">
+              <b>85.4<span style="font-size: 0.9rem">/100</span></b
+              ><span>SUS · 10 students</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="5">0</span></b
+              ><span>Workspace views</span>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">0:45-1:45 · The brief</p>
+          <p>
+            <strong>Starting point:</strong> a syllabus is dense prose; students
+            either skim it or ask a chatbot for a study plan. Neither produces
+            dated tasks with workload limits, and neither knows what is already
+            due in another subject.
+          </p>
+          <p>
+            <strong>Goal in four verbs:</strong> ingest, generate, enforce,
+            retain. Upload or paste a syllabus, let Gemini draft weekly tasks,
+            enforce the student's constraints deterministically, and keep
+            progress across reloads with no login.
+          </p>
+          <p>
+            <strong>Numbers to point at:</strong> 98% JSON compliance, 100%
+            constraint satisfaction, 85.4/100 SUS from 10 students, five
+            workspace views.
+          </p>
+          <p>
+            <strong>Transition:</strong> "To deliver that without a backend, I
+            kept the stack deliberately small."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Tech stack" aria-label="Tech stack">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">03 · Stack</p>
+            <h2 class="reveal" style="--d: 1">
+              Client-side app, one model dependency
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              No server, no database, no account. The browser owns the state and
+              the rules; Gemini is called directly for the language work.
+            </p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">UI</div>
+              <h3>React 19.2</h3>
+              <p>
+                Function components and hooks; no router, no state library.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Language</div>
+              <h3>TypeScript 5.8</h3>
+              <p>
+                Typed <code>Subject</code>, <code>WeekPlan</code>,
+                <code>Task</code>; <code>tsc --noEmit</code> script.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <div class="card-label">Build</div>
+              <h3>Vite 6.4</h3>
+              <p>
+                Dev server on <code>:3000</code>; production build ≈30 s → 876 kB
+                JS (238 kB gzip).
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <div class="card-label">Styling</div>
+              <h3>Tailwind CSS</h3>
+              <p>
+                Utility classes via CDN, plus custom 3D flashcard-flip CSS.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <div class="card-label">AI</div>
+              <h3>Gemini 3.5 Flash Lite</h3>
+              <p>
+                <code>@google/genai</code> SDK with <code>responseSchema</code>
+                JSON output, temperature 0.4–0.6.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Charts</div>
+              <h3>Recharts 3.6</h3>
+              <p>
+                Weekly area chart comparing completed and planned task counts.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 9">
+              <div class="card-label">Documents</div>
+              <h3>pdf.js + mammoth</h3>
+              <p>
+                PDF page text and DOCX raw text extracted entirely in the
+                browser.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 10">
+              <div class="card-label">Persistence</div>
+              <h3>LocalStorage</h3>
+              <p>
+                Four key families, no server database. Reload-safe and instant.
+              </p>
+            </div>
+          </div>
+          <div class="chips reveal" style="--d: 11; margin-top: 16px">
+            <span class="chip"
+              ><b>Why client-only?</b> zero setup for a student, instant
+              startup, offline after load</span
+            >
+            <span class="chip"
+              >Trade-off: the API key ships in the bundle — a server proxy is on
+              the roadmap</span
+            >
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">1:45-2:40 · Stack</p>
+          <p>
+            <strong>Emphasise the constraint:</strong> this is a client-only app.
+            There is no server, no database, and no account. The only network
+            dependency is Gemini.
+          </p>
+          <p>
+            Group the eight cards instead of reading them: React + TypeScript +
+            Vite on the front, Tailwind for styling, Gemini via the official SDK,
+            Recharts for analytics, pdf.js and mammoth for document text, and
+            LocalStorage for persistence.
+          </p>
+          <p>
+            <strong>Be upfront about the trade-off:</strong> a client-side API
+            key is fine for a local project, not for production — that goes on
+            the roadmap.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Here is how those pieces fit together
+            when a plan is generated."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Architecture"
+        aria-label="Architecture"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">04 · Architecture</p>
+            <h2 class="reveal" style="--d: 1">
+              Two brains: one proposes, one enforces
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The model is good at reading a syllabus and naming tasks. It is
+              not trusted to do date arithmetic or obey workload limits — a
+              separate deterministic layer does that.
+            </p>
+          </div>
+          <div class="arch">
+            <div class="arch-node reveal" style="--d: 3">
+              <span class="node-tag">View</span><strong>Browser UI</strong
+              ><small>Dashboard · Calendar · Tasks · Exam · Tutor</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 4">
+              <span class="node-tag">State</span><strong>App.tsx</strong
+              ><small>subjects[] · currentSubjectId · activeTab · handlers</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 5">
+              <span class="node-tag">Service</span><strong>geminiService</strong
+              ><small>Prompts · JSON schemas · safe parsing · retries</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node db reveal" style="--d: 6">
+              <span class="node-tag">Model</span><strong>Gemini API</strong
+              ><small>gemini-3.5-flash-lite via @google/genai</small>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">enforce()</span>
+            <p>
+              <strong>Deterministic gate:</strong> the model's JSON passes
+              through <code>parseJsonSafely()</code> and then
+              <code>enforcePlanConstraints()</code>. Dates and durations are
+              recomputed before the plan ever reaches React state.
+            </p>
+          </div>
+          <div class="branch reveal" style="--d: 8">
+            <span class="branch-icon">persist()</span>
+            <p>
+              <strong>Local-first state:</strong> subjects and the active
+              subject id persist in LocalStorage behind a hydration gate. Exam
+              prep and chat save per subject; the focus timer stays in memory.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 9">
+            <div class="stat">
+              <b><span class="count" data-count="7">0</span></b
+              ><span>React components</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="2">0</span></b
+              ><span>Core modules: service + scheduler</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="4">0</span></b
+              ><span>LocalStorage key families</span>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">2:40-3:55 · Architecture</p>
+          <p>
+            <strong>Follow the arrows:</strong> React views call handlers in App
+            state; App calls geminiService; geminiService calls Gemini through
+            @google/genai.
+          </p>
+          <p>
+            <strong>Then the important twist:</strong> the API response does not
+            go straight to the screen. It passes through parseJsonSafely and
+            enforcePlanConstraints. The scheduler recomputes dates and durations
+            before React state is updated.
+          </p>
+          <p>
+            <strong>Point down:</strong> App state persists to LocalStorage
+            behind a hydration gate, while exam prep and chat persist per
+            subject. The focus timer is the one piece that deliberately lives
+            only in memory.
+          </p>
+          <p>
+            <strong>Say:</strong> "The LLM is a content generator, not the source
+            of truth for dates."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let's trace one plan from a pasted
+            syllabus to a finished week."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="One plan, end to end"
+        aria-label="One plan, end to end"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">05 · One plan</p>
+            <h2 class="reveal" style="--d: 1">
+              From syllabus text to a dated week
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Every generated plan follows the same path. Only the syllabus and
+              the preferences change.
+            </p>
+          </div>
+          <div class="timeline">
+            <div class="step reveal" style="--d: 3">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <strong>Subject + syllabus</strong
+                ><span
+                  >name typed, file dropped, or text pasted into
+                  <code>SyllabusInput</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 4">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <strong>Preferences</strong
+                ><span
+                  >study days · hours/day (1–12) · weeks (1–52) · start date
+                  clamped to today or later</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 5">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <strong>Gemini call</strong
+                ><span
+                  ><code>generateStudyPlan()</code> sends preferences plus
+                  minutes already booked across <em>all</em> subjects</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 6">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <strong>Structured JSON</strong
+                ><span
+                  ><code>responseMimeType: application/json</code> +
+                  <code>responseSchema</code>; temperature 0.4</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 7">
+              <span class="step-num">05</span>
+              <div class="step-body">
+                <strong>Safe parse + retry</strong
+                ><span
+                  ><code>parseJsonSafely()</code> strips fences and prose;
+                  one retry if zero tasks come back; then a clear error</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 8">
+              <span class="step-num">06</span>
+              <div class="step-body">
+                <strong>Constraint pass</strong
+                ><span
+                  ><code>enforcePlanConstraints()</code> normalizes tasks, maps
+                  free capacity per date, reassigns dates, scales overflow</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 9">
+              <span class="step-num">07</span>
+              <div class="step-body">
+                <strong>State + storage</strong
+                ><span
+                  >UUIDs, colour, <code>isCompleted: false</code> attached;
+                  subject appended and saved through the hydration gate</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 10">
+              <span class="step-num">08</span>
+              <div class="step-body">
+                <strong>Workspace</strong
+                ><span
+                  >Dashboard, Calendar, Tasks, Exam Prep, and AI Tutor all read
+                  the same subject object</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">3:55-5:15 · One plan, end to end</p>
+          <p>
+            Trace the eight steps without reading every word. Pause on step 3
+            (existing minutes across all subjects are in the prompt), step 5
+            (safe parsing plus one retry), and step 6 (the deterministic
+            scheduler).
+          </p>
+          <p>
+            <strong>Say:</strong> "The model returns structured JSON against a
+            schema, but I still parse defensively and retry once on an empty
+            result. Then the scheduler rebuilds the calendar."
+          </p>
+          <p>
+            <strong>Why UUIDs and colour here?</strong> The AI returns content;
+            identity, ownership, and UI metadata are attached by the app.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Everything starts with getting usable
+            text out of a syllabus file."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Syllabus ingestion"
+        aria-label="Syllabus ingestion"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">06 · Ingestion</p>
+            <h2 class="reveal" style="--d: 1">
+              Three file types, one paste box
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Reading a syllabus should never depend on one format. If the
+              parser can read it, it becomes usable text; otherwise the error
+              says exactly why.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Input</div>
+              <h3>Drag, drop, or click</h3>
+              <p>
+                File picker and drop zone share one
+                <code>processFile()</code> path. Drag-leave checks
+                <code>relatedTarget</code> so moving over child elements does
+                not flicker the highlight.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">PDF</div>
+              <h3>pdf.js, page by page</h3>
+              <p>
+                Worker pinned to cdnjs v3.4.120; each page's
+                <code>getTextContent()</code> is joined into text. Scanned
+                image PDFs surface "No readable text was found".
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <div class="card-label">DOCX &amp; plain text</div>
+              <h3>mammoth + file.text()</h3>
+              <p>
+                DOCX uses <code>extractRawText()</code> for clean paragraphs;
+                TXT, MD, and text files are read directly. Unsupported types
+                throw a readable message.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <div class="card-label">Fallback</div>
+              <h3>Paste and preview</h3>
+              <p>
+                The textarea doubles as manual input and extracted-text
+                preview. Subject name auto-fills from the filename and stays
+                editable before confirming.
+              </p>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">guardrails</span>
+            <p>
+              <strong>Library-loaded check, empty-text check, extension check,
+              and a 30,000-character truncation cap</strong> before any prompt is
+              sent. All extraction happens client-side — there is no upload
+              endpoint.
+            </p>
+          </div>
+          <div class="chips reveal" style="--d: 8; margin-top: 14px">
+            <span class="chip"><b>PDF</b> pdf.js 3.4.120</span>
+            <span class="chip"><b>DOCX</b> mammoth 1.6.0</span>
+            <span class="chip"><b>Paste</b> always works, even offline</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">5:15-6:10 · Syllabus ingestion</p>
+          <p>
+            <strong>Show the three input paths:</strong> file picker,
+            drag-and-drop, or paste. The textarea doubles as extracted-text
+            preview and manual editor.
+          </p>
+          <p>
+            <strong>Explain the libraries:</strong> pdf.js walks pages with
+            getTextContent; mammoth extracts raw DOCX text; TXT/MD use
+            file.text. All of it happens in the browser — no upload endpoint.
+          </p>
+          <p>
+            <strong>Be honest about limits:</strong> scanned image PDFs have no
+            text layer, so the app throws "No readable text was found"; users
+            can still paste. Prompts truncate at 30,000 characters.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Once we have text and preferences, the
+            interesting part is what happens to the AI's output."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Constraint scheduler"
+        aria-label="Constraint scheduler"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">07 · The scheduler</p>
+            <h2 class="reveal" style="--d: 1">
+              The model proposes; the scheduler guarantees
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              <code>enforcePlanConstraints()</code> is pure TypeScript: same
+              input, same plan. It turns a probabilistic draft into a schedule
+              that cannot silently break the student's rules.
+            </p>
+          </div>
+          <div class="split">
+            <div>
+              <div class="sec-grid">
+                <div class="sec-item reveal" style="--d: 3">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>Fixed shape</strong>
+                    <p>
+                      Exactly <code>durationWeeks</code> weeks (clamped 1–52);
+                      extra AI weeks fold into the last, and empty weeks get a
+                      review task.
+                    </p>
+                  </div>
+                </div>
+                <div class="sec-item reveal" style="--d: 4">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>Study days only</strong>
+                    <p>
+                      Every <code>assignedDate</code> must be a selected weekday
+                      inside the start-date range.
+                    </p>
+                  </div>
+                </div>
+                <div class="sec-item reveal" style="--d: 5">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>Cross-subject budget</strong>
+                    <p>
+                      Daily capacity is <code>hoursPerDay × 60</code>, minus
+                      minutes already scheduled in every other subject.
+                    </p>
+                  </div>
+                </div>
+                <div class="sec-item reveal" style="--d: 6">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>Best-fit placement</strong>
+                    <p>
+                      Keeps the AI's preferred date when it fits; otherwise
+                      nearest study day that week, then later weeks, then
+                      earlier weeks.
+                    </p>
+                  </div>
+                </div>
+                <div class="sec-item reveal" style="--d: 7">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>Overflow scaling</strong>
+                    <p>
+                      If demand exceeds supply, durations shrink proportionally
+                      and the longest tasks are trimmed first — floor of 1
+                      minute.
+                    </p>
+                  </div>
+                </div>
+                <div class="sec-item reveal" style="--d: 8">
+                  <span class="tick">✓</span>
+                  <div>
+                    <strong>No free time, no plan</strong>
+                    <p>
+                      Zero available capacity throws a clear error; 0-minute
+                      placeholders are dropped so invariants always hold.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <p class="sec-foot reveal" style="--d: 9">
+                100% constraint satisfaction across tested plans — verified per
+                day and weekday.
+              </p>
+            </div>
+            <div>
+              <div class="card code-card reveal" style="--d: 8">
+                <div class="card-label">
+                  services/planScheduler.ts · simplified
+                </div>
+<pre class="code"><span class="c">// pure: same input → same schedule</span>
+<span class="k">const</span> free = buildDailyCapacity(prefs, existingTasks);
+<span class="k">for</span> (<span class="k">const</span> week <span class="k">of</span> weeks) {
+  <span class="k">for</span> (<span class="k">const</span> task <span class="k">of</span> week.tasks) {
+    <span class="k">const</span> date = pickDateForTask(task, week);
+    task.assignedDate = date; <span class="c">// preferred → same week</span>
+    free[date] -= task.estimatedMinutes; <span class="c">// → later → earlier</span>
+  }
+}
+<span class="k">if</span> (requestedMinutes &gt; availableMinutes) {
+  scaleDurations(); <span class="c">// then trim longest tasks (min 1)</span>
+}
+<span class="k">return</span> plan;</pre>
+              </div>
+              <div class="branch reveal" style="--d: 9">
+                <span class="branch-icon">hard fail</span>
+                <p>
+                  <strong>Never silently invalid:</strong> if nothing fits,
+                  generation stops with an explicit message instead of
+                  returning a broken week.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">6:10-7:45 · The constraint scheduler</p>
+          <p>
+            <strong>This is the core technical idea.</strong> Language models
+            are good at naming plausible tasks and weak at arithmetic and hard
+            constraints. So the system splits the job: Gemini proposes tasks and
+            dates; enforcePlanConstraints guarantees the rules.
+          </p>
+          <p>
+            <strong>Walk one example:</strong> the AI puts a 90-minute task on a
+            day that already has 60 minutes booked in another subject with a
+            2-hour budget. Only 60 minutes remain, so the scheduler moves it to
+            the nearest fitting study day in the same week, then later weeks,
+            then earlier weeks. If total demand exceeds total capacity, all
+            durations scale down and the longest tasks are trimmed first.
+          </p>
+          <p>
+            <strong>Why it matters:</strong> 100% constraint satisfaction in
+            testing. Same inputs produce the same schedule; no hidden model
+            variance in dates.
+          </p>
+          <p>
+            <strong>Transition:</strong> "A valid schedule is only useful if the
+            student can act on it. Here is the workspace."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Workspace"
+        aria-label="Workspace features"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">08 · Workspace</p>
+            <h2 class="reveal" style="--d: 1">Five views, one subject state</h2>
+            <p class="lead reveal" style="--d: 2">
+              All five views read the same subject state — one task, one source
+              of truth.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <span class="route">/dashboard</span>
+              <h3>Productivity Hub</h3>
+              <p>
+                Mastery score, task load, sessions run, and remaining tasks,
+                with a weekly planned-vs-completed chart and the Flow Session
+                timer.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <span class="route">/calendar</span>
+              <h3>Timeline management</h3>
+              <p>
+                Month grid with prev/next navigation, per-day task pills, hover
+                <code>+</code> to add on a date, and drag-and-drop rescheduling
+                that also re-files a task under the right week.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <span class="route">/tasks</span>
+              <h3>Task Mastery</h3>
+              <p>
+                Week accordions with themes, completion toggles, priority,
+                minutes, <strong>Start Flow</strong>, and topic resource links.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <span class="route">/exam</span>
+              <h3>Exam Prep</h3>
+              <p>
+                Target questions, key summaries, a 3D flip flashcard deck, and
+                one-click "Refresh High-Yield" — cached per subject.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <span class="route">/chat</span>
+              <h3>Oracle AI</h3>
+              <p>
+                Subject mode answers from the syllabus; Global mode is a general
+                academic assistant. History persists per subject and can be
+                cleared.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <span class="route">everywhere</span>
+              <h3>One shared task modal</h3>
+              <p>
+                Add Task is rendered in Dashboard, Calendar, and Tasks from a
+                single component. Calendar <code>+</code> pre-fills that date;
+                Escape or the backdrop closes it.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">7:45-9:05 · Workspace</p>
+          <p>
+            <strong>One sentence:</strong> every view reads from the same
+            `subjects` array, so completing a task anywhere updates mastery,
+            remaining count, sessions, the chart, and the calendar together.
+          </p>
+          <p>
+            Point at each card briefly: Productivity Hub with stats and the
+            actual Recharts area chart; Calendar with month navigation,
+            drag-and-drop, and per-day add; Tasks with week themes, completion,
+            Start Flow, and resource links; Exam Prep; Oracle AI.
+          </p>
+          <p>
+            <strong>Mention the fix:</strong> Add Task is one shared modal
+            rendered in Tasks, Calendar, and Dashboard — previously it only
+            existed inside Calendar.
+          </p>
+          <p>
+            <strong>Transition:</strong> "The dashboard is also where planning
+            turns into focused work."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Focus loop"
+        aria-label="Focus loop and timer"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">09 · Focus loop</p>
+            <h2 class="reveal" style="--d: 1">
+              From a task to a running timer in one click
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Planning only matters if it turns into focused work. Start Flow
+              closes the loop between a task, the countdown, and the completion
+              signal.
+            </p>
+          </div>
+          <div class="flow">
+            <div class="flow-node reveal" style="--d: 3">
+              <span class="n">01</span><strong>Task</strong
+              ><small>Title, priority, estimated minutes, date, resources</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 3">→</span>
+            <div class="flow-node reveal" style="--d: 4">
+              <span class="n">02</span><strong>Start Flow</strong
+              ><small
+                >Sets timer to <code>max(1, minutes)</code>, starts it, opens
+                Dashboard</small
+              >
+            </div>
+            <span class="flow-arrow reveal" style="--d: 4">→</span>
+            <div class="flow-node reveal" style="--d: 5">
+              <span class="n">03</span><strong>Flow Session</strong
+              ><small>Countdown · pause · reset · 25/45/60-minute presets</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 5">→</span>
+            <div class="flow-node reveal" style="--d: 6">
+              <span class="n">04</span><strong>Stay alive</strong
+              ><small>Dashboard stays mounted while AI Tutor is open</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 6">→</span>
+            <div class="flow-node reveal" style="--d: 7">
+              <span class="n">05</span><strong>Complete</strong
+              ><small>Mastery, remaining, sessions, chart, storage update</small>
+            </div>
+          </div>
+          <div class="decisions reveal" style="--d: 8">
+            <div class="decision">
+              <span
+                ><b>Default 25:00.</b> Presets are 25, 45, and 60 minutes;
+                reset returns to the chosen duration.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Overlay on top.</b> The settings panel sits at
+                <code>z-20</code> above the timer; picking a preset stops and
+                resets the clock.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Visible destination.</b> Start Flow switches to Dashboard so
+                the countdown is on screen immediately.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Calendar drag.</b> Rescheduling updates
+                <code>assignedDate</code> and moves the task to the matching
+                week section.</span
+              >
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 9">
+            <span class="branch-icon">timer scope</span>
+            <p>
+              <strong>In memory by design:</strong> the timer keeps running
+              across tab switches because Dashboard stays mounted while hidden.
+              A page reload resets the timer; tasks, progress, exam prep, and
+              chat persist.
+            </p>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">9:05-10:15 · Focus loop</p>
+          <p>
+            <strong>Walk the five steps:</strong> a task's estimated minutes
+            seed the timer, Start Flow switches to the Dashboard so the countdown
+            is visible, the settings overlay offers 25/45/60-minute presets, and
+            completing the task feeds progress.
+          </p>
+          <p>
+            <strong>Engineering detail:</strong> App keeps Dashboard mounted and
+            hides it while AI Tutor is open, so the timer keeps ticking across
+            tabs. Reloading resets the timer — only the data persists.
+          </p>
+          <p>
+            <strong>Mention the bugs this replaced:</strong> Start Flow used to
+            set timer state while leaving the user on Tasks; the settings overlay
+            used to render beneath the timer content; the completion icon was
+            nearly invisible.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Two AI features extend the same
+            subject beyond daily planning."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="AI study tools"
+        aria-label="Exam prep and AI tutor"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">10 · Study tools</p>
+            <h2 class="reveal" style="--d: 1">
+              Exam prep and a tutor that knows the syllabus
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The same syllabus text powers two more workflows — both
+              schema-bound, persisted per subject, and honest when something
+              fails.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Exam Prep · one schema-bound call</div>
+              <h3>Questions, summaries, and flip cards</h3>
+              <ul>
+                <li>10 high-yield exam questions, 5 core summaries, 8 flashcards</li>
+                <li>3D click-to-flip deck with prev / next and card index</li>
+                <li>"Refresh High-Yield" regenerates and replaces the set</li>
+                <li>Saved under <code>studypath_exam_&lt;subjectId&gt;</code></li>
+                <li>Labelled a quick-revision tool; the task plan owns mastery</li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Oracle AI · two modes</div>
+              <h3>Subject-grounded or general tutor</h3>
+              <ul>
+                <li><strong>Subject mode</strong> puts the syllabus in the system instruction and stays grounded</li>
+                <li><strong>Global mode</strong> covers study techniques and general academic questions</li>
+                <li>Last 20 messages sent as conversation history</li>
+                <li>Saved under <code>studypath_chat_&lt;subjectId&gt;</code>; clear with confirm</li>
+                <li>Errors appear as chat bubbles — never a silent failure</li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 5">
+            <span class="branch-icon">shared pattern</span>
+            <p>
+              <strong>Request → validate → persist → render.</strong> Both tools
+              reject empty results, guard malformed arrays, and keep errors
+              inline instead of crashing the workspace.
+            </p>
+          </div>
+          <div class="chips reveal" style="--d: 6; margin-top: 14px">
+            <span class="chip"><b>10</b> questions</span>
+            <span class="chip"><b>5</b> summaries</span>
+            <span class="chip"><b>8</b> flashcards</span>
+            <span class="chip"><b>20</b>-message tutor context</span>
+            <span class="chip"><b>2</b> tutor modes</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">10:15-11:30 · AI study tools</p>
+          <p>
+            <strong>Exam Prep:</strong> a single schema-bound call returns 10
+            questions, 5 summaries, and 8 flashcards. The UI renders a flip-card
+            deck with prev/next, and "Refresh High-Yield" regenerates. It is
+            explicitly labelled a quick-revision tool, not a replacement for the
+            task plan.
+          </p>
+          <p>
+            <strong>Oracle AI:</strong> Subject mode puts the syllabus in the
+            system instruction and tells the model to stay grounded; Global mode
+            is a general academic assistant. The last 20 messages are sent as
+            history; every subject keeps its own conversation; errors become
+            chat bubbles instead of silent failures.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Both rely on state that has to survive
+            a refresh. That is the data model."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Persistence and data model"
+        aria-label="Persistence and data model"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">11 · Data model</p>
+            <h2 class="reveal" style="--d: 1">
+              Four stores, no server database
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              State is small enough for LocalStorage and shaped so a subject can
+              be deleted cleanly. Only the live timer resets on reload.
+            </p>
+          </div>
+          <div class="store-grid">
+            <div class="entity reveal" style="--d: 3">
+              <h4>Subjects <em>array</em></h4>
+              <div class="store-key">studypath_v6_subjects</div>
+              <ul>
+                <li><b>id</b> · uuid</li>
+                <li><b>name</b> · color</li>
+                <li>syllabusContent</li>
+                <li>preferences { ... }</li>
+                <li>plan: WeekPlan[]</li>
+                <li>createdAt</li>
+              </ul>
+            </div>
+            <div class="entity reveal" style="--d: 4">
+              <h4>Active subject <em>string | null</em></h4>
+              <div class="store-key">studypath_v6_current_subject</div>
+              <ul>
+                <li>active subject id</li>
+                <li>fallback: first subject</li>
+                <li>restores last workspace</li>
+                <li>cleared when none left</li>
+              </ul>
+            </div>
+            <div class="entity reveal" style="--d: 5">
+              <h4>Exam prep <em>object</em></h4>
+              <div class="store-key">studypath_exam_&lt;subjectId&gt;</div>
+              <ul>
+                <li>questions: string[]</li>
+                <li>summaries: string[]</li>
+                <li>flashcards: { question, answer }[]</li>
+                <li>replaced on refresh</li>
+              </ul>
+            </div>
+            <div class="entity reveal" style="--d: 6">
+              <h4>Tutor chat <em>array</em></h4>
+              <div class="store-key">studypath_chat_&lt;subjectId&gt;</div>
+              <ul>
+                <li>role: user | model</li>
+                <li>text · timestamp</li>
+                <li>last 20 sent as history</li>
+                <li>cleared with confirm</li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">graph</span>
+            <p>
+              <strong>Inside each subject:</strong>
+              <code>Subject → plan[] (WeekPlan) → tasks[] (Task)</code>. Each
+              task carries title, description, priority, estimated minutes,
+              completion, week number, assigned date, and an optional time.
+            </p>
+          </div>
+          <div class="erd-foot">
+            <div class="note-card reveal" style="--d: 8">
+              <strong>Hydration gate.</strong> Save effects wait for
+              <code>hydrated</code> after the initial read. Without it,
+              StrictMode's dev double-mount wiped saved subjects to
+              <code>[]</code> on reload.
+            </div>
+            <div class="note-card reveal" style="--d: 9">
+              <strong>Delete cascade.</strong> Removing a subject also removes
+              its exam + chat keys, selects the next subject or returns to the
+              workspace screen, and resets the active tab.
+            </div>
+            <div class="note-card reveal" style="--d: 10">
+              <strong>Reset on reload.</strong> Only the timer and open modal
+              live in ephemeral React state. Plans, completion, exam prep, and
+              chat survive refresh.
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">11:30-12:40 · Persistence and data model</p>
+          <p>
+            <strong>Four keys, one graph:</strong> all subjects live in one
+            array; every task hangs off a week plan off a subject. The active
+            subject pointer, exam prep, and chat are separate keys.
+          </p>
+          <p>
+            <strong>Hydration gate:</strong> the save effect must not run until
+            the initial read finishes. Without that gate, React StrictMode's
+            double-mount in development overwrote saved subjects with an empty
+            array on reload. This was the most damaging bug in the project.
+          </p>
+          <p>
+            <strong>Delete cascade:</strong> removing a subject also removes its
+            exam and chat keys and picks the next subject or returns to the
+            workspace screen.
+          </p>
+          <p>
+            <strong>Timer is ephemeral:</strong> intentionally in memory;
+            everything else survives reload.
+          </p>
+          <p>
+            <strong>Transition:</strong> "That bug is one of four worth talking
+            about."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Hardening pass"
+        aria-label="Challenges and lessons"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">12 · Lessons</p>
+            <h2 class="reveal" style="--d: 1">
+              Four bugs that looked like “it works”
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              A passing build is not the same as a working flow. Browser-testing
+              each interaction surfaced issues that typechecking never would.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card challenge reveal" style="--d: 3">
+              <h3>Reload wiped every subject</h3>
+              <p>
+                <strong>Symptom:</strong>
+                <code>studypath_v6_subjects</code> became <code>[]</code> after
+                refresh. <span class="k">Fix:</span> a <code>hydrated</code>
+                state gates both persistence effects until the initial read
+                finishes. <strong>Lesson:</strong> save effects must not run
+                before load effects.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 4">
+              <h3>Start dates in the past were accepted</h3>
+              <p>
+                <strong>Symptom:</strong> the date input had no minimum and let
+                old dates through. <span class="k">Fix:</span>
+                <code>min={today}</code>, clamp in the change handler, disable
+                submit, and re-check in <code>App</code>.
+                <strong>Lesson:</strong> validate at the input and at the
+                boundary.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 5">
+              <h3>Start Flow did nothing visible</h3>
+              <p>
+                <strong>Symptom:</strong> it set the timer but stayed on Tasks;
+                timer settings sat beneath the card content.
+                <span class="k">Fix:</span> navigate to Dashboard, keep it
+                mounted across tabs, raise the overlay to <code>z-20</code>.
+                <strong>Lesson:</strong> a state change is not UX until it is
+                visible.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 6">
+              <h3>Add Task only worked on Calendar</h3>
+              <p>
+                <strong>Symptom:</strong> the modal lived inside
+                <code>renderCalendar()</code>, so the Tasks button changed state
+                with no UI. <span class="k">Fix:</span> one shared
+                <code>renderAddTaskModal()</code> for Tasks, Calendar, and
+                Dashboard; cross-week drag moves too.
+                <strong>Lesson:</strong> one source of truth for overlays and
+                task data.
+              </p>
+            </div>
+          </div>
+          <p class="sec-foot reveal" style="--d: 7">
+            All four were found by driving the real UI in a browser — clicking
+            toggles, pressing Start Flow, opening settings, seeding storage, and
+            reloading.
+          </p>
+        </div>
+        <div class="notes">
+          <p class="time">12:40-14:00 · Lessons from the hardening pass</p>
+          <p>
+            Tell the stories in symptom → fix → lesson form. Lead with the
+            reload bug: localStorage looked fine until a page refresh silently
+            replaced subjects with <code>[]</code>; the fix was an explicit
+            hydration flag before any write effect runs.
+          </p>
+          <p>
+            <strong>Second story:</strong> Start Flow and the timer settings
+            buttons were wired, but invisible or unreachable — state changed
+            while the UI stayed on another tab or beneath an overlay. Browser
+            testing found what typechecking could not.
+          </p>
+          <p>
+            <strong>Third:</strong> the Add Task modal was only rendered inside
+            the Calendar view, so the Tasks button toggled state with no modal.
+            One shared renderer fixed all three views.
+          </p>
+          <p>
+            <strong>Lesson to say out loud:</strong> validate at the input and
+            at the boundary; don't trust a single guard.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Here is what the final verification
+            pass looks like."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Verification and results"
+        aria-label="Verification and results"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">13 · Quality</p>
+            <h2 class="reveal" style="--d: 1">Measured, not assumed</h2>
+            <p class="lead reveal" style="--d: 2">
+              Evaluation numbers show the approach works; a repeatable
+              verification pass shows the shipped build still works after every
+              fix.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 3; margin-top: 0">
+            <div class="stat">
+              <b><span class="count" data-count="98">0</span>%</b
+              ><span>JSON compliance</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="100">0</span>%</b
+              ><span>Constraint satisfaction</span>
+            </div>
+            <div class="stat">
+              <b>85.4<span style="font-size: 0.9rem">/100</span></b
+              ><span>SUS · 10 students</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="0">0</span></b
+              ><span>Type errors · clean build</span>
+            </div>
+          </div>
+          <div class="sec-grid reveal" style="--d: 4; margin-top: 18px">
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Typecheck</strong>
+                <p>
+                  <code>npm run typecheck</code> (<code>tsc --noEmit</code>)
+                  passes with zero errors after the fix pass.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Production build</strong>
+                <p>
+                  <code>npm run build</code> succeeds in ~30 s: 876 kB JS (~238 kB
+                  gzip); one large-chunk warning remains.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Schedule invariants</strong>
+                <p>
+                  Generated plans were checked in the browser: every task on a
+                  study day, inside the date range, under daily capacity.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Reload persistence</strong>
+                <p>
+                  Subject, task completion, exam prep, and chat history restore
+                  after refresh.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Focus and controls</strong>
+                <p>
+                  Start Flow navigates and counts down; presets switch
+                  25/45/60; the timer survives tab switches; past dates are
+                  blocked.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item">
+              <span class="tick">✓</span>
+              <div>
+                <strong>CRUD and drag</strong>
+                <p>
+                  Add Task works from Tasks, Calendar, and Dashboard; dragging
+                  reschedules across days and weeks; rename and delete clean up
+                  storage.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="chips reveal" style="--d: 5; margin-top: 16px">
+            <span class="chip"><b>Run locally:</b> <code>npm run dev</code> → :3000</span>
+            <span class="chip"><code>npm run typecheck</code></span>
+            <span class="chip"><code>npm run build</code></span>
+            <span class="chip">Verified in a real browser, not just compile-time</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">14:00-15:00 · Quality and results</p>
+          <p>
+            <strong>Evaluation numbers:</strong> 98% JSON compliance, 100%
+            constraint satisfaction, SUS 85.4/100 from 10 student evaluators.
+          </p>
+          <p>
+            <strong>Verification after the fix pass:</strong> typecheck clean,
+            production build succeeds, and browser checks cover subject
+            persistence across reload, task completion persistence, Start Flow
+            navigation plus countdown, timer presets, timer across tab switches,
+            past-date blocking, Add Task from Tasks and Calendar, calendar
+            drag-and-drop, generated-plan constraint checks, exam prep
+            persistence, and tutor chat persistence.
+          </p>
+          <p>
+            <strong>Be honest about the warning:</strong> Vite reports one chunk
+            above 500 kB (about 876 kB raw, 238 kB gzipped); code splitting is on
+            the next-steps slide.
+          </p>
+          <p><strong>Transition:</strong> "Let me show the loop live."</p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Live demo" aria-label="Live demo plan">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">14 · Demo</p>
+            <h2 class="reveal" style="--d: 1">Three minutes, one subject</h2>
+            <p class="lead reveal" style="--d: 2">
+              Follow one syllabus from upload to a completed focus session.
+            </p>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-panel reveal" style="--d: 3">
+              <h3>As the student</h3>
+              <ol class="demo-list">
+                <li>
+                  Open the workspace and click <strong>+ Add Subject</strong>;
+                  name it and paste a syllabus (or drop a file).
+                </li>
+                <li>
+                  Confirm; try a past start date (blocked), pick study days,
+                  2 h/day, 4 weeks.
+                </li>
+                <li>
+                  Generate the plan and land on the Dashboard with mastery
+                  score, weekly chart, and 25:00 timer.
+                </li>
+                <li>
+                  Open Tasks, mark one task complete, then press
+                  <strong>Start Flow</strong> on another.
+                </li>
+                <li>
+                  Watch the countdown on Dashboard; open timer settings and
+                  switch to <strong>45m</strong>.
+                </li>
+                <li>
+                  In Calendar, drag a task to another day; add a task from the
+                  Tasks tab.
+                </li>
+                <li>
+                  Open Exam Prep → <strong>Refresh High-Yield</strong>, flip a
+                  card; ask Oracle AI one syllabus question.
+                </li>
+                <li>Reload — subject, progress, exam prep, and chat remain.</li>
+              </ol>
+            </div>
+            <div class="demo-panel reveal" style="--d: 4">
+              <h3>Under the hood</h3>
+              <ol class="demo-list">
+                <li>
+                  Show <code>studypath_v6_subjects</code> in DevTools: tasks
+                  carry <code>assignedDate</code> and
+                  <code>estimatedMinutes</code>.
+                </li>
+                <li>
+                  Check each task lands on a selected weekday and daily totals
+                  stay within capacity.
+                </li>
+                <li>
+                  Switch to AI Tutor while the timer runs, then back — the
+                  countdown continued.
+                </li>
+                <li>
+                  Start a timer again and reload to show the intentional reset
+                  of live timer state.
+                </li>
+              </ol>
+              <div class="fallback">
+                <span>⚑</span>
+                <div>
+                  <b>If the API or network fails:</b> generation shows an inline
+                  error. Past-date blocking, task CRUD, drag-and-drop, exam
+                  viewing, and persistence still work.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">15:00-16:15 · Live demo</p>
+          <p>
+            <strong>Keep it to three minutes.</strong> Make one subject from
+            pasted text (faster and more reliable than a file during a demo),
+            try a past start date to show the block, generate the plan on
+            defaults, then complete one task and press Start Flow on another.
+          </p>
+          <p>
+            Switch to the timer settings, pick 45m, then drag one task to a
+            different day in Calendar and add one manual task from Tasks. Open
+            Exam Prep, refresh once, flip a card. Ask Oracle AI one question
+            answerable from the syllabus. Reload to prove persistence.
+          </p>
+          <p>
+            <strong>Under the hood (optional if time is short):</strong> show
+            the stored subject in DevTools and point out
+            <code>assignedDate</code> and <code>estimatedMinutes</code>; note
+            every task lands on a selected study day and no date exceeds
+            capacity.
+          </p>
+          <p>
+            <strong>Fallback if the API is down:</strong> generation shows an
+            inline error; the rest of the app — past-date validation, task CRUD,
+            timer, persistence — still works.
+          </p>
+          <p>
+            <strong>Transition:</strong> "That is the working loop. Here is what
+            is still missing."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Next steps"
+        aria-label="Next steps and questions"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">15 · Next steps</p>
+            <h2 class="reveal" style="--d: 1">What I would build next</h2>
+            <p class="lead reveal" style="--d: 2">
+              The core loop works end to end. These are the gaps I would close
+              before calling it production-ready.
+            </p>
+          </div>
+          <div class="roadmap">
+            <div class="card reveal" style="--d: 3">
+              <h3>Server-side API proxy</h3>
+              <p>
+                Move the Gemini key behind a small server; never ship it in the
+                client bundle.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <h3>Accounts + cloud sync</h3>
+              <p>
+                Optional login to sync subjects across devices; keep local-first
+                as the default.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <h3>Calendar export</h3>
+              <p>
+                ICS download and Google Calendar sync for scheduled study tasks.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <h3>Spaced repetition</h3>
+              <p>
+                Review scheduling driven by completion, confidence, and missed
+                sessions.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <h3>Real test suite</h3>
+              <p>
+                Vitest units for <code>planScheduler</code> and
+                <code>date.ts</code>; Playwright for critical flows.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <h3>Code splitting + streaming</h3>
+              <p>
+                Lazy-load Recharts and Exam views to shrink the 876 kB bundle;
+                stream tutor replies.
+              </p>
+            </div>
+          </div>
+          <div class="closing reveal" style="--d: 9">
+            <p>
+              <strong
+                >An AI plan is only useful if it respects the student's real
+                week.</strong
+              >
+              The model supplies content; the code guarantees the constraints.
+            </p>
+            <span class="thanks">Thank you. Questions?</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">16:15-17:15 · Close and Q&amp;A</p>
+          <p>
+            <strong>Close with the lesson:</strong> "An AI plan is only useful
+            if it respects the student's real week. The model supplies the
+            content; the code guarantees the constraints."
+          </p>
+          <p><strong>Likely questions:</strong></p>
+          <ul>
+            <li>
+              <strong>What if the AI returns invalid JSON?</strong> The call is
+              schema-bound; parseJsonSafely strips fences/prose; an empty result
+              triggers one retry; then a clear error is shown.
+            </li>
+            <li>
+              <strong>Does the scheduler trust AI dates?</strong> No. It
+              recomputes every assignedDate from the preferences and remaining
+              capacity.
+            </li>
+            <li>
+              <strong>Where does my syllabus go?</strong> It is sent to Gemini
+              for generation/tutoring; everything else stays in the browser's
+              LocalStorage.
+            </li>
+            <li>
+              <strong>Why LocalStorage instead of a database?</strong> Zero-setup
+              local-first workspace; the Subject shape can later sync through an
+              API without changing the UI.
+            </li>
+            <li>
+              <strong>Does it work offline?</strong> The workspace, timer, and
+              saved data do; generation, exam prep, and the tutor need network.
+            </li>
+            <li>
+              <strong>What was the hardest bug?</strong> The hydration race
+              overwriting saved subjects on reload; it required reasoning about
+              effect ordering, not just fixing a handler.
+            </li>
+            <li>
+              <strong>How was effectiveness measured?</strong> 98% JSON
+              compliance, 100% constraint satisfaction in plan checks, and SUS
+              85.4/100 from 10 student evaluators.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chrome-bottom">
+      <span class="nav-hint"
+        >← → navigate · N speaker notes · F fullscreen</span
+      >
+      <div class="controls">
+        <span class="counter" id="counter">01 / 15</span>
+        <button
+          class="ctrl"
+          id="prev"
+          type="button"
+          aria-label="Previous slide"
+        >
+          ← Prev
+        </button>
+        <button class="ctrl" id="next" type="button" aria-label="Next slide">
+          Next →
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-notes"
+          type="button"
+          aria-pressed="false"
+        >
+          Notes <kbd>N</kbd>
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-full"
+          type="button"
+          aria-label="Toggle fullscreen"
+        >
+          Full <kbd>F</kbd>
+        </button>
+      </div>
+    </footer>
+
+    <aside id="notes-panel" aria-label="Speaker notes">
+      <div class="notes-head">
+        <strong>Speaker notes</strong
+        ><button class="notes-close" id="notes-close" type="button">
+          Close
+        </button>
+      </div>
+      <div id="notes-content"></div>
+    </aside>
+
+    <script>
+      (function () {
+        var slides = Array.prototype.slice.call(
+          document.querySelectorAll(".slide"),
+        );
+        var total = slides.length;
+        var current = 0;
+        var notesOpen = false;
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var progress = document.getElementById("progress");
+        var counter = document.getElementById("counter");
+        var chromeTitle = document.getElementById("chrome-title");
+        var notesPanel = document.getElementById("notes-panel");
+        var notesContent = document.getElementById("notes-content");
+        var notesBtn = document.getElementById("toggle-notes");
+
+        slides.forEach(function (slide, i) {
+          if (i !== 0) {
+            slide.inert = true;
+            slide.setAttribute("aria-hidden", "true");
+          }
+          Array.prototype.forEach.call(
+            slide.querySelectorAll("[data-count]"),
+            function (el) {
+              el.textContent = parseInt(el.getAttribute("data-count"), 10) || 0;
+            },
+          );
+        });
+
+        function animateCounts(slide) {
+          var counters = slide.querySelectorAll("[data-count]");
+          Array.prototype.forEach.call(counters, function (el) {
+            if (el._raf) cancelAnimationFrame(el._raf);
+            var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+            if (reduce) {
+              el.textContent = target;
+              return;
+            }
+            var start = performance.now();
+            function step(now) {
+              var p = Math.min(1, (now - start) / 900);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) el._raf = requestAnimationFrame(step);
+            }
+            el._raf = requestAnimationFrame(step);
+          });
+        }
+
+        function finalizeCounts() {
+          Array.prototype.forEach.call(
+            document.querySelectorAll("[data-count]"),
+            function (el) {
+              if (el._raf) cancelAnimationFrame(el._raf);
+              el.textContent = parseInt(el.getAttribute("data-count"), 10) || 0;
+            },
+          );
+        }
+
+        window.addEventListener("beforeprint", finalizeCounts);
+
+        function updateNotes() {
+          var note = slides[current].querySelector(".notes");
+          notesContent.innerHTML = note
+            ? note.innerHTML
+            : "<p>No notes for this slide.</p>";
+          notesContent.scrollTop = 0;
+        }
+
+        function syncChrome() {
+          progress.style.width = ((current + 1) / total) * 100 + "%";
+          counter.textContent =
+            String(current + 1).padStart(2, "0") +
+            " / " +
+            String(total).padStart(2, "0");
+          chromeTitle.textContent =
+            slides[current].getAttribute("data-title") || "";
+          updateNotes();
+        }
+
+        function goTo(n, initial) {
+          n = Math.max(0, Math.min(total - 1, n));
+          if (n === current && !initial) return;
+          var dir = n > current ? 1 : -1;
+          var old = slides[current];
+          var next = slides[n];
+
+          if (old && old !== next) {
+            old.style.setProperty("--enter-x", dir > 0 ? "-5%" : "5%");
+            old.classList.remove("is-active");
+            old.setAttribute("aria-hidden", "true");
+            old.inert = true;
+          }
+
+          current = n;
+          next.style.setProperty("--enter-x", dir > 0 ? "5%" : "-5%");
+          void next.offsetWidth;
+          next.classList.add("is-active");
+          next.removeAttribute("aria-hidden");
+          next.inert = false;
+
+          var inner = next.querySelector(".slide-inner");
+          if (inner) inner.scrollTop = 0;
+
+          syncChrome();
+          animateCounts(next);
+
+          try {
+            history.replaceState(null, "", "#slide-" + (n + 1));
+          } catch (err) {}
+        }
+
+        function toggleNotes(force) {
+          notesOpen = typeof force === "boolean" ? force : !notesOpen;
+          notesPanel.classList.toggle("open", notesOpen);
+          notesBtn.setAttribute("aria-pressed", String(notesOpen));
+          if (notesOpen) updateNotes();
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement
+                .requestFullscreen()
+                .catch(function () {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+
+        document.getElementById("prev").addEventListener("click", function () {
+          goTo(current - 1);
+        });
+        document.getElementById("next").addEventListener("click", function () {
+          goTo(current + 1);
+        });
+        notesBtn.addEventListener("click", function () {
+          toggleNotes();
+        });
+        document
+          .getElementById("notes-close")
+          .addEventListener("click", function () {
+            toggleNotes(false);
+          });
+        document
+          .getElementById("toggle-full")
+          .addEventListener("click", toggleFullscreen);
+
+        document.addEventListener("keydown", function (e) {
+          var target = e.target;
+          if (
+            target instanceof Element &&
+            target.closest("input, textarea, select, [contenteditable]")
+          )
+            return;
+          if (
+            (e.key === " " || e.key === "Enter") &&
+            target instanceof Element &&
+            target.closest("button, a")
+          )
+            return;
+          switch (e.key) {
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+              e.preventDefault();
+              goTo(current + 1);
+              break;
+            case "ArrowLeft":
+            case "PageUp":
+              e.preventDefault();
+              goTo(current - 1);
+              break;
+            case "Home":
+              e.preventDefault();
+              goTo(0);
+              break;
+            case "End":
+              e.preventDefault();
+              goTo(total - 1);
+              break;
+            case "n":
+            case "N":
+              toggleNotes();
+              break;
+            case "f":
+            case "F":
+              toggleFullscreen();
+              break;
+            case "Escape":
+              if (notesOpen) toggleNotes(false);
+              break;
+          }
+        });
+
+        var startX = null;
+        var startY = null;
+        var deck = document.getElementById("deck");
+
+        deck.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse") return;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        deck.addEventListener("pointerup", function (e) {
+          if (startX === null) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            goTo(current + (dx < 0 ? 1 : -1));
+          }
+          startX = null;
+        });
+
+        var match = location.hash.match(/slide-(\d+)/);
+        var start = match
+          ? Math.max(0, Math.min(total - 1, parseInt(match[1], 10) - 1))
+          : 0;
+        if (start === 0) {
+          syncChrome();
+          animateCounts(slides[0]);
+        } else {
+          goTo(start, true);
+        }
+      })();
+    </script>
+  </body>
+</html>
