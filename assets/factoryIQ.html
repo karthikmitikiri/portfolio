@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FactoryIQ - Project Presentation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background:
+          radial-gradient(900px 600px at 10% -10%, #35d06a29, transparent),
+          radial-gradient(800px 500px at 100% 110%, #f5b5441f, transparent),
+          #050b07;
+        color: #e9f6ec;
+        font:
+          16px/1.55 "Segoe UI",
+          system-ui,
+          sans-serif;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      section {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        padding: 40px 5vw 110px;
+        overflow: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(40px);
+        transition: 0.5s;
+      }
+      section.on {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      section > div {
+        width: min(1180px, 100%);
+        margin: auto;
+      }
+      .title {
+        text-align: center;
+      }
+      h1 {
+        font-size: clamp(3rem, 10vw, 8rem);
+        line-height: 1.05;
+      }
+      h1 span {
+        color: #35d06a;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+      }
+      h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+      .tag {
+        color: #35d06a;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .lead {
+        color: #93ab9b;
+        font-size: 1.1rem;
+        margin: 10px 0 22px;
+      }
+      .g,
+      .flow {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .g2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .g3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .g4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .flow {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .card {
+        background: #ffffff0b;
+        border: 1px solid #7edc9b29;
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .card p {
+        color: #93ab9b;
+        font-size: 0.93rem;
+      }
+      .card small {
+        color: #f5b544;
+      }
+      aside {
+        display: none;
+      }
+      #notes {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 60px;
+        background: #07100af7;
+        border-top: 1px solid #7edc9b55;
+        padding: 16px 5vw;
+        display: none;
+      }
+      #notes.on {
+        display: block;
+      }
+      footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 60px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        padding: 0 5vw;
+      }
+      button {
+        background: #ffffff0d;
+        border: 1px solid #7edc9b40;
+        color: inherit;
+        border-radius: 9px;
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+      #bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #35d06a, #f5b544);
+        transition: width 0.5s;
+      }
+      @media (max-width: 800px) {
+        .g,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media print {
+        body {
+          overflow: visible;
+          height: auto;
+        }
+        section {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          break-after: page;
+          min-height: 100vh;
+        }
+        footer,
+        #notes,
+        #bar {
+          display: none !important;
+        }
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(#7edc9b12 1px, transparent 1px),
+          linear-gradient(90deg, #7edc9b12 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse, #000 20%, transparent 78%);
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        width: 460px;
+        height: 460px;
+        left: -150px;
+        top: -160px;
+        border-radius: 50%;
+        background: #1f9d4d;
+        filter: blur(90px);
+        opacity: 0.25;
+        pointer-events: none;
+        animation: drift 16s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translate(70px, 50px) scale(1.15);
+        }
+      }
+      section {
+        transform: translateX(5%) scale(0.98);
+        transition:
+          opacity 0.5s,
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.5s;
+      }
+      section.on {
+        transform: none;
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .tag::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: #35d06a;
+      }
+      .title .tag {
+        justify-content: center;
+      }
+      h1 {
+        font-weight: 800;
+        letter-spacing: -0.045em;
+      }
+      h1 span {
+        background: linear-gradient(120deg, #7bf0a3, #35d06a 45%, #f5b544);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px #35d06a55);
+      }
+      h2 {
+        letter-spacing: -0.025em;
+      }
+      .lead {
+        max-width: 70ch;
+      }
+      .title .lead {
+        margin-inline: auto;
+      }
+      .title p:nth-last-child(2) {
+        display: inline-block;
+        border: 1px solid #7edc9b40;
+        border-radius: 99px;
+        padding: 8px 20px;
+        margin-bottom: 22px;
+        font-size: 0.85rem;
+        background: #ffffff08;
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(158deg, #ffffff12, #ffffff04);
+        box-shadow: 0 26px 50px -34px #000;
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: linear-gradient(90deg, #35d06a, #f5b544, transparent);
+        opacity: 0.7;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        border-color: #7edc9b77;
+        box-shadow: 0 26px 50px -24px #35d06a55;
+      }
+      .flow {
+        gap: 24px;
+      }
+      .flow .card {
+        overflow: visible;
+      }
+      .flow .card small {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid #f5b54466;
+        background: #f5b54414;
+        margin-bottom: 12px;
+        font-weight: 700;
+      }
+      .flow .card:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: -20px;
+        top: 42%;
+        color: #35d06a;
+      }
+      section.on .card {
+        animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.09s !important;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.18s !important;
+      }
+      .card:nth-child(4) {
+        animation-delay: 0.27s !important;
+      }
+      .card:nth-child(5) {
+        animation-delay: 0.36s !important;
+      }
+      .card:nth-child(6) {
+        animation-delay: 0.45s !important;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+      }
+      footer {
+        background: linear-gradient(transparent, #050b07ee);
+      }
+      #count {
+        margin-right: auto;
+        font-family: monospace;
+        color: #93ab9b;
+      }
+      button {
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #35d06a26;
+        transform: translateY(-2px);
+      }
+      @media (max-width: 800px) {
+        .flow .card::after {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      @media print {
+        body::before,
+        body::after {
+          display: none;
+        }
+        .card {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <main>
+      <section class="title">
+        <div>
+          <p class="tag">Project presentation · 2026</p>
+          <h1>FACTORY<span>IQ</span></h1>
+          <p class="lead">
+            A manufacturing client portal, from R&amp;D to after-sales.
+          </p>
+          <p>React · Spring Boot · Spring Security · MySQL</p>
+          <p><b>By Mitikiri Karthik</b> · December 2026</p>
+        </div>
+        <aside>Introduce yourself and the portal in two lines.</aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">02 · The brief</p>
+          <h2>One portal for clients and manufacturer</h2>
+          <p class="lead">
+            Clients should see where their product stands without asking by
+            email.
+          </p>
+          <div class="g g2">
+            <div class="card">
+              <h3>The problem</h3>
+              <p>
+                Program status, quality issues, stock and repairs sit in
+                different places.
+              </p>
+            </div>
+            <div class="card">
+              <h3>The portal</h3>
+              <p>
+                One login shows programs from R&amp;D through production to
+                after-sales.
+              </p>
+            </div>
+          </div>
+          <div class="g g3">
+            <div class="card">
+              <h3>11 pages</h3>
+              <p>From dashboard to alerts</p>
+            </div>
+            <div class="card">
+              <h3>2 roles</h3>
+              <p>Admin and client</p>
+            </div>
+            <div class="card">
+              <h3>3 companies</h3>
+              <p>In the sample data</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          This is a prototype with sample data, built with AI assistance. Say so
+          early.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">03 · Stack</p>
+          <h2>Three layers</h2>
+          <p class="lead">
+            A React front end, a Spring Boot REST API and a MySQL database.
+          </p>
+          <div class="g g3">
+            <div class="card">
+              <h3>React 18 + Vite</h3>
+              <p>Screens, charts, search, dark mode and responsive layout.</p>
+            </div>
+            <div class="card">
+              <h3>Spring Boot 3</h3>
+              <p>REST controllers on Java 17 or later, with Spring Data JPA.</p>
+            </div>
+            <div class="card">
+              <h3>MySQL 8</h3>
+              <p>Stores users, programs, records and history.</p>
+            </div>
+            <div class="card">
+              <h3>Spring Security</h3>
+              <p>Filter chain that protects the API.</p>
+            </div>
+            <div class="card">
+              <h3>JWT</h3>
+              <p>Signed tokens that expire after 8 hours.</p>
+            </div>
+            <div class="card">
+              <h3>BCrypt</h3>
+              <p>Hashes passwords and recovery words.</p>
+            </div>
+          </div>
+        </div>
+        <aside>Group them: screens, API, data, then security.</aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">04 · Architecture</p>
+          <h2>How the pieces connect</h2>
+          <p class="lead">The browser exchanges JSON with the API.</p>
+          <div class="flow">
+            <div class="card">
+              <small>01</small>
+              <h3>React</h3>
+              <p>Sends requests with a Bearer token</p>
+            </div>
+            <div class="card">
+              <small>02</small>
+              <h3>Security filter</h3>
+              <p>Validates the JWT</p>
+            </div>
+            <div class="card">
+              <small>03</small>
+              <h3>Controllers</h3>
+              <p>Api, Account, Extra</p>
+            </div>
+            <div class="card">
+              <small>04</small>
+              <h3>Repositories</h3>
+              <p>Spring Data JPA</p>
+            </div>
+            <div class="card">
+              <small>05</small>
+              <h3>MySQL</h3>
+              <p>Source of truth</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          Unlike server-rendered pages, the API returns data and React draws the
+          screen.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">05 · One request</p>
+          <h2>Loading the dashboard</h2>
+          <p class="lead">What happens after sign-in.</p>
+          <div class="flow">
+            <div class="card">
+              <small>01</small>
+              <h3>Request</h3>
+              <p>GET /api/data with the token</p>
+            </div>
+            <div class="card">
+              <small>02</small>
+              <h3>Verify</h3>
+              <p>Signature and expiry are checked</p>
+            </div>
+            <div class="card">
+              <small>03</small>
+              <h3>Filter</h3>
+              <p>Clients get only their company’s programs</p>
+            </div>
+            <div class="card">
+              <small>04</small>
+              <h3>Respond</h3>
+              <p>Programs and records as JSON</p>
+            </div>
+            <div class="card">
+              <small>05</small>
+              <h3>Render</h3>
+              <p>Cards and graphs; refresh every 8 seconds</p>
+            </div>
+          </div>
+        </div>
+        <aside>The refresh is polling, not WebSockets.</aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">06 · Features</p>
+          <h2>What users can do</h2>
+          <p class="lead">All modules are linked to a program.</p>
+          <div class="g g3">
+            <div class="card">
+              <h3>Dashboard</h3>
+              <p>Key figures, output against plan and health graph.</p>
+            </div>
+            <div class="card">
+              <h3>Programs</h3>
+              <p>Stage, progress and Green, Yellow or Red health.</p>
+            </div>
+            <div class="card">
+              <h3>Operations</h3>
+              <p>Quality, supply chain, after-sales and documents.</p>
+            </div>
+            <div class="card">
+              <h3>Schedule and production</h3>
+              <p>Milestone timeline, work orders and defect Pareto.</p>
+            </div>
+            <div class="card">
+              <h3>Stock and certificates</h3>
+              <p>Low stock and expiry warnings.</p>
+            </div>
+            <div class="card">
+              <h3>Collaboration and alerts</h3>
+              <p>Comments, files, search and change history.</p>
+            </div>
+          </div>
+        </div>
+        <aside>Pick three to discuss; the demo shows the rest.</aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">07 · Accounts</p>
+          <h2>Register, sign in, recover</h2>
+          <p class="lead">Each account belongs to one company.</p>
+          <div class="flow">
+            <div class="card">
+              <small>01</small>
+              <h3>Register</h3>
+              <p>Name, email, contact, designation and company</p>
+            </div>
+            <div class="card">
+              <small>02</small>
+              <h3>Sign in</h3>
+              <p>Password checked against its hash</p>
+            </div>
+            <div class="card">
+              <small>03</small>
+              <h3>Token</h3>
+              <p>A signed JWT is returned</p>
+            </div>
+            <div class="card">
+              <small>04</small>
+              <h3>Profile</h3>
+              <p>Details shown from the top bar</p>
+            </div>
+            <div class="card">
+              <small>05</small>
+              <h3>Reset</h3>
+              <p>A recovery word sets a new password</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          The app sends no email, which is why it uses a recovery word.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">08 · Security</p>
+          <h2>Access is enforced on the server</h2>
+          <p class="lead">Hiding a button is not protection.</p>
+          <div class="g g2">
+            <div class="card">
+              <h3>Open endpoints</h3>
+              <p>
+                Only login, register and password reset work without a token.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Admin rule</h3>
+              <p>Only admins can change record statuses.</p>
+            </div>
+            <div class="card">
+              <h3>Company segregation</h3>
+              <p>The API filters data by the client’s company.</p>
+            </div>
+            <div class="card">
+              <h3>Stored secrets</h3>
+              <p>Passwords and recovery words are BCrypt hashes.</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          Be open about gaps: no rate limiting or account approval, and HTTPS is
+          not set up.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">09 · Data model</p>
+          <h2>Four tables</h2>
+          <p class="lead">
+            Records point to a program by its ID. No foreign keys are declared.
+          </p>
+          <div class="g g4">
+            <div class="card">
+              <h3>app_user</h3>
+              <p>Username, password hash, role, company and contact details.</p>
+            </div>
+            <div class="card">
+              <h3>program</h3>
+              <p>Name, company, site, owner, stage, health and output.</p>
+            </div>
+            <div class="card">
+              <h3>item</h3>
+              <p>Quality, supply, service and document records.</p>
+            </div>
+            <div class="card">
+              <h3>entry</h3>
+              <p>
+                Milestones, stock, certificates, files, comments and history.
+              </p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          Foreign keys and JPA relationships are a sensible next improvement.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">10 · Lessons</p>
+          <h2>Problems I had to solve</h2>
+          <p class="lead">Each came up while getting the portal running.</p>
+          <div class="g g2">
+            <div class="card">
+              <h3>Maven not recognised</h3>
+              <p>
+                Fixed the path and ran commands from the folder holding pom.xml.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Token header mismatch</h3>
+              <p>
+                Moving to JWT meant the front end had to send Authorization:
+                Bearer.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Misleading errors</h3>
+              <p>
+                A short contact number produced a message about the password.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Vague server error</h3>
+              <p>
+                One message covered every failure, so check the backend
+                directly.
+              </p>
+            </div>
+          </div>
+        </div>
+        <aside>Tell one as symptom, cause, fix and lesson.</aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">11 · Demo</p>
+          <h2>Three minutes, two roles</h2>
+          <p class="lead">
+            Start MySQL, the backend and the front end beforehand.
+          </p>
+          <div class="g g2">
+            <div class="card">
+              <h3>As a client</h3>
+              <p>
+                Register, sign in, view the dashboard, raise a quality issue and
+                open your profile.
+              </p>
+            </div>
+            <div class="card">
+              <h3>As admin</h3>
+              <p>
+                Sign in, find the new issue, change its status and show the
+                change history.
+              </p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          Register a client under Acme Aerospace. Demo admin: admin / admin123.
+          Test the flow once before presenting.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">12 · Next steps</p>
+          <h2>What I would build next</h2>
+          <p class="lead">Gaps to close before real use.</p>
+          <div class="g g3">
+            <div class="card">
+              <h3>Account approval</h3>
+              <p>Stop anyone joining any company.</p>
+            </div>
+            <div class="card">
+              <h3>Automated tests</h3>
+              <p>Cover the access rules.</p>
+            </div>
+            <div class="card">
+              <h3>Integrations</h3>
+              <p>Connect ERP and factory systems.</p>
+            </div>
+            <div class="card">
+              <h3>Full workflows</h3>
+              <p>NCR/CAPA, repair and warranty steps.</p>
+            </div>
+            <div class="card">
+              <h3>Better storage</h3>
+              <p>Move uploads out of the database.</p>
+            </div>
+            <div class="card">
+              <h3>Deployment</h3>
+              <p>Docker, HTTPS and environment secrets.</p>
+            </div>
+          </div>
+        </div>
+        <aside>
+          3D viewers, control charts and predictive insights are also not built.
+        </aside>
+      </section>
+      <section>
+        <div>
+          <p class="tag">13 · Close</p>
+          <h2>Thank you. Questions?</h2>
+          <p class="lead">
+            A working prototype that brings program visibility into one place.
+          </p>
+          <div class="g g3">
+            <div class="card">
+              <h3>Why JWT?</h3>
+              <p>The server keeps no session list.</p>
+            </div>
+            <div class="card">
+              <h3>Sign out on restart?</h3>
+              <p>Without JWT_SECRET, a new key is generated.</p>
+            </div>
+            <div class="card">
+              <h3>Production ready?</h3>
+              <p>No. It is a prototype with sample data.</p>
+            </div>
+          </div>
+        </div>
+        <aside>Answer briefly, then stop.</aside>
+      </section>
+    </main>
+    <div id="notes"></div>
+    <footer>
+      <span id="count"></span><button id="prev">← Prev</button
+      ><button id="next">Next →</button><button id="nb">Notes (N)</button
+      ><button id="fb">Full (F)</button>
+    </footer>
+    <script>
+      const s = [...document.querySelectorAll("section")],
+        $ = (id) => document.getElementById(id);
+      let i = 0;
+      function go(n) {
+        i = Math.max(0, Math.min(s.length - 1, n));
+        s.forEach((x, k) => x.classList.toggle("on", k === i));
+        $("count").textContent = i + 1 + " / " + s.length;
+        $("bar").style.width = ((i + 1) / s.length) * 100 + "%";
+        $("notes").textContent = s[i].querySelector("aside").textContent;
+      }
+      const notes = () => $("notes").classList.toggle("on"),
+        full = () =>
+          document.fullscreenElement
+            ? document.exitFullscreen()
+            : document.documentElement.requestFullscreen();
+      $("prev").onclick = () => go(i - 1);
+      $("next").onclick = () => go(i + 1);
+      $("nb").onclick = notes;
+      $("fb").onclick = full;
+      addEventListener("keydown", (e) => {
+        const k = e.key;
+        if (["ArrowRight", "PageDown", " "].includes(k)) {
+          e.preventDefault();
+          go(i + 1);
+        } else if (["ArrowLeft", "PageUp"].includes(k)) go(i - 1);
+        else if (k === "n" || k === "N") notes();
+        else if (k === "f" || k === "F") full();
+      });
+      go(0);
+    </script>
+  </body>
+</html>

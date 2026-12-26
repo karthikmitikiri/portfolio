@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-labelledby="charTitle charDesc">
+  <title id="charTitle">3D style illustration of a young software developer</title>
+  <desc id="charDesc">A smiling young developer with wavy brown hair, a white shirt and suspenders, holding an open laptop with code on screen and pointing upward.</desc>
+  <defs>
+    <radialGradient id="skin" cx="42%" cy="34%" r="78%">
+      <stop offset="0" stop-color="#FFE6CE"/>
+      <stop offset=".52" stop-color="#F8C29A"/>
+      <stop offset="1" stop-color="#DE9668"/>
+    </radialGradient>
+    <linearGradient id="armSkin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD8BB"/>
+      <stop offset=".6" stop-color="#F2B38A"/>
+      <stop offset="1" stop-color="#DA9064"/>
+    </linearGradient>
+    <linearGradient id="armSkinV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9A77D"/>
+      <stop offset=".5" stop-color="#F8C29A"/>
+      <stop offset="1" stop-color="#FFE0C8"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#EEF3F4"/>
+      <stop offset="1" stop-color="#CBD8DB"/>
+    </linearGradient>
+    <linearGradient id="shirtSleeve" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#E6EEF0"/>
+      <stop offset="1" stop-color="#BFCFD3"/>
+    </linearGradient>
+    <linearGradient id="shirtShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#93A9AE" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#93A9AE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shirtShadeR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#8CA3A8" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8CA3A8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="strap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#935C34"/>
+      <stop offset=".5" stop-color="#7A4624"/>
+      <stop offset="1" stop-color="#4B2913"/>
+    </linearGradient>
+    <linearGradient id="hairDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A4226"/>
+      <stop offset="1" stop-color="#2D1A0D"/>
+    </linearGradient>
+    <linearGradient id="hairMid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9D6A3E"/>
+      <stop offset=".55" stop-color="#6E4425"/>
+      <stop offset="1" stop-color="#3E2514"/>
+    </linearGradient>
+    <linearGradient id="hairLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C18A57"/>
+      <stop offset="1" stop-color="#85552F"/>
+    </linearGradient>
+    <radialGradient id="eyeWhite" cx="50%" cy="62%" r="62%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".72" stop-color="#F3F8F8"/>
+      <stop offset="1" stop-color="#CBDCDE"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#C98B52"/>
+      <stop offset=".55" stop-color="#7C4A24"/>
+      <stop offset="1" stop-color="#3A1F0E"/>
+    </radialGradient>
+    <linearGradient id="laptopShell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF3F4"/>
+      <stop offset=".5" stop-color="#B9C7CB"/>
+      <stop offset="1" stop-color="#81959A"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12302C"/>
+      <stop offset=".55" stop-color="#0B1D1B"/>
+      <stop offset="1" stop-color="#081211"/>
+    </linearGradient>
+    <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".88" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="fade" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="560">
+      <rect x="0" y="0" width="480" height="560" fill="url(#fadeG)"/>
+    </mask>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <clipPath id="mouthClip">
+      <path d="M198 226 C214 238 250 238 266 226 C262 248 248 258 232 258 C216 258 202 248 198 226 Z"/>
+    </clipPath>
+  </defs>
+
+  <g mask="url(#fade)">
+    <!-- ambient floor glow -->
+    <ellipse cx="240" cy="512" rx="190" ry="46" fill="#35C6AE" opacity=".16" filter="url(#soft)"/>
+
+    <!-- ===== raised arm (viewer right) ===== -->
+    <g>
+      <!-- forearm -->
+      <path d="M397 394 L417 334" stroke="url(#armSkinV)" stroke-width="27" stroke-linecap="round" fill="none"/>
+      <path d="M407 393 L424 342" stroke="#C57F56" stroke-width="7" stroke-linecap="round" opacity=".45" fill="none"/>
+      <!-- palm -->
+      <ellipse cx="421" cy="306" rx="21" ry="24" transform="rotate(8 421 306)" fill="url(#skin)"/>
+      <!-- curled fingers -->
+      <ellipse cx="430" cy="287" rx="10" ry="8.5" transform="rotate(18 430 287)" fill="#F6BA91"/>
+      <ellipse cx="437" cy="298" rx="10.5" ry="8.5" transform="rotate(14 437 298)" fill="#F3B389"/>
+      <ellipse cx="439" cy="310" rx="10" ry="8" transform="rotate(10 439 310)" fill="#EFA97F"/>
+      <path d="M428 283 C431 284 434 287 435 290 M435 294 C438 295 441 298 442 301 M437 306 C440 307 443 310 444 313" stroke="#C9835A" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".7"/>
+      <!-- pointing index finger -->
+      <path d="M412 294 L406 252" stroke="url(#armSkinV)" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <path d="M409 293 L403 255" stroke="#FFE8D4" stroke-width="3.5" stroke-linecap="round" opacity=".6" fill="none"/>
+      <!-- thumb -->
+      <path d="M406 318 L396 294" stroke="url(#armSkin)" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <!-- palm shading -->
+      <path d="M410 318 C418 326 432 324 440 312" stroke="#CE8860" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+      <!-- rolled sleeve cuff -->
+      <ellipse cx="395" cy="392" rx="31" ry="16" transform="rotate(36 395 392)" fill="#F3F7F8"/>
+      <ellipse cx="395" cy="392" rx="31" ry="16" transform="rotate(36 395 392)" fill="none" stroke="#C2D1D4" stroke-width="2.5"/>
+      <ellipse cx="396" cy="391" rx="21" ry="9" transform="rotate(36 396 391)" fill="none" stroke="#CBD9DB" stroke-width="2"/>
+      <!-- upper sleeve -->
+      <path d="M320 322 C350 310 376 326 388 350 L414 386 C420 404 402 422 382 414 L334 384 C316 368 312 342 320 322 Z" fill="url(#shirtSleeve)"/>
+      <path d="M384 410 L338 378 C324 364 320 346 324 330" stroke="#B9C9CD" stroke-width="2.5" fill="none" opacity=".7"/>
+      <path d="M340 332 C356 334 368 344 376 358" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+    </g>
+
+    <!-- ===== torso ===== -->
+    <g>
+      <path d="M168 304 C136 312 110 334 102 372 C96 404 92 436 92 470 L94 600 L370 600 L370 470 C370 432 366 392 356 360 C348 332 322 312 298 304 C284 320 262 330 232 330 C202 330 182 320 168 304 Z" fill="url(#shirt)"/>
+      <!-- side shading -->
+      <path d="M168 304 C136 312 110 334 102 372 C96 404 92 436 92 470 L94 600 L146 600 C136 500 140 398 178 322 Z" fill="url(#shirtShade)" opacity=".5"/>
+      <path d="M298 304 C322 312 348 332 356 360 C366 392 370 432 370 470 L370 600 L332 600 C342 500 338 398 294 322 Z" fill="url(#shirtShadeR)" opacity=".35"/>
+      <!-- teal rim light -->
+      <path d="M300 306 C324 314 348 334 356 360 C366 392 370 432 370 470 L370 560" stroke="#62EEDB" stroke-width="3.5" fill="none" opacity=".65" stroke-linecap="round"/>
+      <!-- fold hints -->
+      <path d="M148 362 C152 380 150 394 144 408 M332 358 C329 374 331 388 338 400 M132 486 C140 500 140 520 136 536" stroke="#BCCDD0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".65"/>
+      <!-- pocket -->
+      <rect x="302" y="390" width="36" height="38" rx="5" fill="none" stroke="#C6D4D7" stroke-width="2"/>
+      <path d="M302 400 L338 400" stroke="#C6D4D7" stroke-width="2"/>
+      <!-- suspenders -->
+      <path d="M160 306 L188 296 C190 398 198 480 200 600 L168 600 C166 500 154 396 150 316 Z" fill="url(#strap)"/>
+      <path d="M278 296 L306 308 C314 398 306 480 302 600 L270 600 C276 500 288 398 290 314 Z" fill="url(#strap)"/>
+      <path d="M166 322 C170 404 180 492 183 574" stroke="#C08A5C" stroke-width="2.5" fill="none" opacity=".55" stroke-linecap="round"/>
+      <path d="M298 322 C298 404 290 492 286 574" stroke="#C08A5C" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"/>
+      <!-- strap clips -->
+      <g transform="rotate(-3 186 452)">
+        <rect x="172" y="442" width="28" height="19" rx="4" fill="url(#laptopShell)" stroke="#6E8388" stroke-width="2"/>
+        <rect x="178" y="447" width="16" height="9" rx="2" fill="#8FA3A8"/>
+      </g>
+      <g transform="rotate(3 290 452)">
+        <rect x="276" y="442" width="28" height="19" rx="4" fill="url(#laptopShell)" stroke="#6E8388" stroke-width="2"/>
+        <rect x="282" y="447" width="16" height="9" rx="2" fill="#8FA3A8"/>
+      </g>
+      <!-- placket + buttons -->
+      <rect x="226" y="326" width="13" height="250" fill="#F5F8F8"/>
+      <path d="M226 326 L226 576 M239 326 L239 576" stroke="#C7D5D8" stroke-width="1.6"/>
+      <g fill="#FFFFFF" stroke="#ADBEC2" stroke-width="1.6">
+        <circle cx="232.5" cy="352" r="4.2"/>
+        <circle cx="233" cy="400" r="4.2"/>
+        <circle cx="233.5" cy="448" r="4.2"/>
+        <circle cx="234" cy="496" r="4.2"/>
+        <circle cx="234.5" cy="544" r="4.2"/>
+      </g>
+    </g>
+
+    <!-- ===== neck ===== -->
+    <path d="M204 242 L202 302 C214 316 250 316 262 302 L260 242 Z" fill="url(#armSkin)"/>
+    <path d="M204 250 C214 286 250 286 260 250 L260 240 L204 240 Z" fill="#B36E48" opacity=".6"/>
+
+    <!-- ===== collar ===== -->
+    <g>
+      <path d="M198 284 L232 322 L266 284 L264 310 C252 334 212 334 200 310 Z" fill="#B9C9CD"/>
+      <path d="M196 286 C182 296 172 314 176 336 L220 327 C224 316 228 306 233 299 Z" fill="#FFFFFF" stroke="#CBD8DB" stroke-width="2"/>
+      <path d="M270 286 C284 296 294 314 290 336 L246 327 C242 316 238 306 233 299 Z" fill="#F6F9FA" stroke="#CBD8DB" stroke-width="2"/>
+      <path d="M186 322 C190 310 198 300 208 294" stroke="#D5E0E2" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M280 322 C276 310 268 300 258 294" stroke="#D5E0E2" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ===== head ===== -->
+    <g>
+      <!-- ears -->
+      <ellipse cx="141" cy="184" rx="17" ry="23" fill="url(#skin)"/>
+      <ellipse cx="145" cy="186" rx="7.5" ry="12" fill="#D28A60" opacity=".7"/>
+      <ellipse cx="323" cy="184" rx="17" ry="23" fill="url(#skin)"/>
+      <ellipse cx="319" cy="186" rx="7.5" ry="12" fill="#D28A60" opacity=".7"/>
+
+      <!-- face -->
+      <path d="M232 74 C182 74 146 104 143 156 C141 186 142 208 153 228 C165 250 190 268 232 270 C274 268 299 250 311 228 C322 208 323 186 321 156 C318 104 282 74 232 74 Z" fill="url(#skin)"/>
+      <!-- face side shading -->
+      <path d="M143 158 C143 198 156 236 190 258 C170 240 157 212 155 168 Z" fill="#C9805A" opacity=".35"/>
+      <path d="M321 158 C321 198 308 236 274 258 C294 240 307 212 309 168 Z" fill="#C9805A" opacity=".3"/>
+      <!-- hairline soft shadow -->
+      <path d="M150 152 C170 120 208 108 232 112 C262 104 300 120 316 154 C300 114 268 94 232 94 C196 94 164 112 150 152 Z" fill="#B4714A" opacity=".4"/>
+      <!-- cheeks -->
+      <ellipse cx="173" cy="214" rx="18" ry="10" fill="#FF8A6C" opacity=".3"/>
+      <ellipse cx="291" cy="214" rx="18" ry="10" fill="#FF8A6C" opacity=".3"/>
+
+      <!-- eyes -->
+      <g>
+        <ellipse cx="196" cy="173" rx="25" ry="27" fill="url(#eyeWhite)"/>
+        <circle cx="198" cy="177" r="14" fill="url(#iris)"/>
+        <circle cx="198" cy="177" r="6.8" fill="#190E07"/>
+        <circle cx="192" cy="170" r="4.6" fill="#FFFFFF"/>
+        <circle cx="204" cy="183" r="2.2" fill="#FFFFFF" opacity=".8"/>
+        <path d="M170 168 C176 148 214 142 222 162" stroke="#4A2A16" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M174 192 C180 196 186 198 192 198" stroke="#D18E68" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+
+        <ellipse cx="268" cy="173" rx="25" ry="27" fill="url(#eyeWhite)"/>
+        <circle cx="266" cy="177" r="14" fill="url(#iris)"/>
+        <circle cx="266" cy="177" r="6.8" fill="#190E07"/>
+        <circle cx="260" cy="170" r="4.6" fill="#FFFFFF"/>
+        <circle cx="272" cy="183" r="2.2" fill="#FFFFFF" opacity=".8"/>
+        <path d="M242 162 C250 142 288 148 294 168" stroke="#4A2A16" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M290 192 C284 196 278 198 272 198" stroke="#D18E68" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+      </g>
+
+      <!-- eyebrows -->
+      <path d="M165 140 C180 125 206 124 223 135" stroke="#4E2E18" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M241 135 C258 124 284 125 299 140" stroke="#4E2E18" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M172 134 C184 126 200 125 212 130" stroke="#7C5232" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+      <path d="M252 130 C264 125 280 126 292 134" stroke="#7C5232" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+
+      <!-- nose -->
+      <ellipse cx="233" cy="204" rx="11" ry="8.5" fill="#E39B70"/>
+      <ellipse cx="231" cy="198" rx="6" ry="5" fill="#FFE9D6" opacity=".85"/>
+      <path d="M223 209 C226 213 230 213 232 211 C236 214 241 213 243 209" stroke="#B26F4B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M237 176 C240 184 241 190 240 194" stroke="#D08C64" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+
+      <!-- mouth -->
+      <path d="M198 226 C214 238 250 238 266 226 C262 248 248 258 232 258 C216 258 202 248 198 226 Z" fill="#5E231C"/>
+      <g clip-path="url(#mouthClip)">
+        <path d="M204 230 C218 240 246 240 260 230 C257 240 246 244 232 244 C218 244 207 240 204 230 Z" fill="#FFFFFF"/>
+        <ellipse cx="232" cy="255" rx="13" ry="6" fill="#D96C63"/>
+      </g>
+      <path d="M194 223 C200 228 206 230 212 230 M270 223 C264 228 258 230 252 230" stroke="#A9633F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M214 262 C224 267 240 267 250 262" stroke="#FFD6BA" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+
+      <!-- hair -->
+      <g>
+        <path d="M140 180 C120 168 110 142 117 114 C112 92 124 66 150 54 C170 34 204 24 238 26 C274 20 316 40 337 64 C357 80 363 110 355 138 C353 151 346 162 336 170 C334 152 324 134 308 120 C290 104 262 98 240 102 C214 100 186 108 168 122 C152 134 144 156 144 180 Z" fill="url(#hairDark)"/>
+        <!-- sideburn locks -->
+        <path d="M140 180 C133 162 135 144 144 130 C151 146 152 164 151 184 Z" fill="url(#hairMid)"/>
+        <path d="M336 170 C343 157 346 142 341 128 C334 142 330 154 328 172 Z" fill="url(#hairMid)"/>
+        <!-- main swoop left -->
+        <path d="M126 116 C118 88 138 60 172 48 C196 39 222 41 236 53 C210 53 186 67 174 87 C164 104 146 116 126 116 Z" fill="url(#hairMid)"/>
+        <!-- top swoop -->
+        <path d="M170 50 C190 30 232 22 262 34 C282 41 296 53 300 67 C278 53 248 55 224 67 C204 77 185 73 170 50 Z" fill="url(#hairLight)"/>
+        <!-- right wave -->
+        <path d="M262 34 C296 34 328 54 344 82 C353 97 353 113 346 125 C336 103 320 85 298 75 C282 67 270 52 262 34 Z" fill="url(#hairMid)"/>
+        <!-- forehead wave right -->
+        <path d="M300 74 C318 86 331 105 335 130 C314 118 298 108 278 105 C292 97 298 86 300 74 Z" fill="url(#hairDark)"/>
+        <!-- forehead wave left -->
+        <path d="M165 124 C174 104 192 91 216 87 C203 99 197 112 191 126 C182 121 173 121 165 124 Z" fill="url(#hairMid)"/>
+        <!-- stray curl -->
+        <path d="M204 38 C214 20 240 13 256 22 C240 24 228 32 220 44 Z" fill="url(#hairLight)"/>
+        <!-- grooves + highlights -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M148 76 C158 61 174 52 191 48" stroke="#DCA76F" stroke-width="4" opacity=".6"/>
+          <path d="M196 46 C210 39 228 38 242 44" stroke="#E8B885" stroke-width="4.5" opacity=".7"/>
+          <path d="M270 44 C292 48 310 60 322 74" stroke="#C58F5D" stroke-width="4" opacity=".65"/>
+          <path d="M324 86 C334 98 339 109 341 120" stroke="#A9754A" stroke-width="3.5" opacity=".7"/>
+          <path d="M158 94 C174 75 197 65 222 62" stroke="#3A2313" stroke-width="3.5" opacity=".55"/>
+          <path d="M246 60 C268 58 291 66 306 81" stroke="#3A2313" stroke-width="3.5" opacity=".6"/>
+          <path d="M188 112 C198 101 210 94 224 91" stroke="#3A2313" stroke-width="3" opacity=".5"/>
+        </g>
+        <!-- teal rim light on hair -->
+        <path d="M337 64 C356 80 362 110 354 138 C353 148 348 158 340 166" stroke="#62EEDB" stroke-width="3.5" fill="none" opacity=".6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- ===== left arm (viewer left, holding laptop) ===== -->
+    <g>
+      <path d="M138 340 L94 412" stroke="url(#shirtSleeve)" stroke-width="56" stroke-linecap="round" fill="none"/>
+      <path d="M118 370 C110 386 102 398 94 410" stroke="#B7C8CC" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="92" cy="414" rx="31" ry="16" transform="rotate(-56 92 414)" fill="#F3F7F8" stroke="#C2D1D4" stroke-width="2.5"/>
+      <path d="M96 422 L118 462" stroke="url(#armSkin)" stroke-width="28" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- ===== laptop ===== -->
+    <g transform="rotate(-6 116 438)">
+      <!-- palm behind edge -->
+      <ellipse cx="36" cy="484" rx="17" ry="19" fill="url(#skin)"/>
+      <!-- screen shell -->
+      <rect x="28" y="362" width="176" height="118" rx="13" fill="url(#laptopShell)"/>
+      <rect x="28" y="362" width="176" height="118" rx="13" fill="none" stroke="#F7FAFB" stroke-width="2" opacity=".7"/>
+      <rect x="36" y="370" width="160" height="102" rx="7" fill="#0A1413"/>
+      <rect x="42" y="376" width="148" height="90" rx="4" fill="url(#screenGrad)"/>
+      <!-- code on screen -->
+      <g>
+        <rect x="51" y="386" width="26" height="6" rx="3" fill="#F2C46B"/>
+        <rect x="81" y="386" width="38" height="6" rx="3" fill="#E8F4F2" opacity=".75"/>
+        <rect x="59" y="397" width="18" height="6" rx="3" fill="#62EEDB" opacity=".85"/>
+        <rect x="81" y="397" width="50" height="6" rx="3" fill="#35C6AE" opacity=".9"/>
+        <rect x="59" y="408" width="42" height="6" rx="3" fill="#E8F4F2" opacity=".45"/>
+        <rect x="105" y="408" width="22" height="6" rx="3" fill="#8FE6D9" opacity=".8"/>
+        <rect x="67" y="419" width="28" height="6" rx="3" fill="#F2C46B" opacity=".85"/>
+        <rect x="99" y="419" width="38" height="6" rx="3" fill="#35C6AE" opacity=".8"/>
+        <rect x="51" y="430" width="20" height="6" rx="3" fill="#35C6AE" opacity=".9"/>
+        <rect x="75" y="430" width="58" height="6" rx="3" fill="#E8F4F2" opacity=".4"/>
+        <rect x="59" y="441" width="34" height="6" rx="3" fill="#8FE6D9" opacity=".8"/>
+        <rect x="51" y="452" width="16" height="6" rx="3" fill="#F2C46B" opacity=".8"/>
+        <rect x="116" y="449" width="3.5" height="10" rx="1.5" fill="#62EEDB"/>
+      </g>
+      <!-- base -->
+      <rect x="12" y="484" width="208" height="15" rx="7.5" fill="url(#laptopShell)"/>
+      <rect x="12" y="484" width="208" height="15" rx="7.5" fill="none" stroke="#F1F6F7" stroke-width="1.6" opacity=".6"/>
+      <rect x="86" y="488" width="60" height="6" rx="3" fill="#7F9398" opacity=".75"/>
+      <!-- fingers gripping edge -->
+      <g fill="none" stroke="url(#armSkin)" stroke-width="10.5" stroke-linecap="round">
+        <path d="M44 466 L66 462"/>
+        <path d="M41 477 L65 474"/>
+        <path d="M42 488 L65 486"/>
+        <path d="M46 499 L64 497"/>
+      </g>
+      <path d="M62 466 C66 470 67 478 66 490" stroke="#C57F56" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

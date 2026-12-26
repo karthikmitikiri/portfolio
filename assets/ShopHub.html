@@ -1,0 +1,2913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHOPHUB - Project Presentation</title>
+    <style>
+      :root {
+        --bg: #050b07;
+        --line: rgba(126, 220, 155, 0.16);
+        --line2: rgba(126, 220, 155, 0.34);
+        --text: #e9f6ec;
+        --muted: #93ab9b;
+        --green: #35d06a;
+        --gold: #f5b544;
+        --radius: 16px;
+        --font: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.55;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .backdrop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            900px 600px at 12% -10%,
+            rgba(53, 208, 106, 0.16),
+            transparent 62%
+          ),
+          radial-gradient(
+            800px 500px at 95% 110%,
+            rgba(245, 181, 68, 0.1),
+            transparent 60%
+          ),
+          linear-gradient(180deg, #07100a, #050b07 55%, #040805);
+      }
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.35;
+        background-image:
+          linear-gradient(rgba(126, 220, 155, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(126, 220, 155, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse at center,
+          #000 20%,
+          transparent 78%
+        );
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.22;
+      }
+      .orb-a {
+        width: 420px;
+        height: 420px;
+        background: #1f9d4d;
+        top: -140px;
+        left: -100px;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      .orb-b {
+        width: 360px;
+        height: 360px;
+        background: #8a6a1f;
+        bottom: -160px;
+        right: -80px;
+        animation: drift 22s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes drift {
+        to {
+          transform: translate3d(48px, 34px, 0) scale(1.12);
+        }
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(64px, 8vh, 104px) clamp(20px, 5vw, 72px)
+          clamp(82px, 10vh, 112px);
+        opacity: 0;
+        transform: translateX(var(--enter-x, 5%)) scale(0.985);
+        transition:
+          opacity 0.5s ease,
+          transform 0.62s var(--ease);
+        pointer-events: none;
+      }
+      .slide.is-active {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .slide-inner {
+        width: min(1180px, 100%);
+        max-height: calc(100dvh - 200px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(126, 220, 155, 0.25) transparent;
+        padding-right: 4px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      .slide.is-active .reveal {
+        animation: rise 0.66s var(--ease) forwards;
+        animation-delay: calc(var(--d, 0) * 70ms + 90ms);
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 2px;
+        background: var(--green);
+        border-radius: 2px;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 3.1vw, 2.55rem);
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+        max-width: 76ch;
+        margin-top: 12px;
+      }
+      .slide-head {
+        margin-bottom: clamp(18px, 2.6vh, 28px);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .green {
+        color: var(--green);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .card {
+        background: linear-gradient(
+          158deg,
+          rgba(255, 255, 255, 0.062),
+          rgba(255, 255, 255, 0.018)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(14px, 1.8vw, 20px);
+        box-shadow: 0 24px 50px -34px #000;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .card:hover {
+        border-color: var(--line2);
+        transform: translateY(-3px);
+      }
+      .card h3 {
+        font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+        margin-bottom: 8px;
+      }
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: clamp(0.83rem, 1.15vw, 0.94rem);
+      }
+      .card ul {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+      }
+      .card ul li {
+        position: relative;
+        padding-left: 16px;
+      }
+      .card ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        opacity: 0.75;
+      }
+      .card-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .route {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--green);
+        background: rgba(53, 208, 106, 0.09);
+        border: 1px solid rgba(53, 208, 106, 0.24);
+        border-radius: 7px;
+        padding: 2px 8px;
+        margin-bottom: 10px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.74rem;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .chip b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+      }
+      :not(pre) > code {
+        font-size: 0.84em;
+        color: #b9f3cb;
+        background: rgba(53, 208, 106, 0.08);
+        border: 1px solid rgba(53, 208, 106, 0.16);
+        border-radius: 6px;
+        padding: 1px 6px;
+      }
+      pre.code {
+        font-family: var(--mono);
+        font-size: clamp(0.68rem, 1.05vw, 0.8rem);
+        line-height: 1.75;
+        color: #c8e9d3;
+        background: rgba(2, 10, 5, 0.7);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        overflow-x: auto;
+      }
+      pre.code .k {
+        color: var(--green);
+      }
+      pre.code .c {
+        color: var(--muted);
+      }
+      pre.code .a {
+        color: var(--gold);
+      }
+      .slide-title {
+        padding-top: clamp(56px, 7vh, 84px);
+      }
+      .title-inner {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .title-brand {
+        font-size: clamp(3.4rem, 10.5vw, 8rem);
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        margin: 6px 0 8px;
+        color: #fff;
+      }
+      .title-brand span {
+        background: linear-gradient(120deg, #7bf0a3, #35d06a 42%, #f5b544);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 26px rgba(53, 208, 106, 0.25));
+      }
+      .title-sub {
+        color: var(--muted);
+        font-size: clamp(0.98rem, 1.7vw, 1.3rem);
+        max-width: 58ch;
+        margin-bottom: 22px;
+      }
+      .title-stack {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .title-stack span {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.035);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        color: #cfe6d6;
+      }
+      .title-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 26px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .title-meta span:first-child {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .title-hint {
+        margin-top: 26px;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: rgba(147, 171, 155, 0.7);
+      }
+      .title-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(53, 208, 106, 0.3);
+        background: rgba(53, 208, 106, 0.08);
+        border-radius: 999px;
+        padding: 6px 14px;
+        color: #bff3cf;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .title-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+      }
+      .arch {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .arch-node {
+        flex: 1 1 0;
+        min-width: 0;
+        text-align: center;
+        background: linear-gradient(
+          170deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 10px;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .arch-node:hover {
+        border-color: var(--line2);
+        transform: translateY(-2px);
+      }
+      .arch-node strong {
+        display: block;
+        font-size: clamp(0.86rem, 1.25vw, 1rem);
+      }
+      .arch-node small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        margin-top: 5px;
+      }
+      .node-tag {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .arch-node.db .node-tag {
+        color: var(--gold);
+      }
+      .arch-arrow {
+        position: relative;
+        flex: 0 0 26px;
+        align-self: center;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(53, 208, 106, 0.1),
+          rgba(53, 208, 106, 0.7)
+        );
+        border-radius: 2px;
+      }
+      .arch-arrow::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: -4px;
+        border-left: 7px solid var(--green);
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+      }
+      .arch-arrow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+        animation: travel 2.2s linear infinite;
+      }
+      .arch-arrow:nth-of-type(2)::before {
+        animation-delay: 0.35s;
+      }
+      .arch-arrow:nth-of-type(4)::before {
+        animation-delay: 0.7s;
+      }
+      .arch-arrow:nth-of-type(6)::before {
+        animation-delay: 1.05s;
+      }
+      @keyframes travel {
+        from {
+          left: -4px;
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        to {
+          left: calc(100% - 2px);
+          opacity: 0;
+        }
+      }
+      .branch {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: linear-gradient(
+          90deg,
+          rgba(53, 208, 106, 0.07),
+          rgba(245, 181, 68, 0.04)
+        );
+        border: 1px dashed rgba(126, 220, 155, 0.26);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      .branch-icon {
+        flex: 0 0 auto;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--green);
+        border: 1px solid rgba(53, 208, 106, 0.24);
+        border-radius: 8px;
+        padding: 5px 9px;
+        background: rgba(53, 208, 106, 0.07);
+      }
+      .branch p {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .branch strong {
+        color: var(--text);
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 9px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(
+          rgba(53, 208, 106, 0.75),
+          rgba(53, 208, 106, 0.06)
+        );
+        transform: scaleY(0);
+        transform-origin: top;
+        border-radius: 2px;
+      }
+      .slide.is-active .timeline::before {
+        animation: grow 0.95s 0.18s var(--ease) forwards;
+      }
+      @keyframes grow {
+        to {
+          transform: scaleY(1);
+        }
+      }
+      .step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #0b1710;
+        border: 1px solid var(--line2);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        z-index: 1;
+        box-shadow: 0 0 0 4px rgba(5, 11, 7, 0.9);
+      }
+      .step-body {
+        background: linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.014)
+        );
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .step-body strong {
+        font-size: 0.88rem;
+      }
+      .step-body span {
+        color: var(--muted);
+        font-size: 0.79rem;
+      }
+      .step-body code {
+        font-size: 0.74rem;
+      }
+      .mini-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .stat {
+        flex: 1 1 120px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.45rem;
+        line-height: 1.1;
+        color: var(--green);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat span {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        z-index: 90;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--green), var(--gold));
+        box-shadow: 0 0 12px rgba(53, 208, 106, 0.5);
+        transition: width 0.5s var(--ease);
+      }
+      .chrome-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 16px clamp(18px, 3vw, 38px);
+        font-size: 0.66rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(147, 171, 155, 0.7);
+        pointer-events: none;
+      }
+      .brand-mini {
+        color: var(--text);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+      }
+      .brand-mini span {
+        color: var(--green);
+      }
+      #chrome-title {
+        max-width: 46ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+      }
+      .chrome-bottom {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 85;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px clamp(18px, 3vw, 38px);
+        background: linear-gradient(transparent, rgba(5, 11, 7, 0.88));
+        pointer-events: none;
+      }
+      .nav-hint {
+        color: rgba(147, 171, 155, 0.65);
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: auto;
+      }
+      .counter {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        padding-right: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .ctrl {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--text);
+        border-radius: 9px;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 0.72rem;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ctrl:hover {
+        background: rgba(53, 208, 106, 0.12);
+        border-color: rgba(53, 208, 106, 0.38);
+        transform: translateY(-1px);
+      }
+      .ctrl:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .ctrl kbd {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      #notes-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 82;
+        max-height: 46vh;
+        display: flex;
+        flex-direction: column;
+        background: rgba(7, 16, 10, 0.975);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--line);
+        transform: translateY(106%);
+        transition: transform 0.42s var(--ease);
+        box-shadow: 0 -30px 60px -30px #000;
+      }
+      #notes-panel.open {
+        transform: none;
+      }
+      .notes-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .notes-head strong {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      .notes-close {
+        appearance: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .notes-close:hover {
+        color: var(--text);
+        border-color: var(--line2);
+      }
+      #notes-content {
+        padding: 16px 22px 26px;
+        overflow-y: auto;
+        color: #b9cbbb;
+        font-size: 0.86rem;
+        line-height: 1.7;
+      }
+      #notes-content p {
+        margin-bottom: 9px;
+      }
+      #notes-content strong {
+        color: var(--text);
+      }
+      #notes-content .time {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+      }
+      #notes-content ul {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        margin: 4px 0 10px;
+      }
+      #notes-content li {
+        padding-left: 14px;
+        position: relative;
+      }
+      #notes-content li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green);
+        opacity: 0.7;
+      }
+      #notes-content em {
+        color: #d6e8da;
+        font-style: normal;
+      }
+      .notes {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .arch {
+          flex-wrap: wrap;
+        }
+        .arch-node {
+          flex: 1 1 150px;
+        }
+        .arch-arrow {
+          display: none;
+        }
+        .slide-inner {
+          max-height: calc(100dvh - 190px);
+        }
+      }
+      @media (max-width: 620px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .nav-hint {
+          display: none;
+        }
+        .slide {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        #chrome-title {
+          display: none;
+        }
+        .title-meta {
+          flex-direction: column;
+          gap: 4px;
+        }
+        .step-body {
+          display: block;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        body {
+          overflow: visible;
+          background: #fff;
+          color: #111;
+        }
+        .backdrop,
+        .progress-track,
+        .chrome-top,
+        .chrome-bottom,
+        #notes-panel {
+          display: none !important;
+        }
+        .slide {
+          position: static;
+          display: block;
+          opacity: 1;
+          transform: none;
+          page-break-after: always;
+          break-after: page;
+          padding: 32px;
+          min-height: 100vh;
+          pointer-events: auto;
+        }
+        .slide-inner {
+          max-height: none;
+          overflow: visible;
+          width: 100%;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          animation: none !important;
+        }
+        .card,
+        .arch-node,
+        .entity,
+        .pipe-node {
+          background: #f7faf8 !important;
+          border-color: #cfe3d5 !important;
+          box-shadow: none !important;
+        }
+        .lead,
+        .card p,
+        .card li,
+        .step-body span,
+        .entity ul,
+        .pipe-node small {
+          color: #44564a !important;
+        }
+        h2,
+        .card h3,
+        .step-body strong,
+        .entity li b,
+        .pipe-node strong {
+          color: #111 !important;
+        }
+        .eyebrow,
+        .route,
+        .node-tag,
+        .entity h4,
+        .card-label {
+          color: #1c7a3d !important;
+        }
+        pre.code {
+          background: #f1f6f3 !important;
+          color: #1d3325 !important;
+          border-color: #cfe3d5 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+    <header class="chrome-top" aria-hidden="true">
+      <span class="brand-mini">SHOP<span>HUB</span></span
+      ><span id="chrome-title"></span>
+    </header>
+    <main id="deck">
+      <section
+        class="slide slide-title is-active"
+        data-title="SHOPHUB"
+        aria-label="Title"
+      >
+        <div class="slide-inner title-inner">
+          <div class="title-badge reveal" style="--d: 0">
+            The project · 2026
+          </div>
+          <h1 class="title-brand reveal" style="--d: 1">
+            SHOP<span>HUB</span>
+          </h1>
+          <p class="title-sub reveal" style="--d: 2">
+            From a static storefront to a database-driven e-commerce
+            application.
+          </p>
+          <div class="title-stack reveal" style="--d: 3">
+            <span>Java 21</span><span>Jakarta Servlets 6</span
+            ><span>JSP + JSTL</span><span>MySQL 8</span><span>Tomcat 11</span>
+          </div>
+          <div class="title-meta reveal" style="--d: 4">
+            <span>By Mitikiri Karthik</span><span>October 2026</span>
+          </div>
+          <p class="title-hint reveal" style="--d: 5">
+            Use → or Space to move · N for speaker notes · F for fullscreen
+          </p>
+        </div>
+        <div class="notes">
+          <p class="time">0:00-0:45 · Opening</p>
+          <p>
+            <strong>Say:</strong> "Most e-commerce demos stop at a pretty page.
+            SHOPHUB goes all the way: products live in MySQL, users have
+            accounts and sessions, the cart survives page changes, checkout
+            writes real orders, and an admin can manage the store."
+          </p>
+          <p>
+            Introduce yourself in one line. Then set the roadmap:
+            <em
+              >why it exists, how it is built, the key flows, security, a live
+              demo, and what I learned.</em
+            >
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let me start with what this project
+            was before I touched it."
+          </p>
+          <p>
+            <strong>If you only have 10 minutes:</strong> slides 1, 2, 4, 5, 7,
+            8, 13, 14. Keep the demo to 90 seconds.
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The brief" aria-label="The brief">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">02 · The brief</p>
+            <h2 class="reveal" style="--d: 1">
+              From static pages to a living store
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The starting point was a set of static HTML pages. The goal was to
+              make every part of the store dynamic.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Where it started</div>
+              <ul>
+                <li>Static HTML with hard-coded products</li>
+                <li>No accounts, no cart, no persistence</li>
+                <li>Every content change meant editing markup</li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Where it is now</div>
+              <ul>
+                <li>MySQL-backed catalog with live categories</li>
+                <li>Registration, login, sessions and roles</li>
+                <li>Session cart, checkout and order history</li>
+                <li>Admin product CRUD, orders and messages</li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 5">
+            <span class="branch-icon">before → after</span>
+            <p>
+              <strong>Brochure site → working application.</strong> The design
+              stayed familiar; everything behind it became real.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 6">
+            <div class="stat">
+              <b><span class="count" data-count="14">0</span></b
+              ><span>Servlets</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="13">0</span></b
+              ><span>JSP views</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="5">0</span></b
+              ><span>DB tables</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="14">0</span></b
+              ><span>Seed products</span>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">0:45-1:45 · The brief</p>
+          <p>
+            <strong>Explain the starting point:</strong> static HTML, products
+            typed into the page, no memory between visits.
+          </p>
+          <p>
+            <strong>Then the goal in four verbs:</strong> store, authenticate,
+            transact, administer.
+          </p>
+          <p>
+            <strong>Numbers to point at:</strong> 14 servlets, 13 JSP views, 5
+            tables, 14 seeded products. These make the scope concrete.
+          </p>
+          <p>
+            <strong>Transition:</strong> "To deliver that, I chose a
+            deliberately old-school stack."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Tech stack" aria-label="Tech stack">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">03 · Stack</p>
+            <h2 class="reveal" style="--d: 1">Small stack, no hidden magic</h2>
+            <p class="lead reveal" style="--d: 2">
+              No Spring, no Maven, no ORM. Every layer is visible, so every
+              layer has to be understood.
+            </p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Language</div>
+              <h3>Java 21</h3>
+              <p>Strong typing; compiled with <code>--release 21</code>.</p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Controllers</div>
+              <h3>Jakarta Servlets 6</h3>
+              <p>
+                One servlet per route; <code>doGet</code> and
+                <code>doPost</code>.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <div class="card-label">Views</div>
+              <h3>JSP + JSTL 3</h3>
+              <p>Server-rendered HTML; no Java scriptlets in views.</p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <div class="card-label">Data</div>
+              <h3>MySQL 8</h3>
+              <p>Relational schema, foreign keys, transactions.</p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <div class="card-label">Access</div>
+              <h3>JDBC</h3>
+              <p>Hand-written DAOs; prepared statements everywhere.</p>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Runtime</div>
+              <h3>Tomcat 11</h3>
+              <p>Servlet container and JSP engine.</p>
+            </div>
+            <div class="card reveal" style="--d: 9">
+              <div class="card-label">Security</div>
+              <h3>BCrypt</h3>
+              <p>Adaptive password hashing at cost 10.</p>
+            </div>
+            <div class="card reveal" style="--d: 10">
+              <div class="card-label">Build</div>
+              <h3>javac + Bash</h3>
+              <p>
+                Two scripts: <code>build.sh</code> and <code>deploy.sh</code>.
+              </p>
+            </div>
+          </div>
+          <div class="chips reveal" style="--d: 11; margin-top: 16px">
+            <span class="chip"
+              ><b>Why this stack?</b> the servlet API is the foundation that
+              frameworks wrap</span
+            >
+            <span class="chip">Full control of classpath and deployment</span>
+            <span class="chip">Trade-off: more boilerplate</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">1:45-2:45 · Stack</p>
+          <p>
+            <strong>Emphasise the deliberate choice:</strong> "I wanted to see
+            the machinery that frameworks hide." No Spring, no Maven, no
+            Hibernate.
+          </p>
+          <p>
+            If asked why Java: strong typing, mature servlet ecosystem, and it
+            is the base of most enterprise Java frameworks.
+          </p>
+          <p>
+            <strong>Do not read all eight cards.</strong> Group them: language +
+            container, views, data, security, build.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Here is how those pieces fit
+            together."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Architecture"
+        aria-label="Architecture"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">04 · Architecture</p>
+            <h2 class="reveal" style="--d: 1">
+              Classic MVC, with filters around it
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              A request moves through a filter layer, a servlet controller, a
+              DAO, and then back out through a JSP view.
+            </p>
+          </div>
+          <div class="arch">
+            <div class="arch-node reveal" style="--d: 3">
+              <span class="node-tag">Client</span><strong>Browser</strong
+              ><small>Links, forms, session cookie</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 4">
+              <span class="node-tag">Cross-cutting</span><strong>Filters</strong
+              ><small>UTF-8, cart badge, auth + role</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 5">
+              <span class="node-tag">Controller</span
+              ><strong>Servlets ×14</strong
+              ><small>Routing, validation, orchestration</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 6">
+              <span class="node-tag">Persistence</span><strong>DAOs</strong
+              ><small>All SQL lives here</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node db reveal" style="--d: 7">
+              <span class="node-tag">Source of truth</span><strong>MySQL</strong
+              ><small>5 tables, foreign keys</small>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 8">
+            <span class="branch-icon">forward()</span>
+            <p>
+              <strong>View layer:</strong> servlets forward to JSP + JSTL (13
+              views). Shared <code>header.jspf</code> and
+              <code>footer.jspf</code> fragments keep the layout consistent. The
+              JSP response is HTML, not JSON.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 9">
+            <div class="stat">
+              <b>Model</b><span>Product · User · OrderInfo · CartEntry</span>
+            </div>
+            <div class="stat">
+              <b>DAO</b><span>Product · User · Order · Message</span>
+            </div>
+            <div class="stat">
+              <b>Util</b><span>DBUtil · Money · CartUtil</span>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">2:45-4:00 · Architecture</p>
+          <p>
+            <strong>Follow the arrows left to right.</strong> Browser sends
+            HTTP, filters run before every request, servlets are controllers,
+            DAOs are the only place with SQL, and MySQL is the source of truth.
+          </p>
+          <p>
+            <strong>Then point down:</strong> servlets forward to JSP; JSTL
+            renders; fragments keep header and footer consistent.
+          </p>
+          <p>
+            <strong>Say:</strong> "This is classic MVC, with filters handling
+            cross-cutting concerns."
+          </p>
+          <p>
+            <strong>Transition:</strong> "A diagram is abstract, so let's trace
+            one real request."
+          </p>
+        </div>
+      </section>
+
+      <style>
+        .flow {
+          display: flex;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .flow-node {
+          flex: 1 1 0;
+          min-width: 0;
+          background: linear-gradient(
+            165deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.015)
+          );
+          border: 1px solid var(--line);
+          border-radius: 13px;
+          padding: 13px 12px;
+          transition:
+            border-color 0.25s,
+            transform 0.25s;
+        }
+        .flow-node:hover {
+          border-color: var(--line2);
+          transform: translateY(-2px);
+        }
+        .flow-node .n {
+          font-family: var(--mono);
+          font-size: 0.62rem;
+          color: var(--green);
+          letter-spacing: 0.12em;
+        }
+        .flow-node strong {
+          display: block;
+          font-size: 0.86rem;
+          margin: 4px 0;
+        }
+        .flow-node small {
+          color: var(--muted);
+          font-size: 0.72rem;
+          line-height: 1.45;
+        }
+        .flow-arrow {
+          align-self: center;
+          color: rgba(126, 220, 155, 0.6);
+          font-size: 1.05rem;
+          flex: 0 0 auto;
+        }
+        .decisions {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px 18px;
+          margin-top: 14px;
+        }
+        .decision {
+          display: flex;
+          gap: 9px;
+          align-items: flex-start;
+          color: var(--muted);
+          font-size: 0.83rem;
+        }
+        .decision::before {
+          content: "";
+          flex: 0 0 auto;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--green);
+          margin-top: 0.55em;
+        }
+        .decision b {
+          color: var(--text);
+          font-weight: 600;
+        }
+        .sec-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 11px 16px;
+        }
+        .sec-item {
+          display: flex;
+          gap: 11px;
+          align-items: flex-start;
+        }
+        .tick {
+          flex: 0 0 auto;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          background: rgba(53, 208, 106, 0.1);
+          border: 1px solid rgba(53, 208, 106, 0.3);
+          color: var(--green);
+          font-size: 0.7rem;
+          font-weight: 700;
+          margin-top: 1px;
+        }
+        .sec-item strong {
+          display: block;
+          font-size: 0.9rem;
+          margin-bottom: 2px;
+        }
+        .sec-item p {
+          color: var(--muted);
+          font-size: 0.8rem;
+          line-height: 1.5;
+        }
+        .sec-foot {
+          margin-top: 16px;
+          border-left: 2px solid var(--green);
+          padding: 4px 0 4px 14px;
+          color: var(--muted);
+          font-size: 0.84rem;
+        }
+        .erd {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .entity {
+          flex: 1 1 0;
+          min-width: 0;
+          background: linear-gradient(
+            165deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.014)
+          );
+          border: 1px solid var(--line);
+          border-radius: 13px;
+          padding: 12px 13px;
+        }
+        .entity h4 {
+          font-size: 0.68rem;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          color: var(--green);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 6px;
+          margin-bottom: 8px;
+        }
+        .entity h4 em {
+          font-style: normal;
+          color: var(--muted);
+          font-size: 0.56rem;
+          letter-spacing: 0.06em;
+        }
+        .entity ul {
+          list-style: none;
+          display: grid;
+          gap: 3px;
+          font-family: var(--mono);
+          font-size: 0.65rem;
+          color: var(--muted);
+        }
+        .entity li b {
+          color: #d8ecdd;
+          font-weight: 500;
+        }
+        .key {
+          color: var(--gold);
+        }
+        .rel {
+          flex: 0 0 auto;
+          display: grid;
+          place-items: center;
+          gap: 2px;
+          color: var(--muted);
+          font-family: var(--mono);
+          font-size: 0.58rem;
+          text-align: center;
+          line-height: 1.2;
+        }
+        .rel span {
+          display: block;
+          width: 32px;
+          height: 1px;
+          background: rgba(126, 220, 155, 0.3);
+          position: relative;
+        }
+        .rel span::after {
+          content: "";
+          position: absolute;
+          right: 0;
+          top: -2px;
+          border-left: 5px solid rgba(126, 220, 155, 0.55);
+          border-top: 3px solid transparent;
+          border-bottom: 3px solid transparent;
+        }
+        .erd-foot {
+          display: grid;
+          grid-template-columns: 1.1fr 0.9fr 1.15fr;
+          gap: 12px;
+          margin-top: 12px;
+          align-items: stretch;
+        }
+        .note-card {
+          background: rgba(245, 181, 68, 0.05);
+          border: 1px solid rgba(245, 181, 68, 0.18);
+          border-radius: 13px;
+          padding: 12px 14px;
+          color: var(--muted);
+          font-size: 0.8rem;
+        }
+        .note-card strong {
+          color: var(--gold);
+        }
+        .admin-grid {
+          display: grid;
+          grid-template-columns: 1.35fr 1fr;
+          gap: 16px;
+          align-items: start;
+        }
+        .creds .card-label {
+          margin-bottom: 10px;
+        }
+        .creds pre.code {
+          font-size: 0.74rem;
+          line-height: 1.9;
+        }
+        .creds .hintline {
+          color: var(--muted);
+          font-size: 0.74rem;
+          margin-top: 10px;
+        }
+        .pipe {
+          display: flex;
+          align-items: stretch;
+          gap: 8px;
+        }
+        .pipe-node {
+          flex: 1 1 0;
+          min-width: 0;
+          background: linear-gradient(
+            165deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.015)
+          );
+          border: 1px solid var(--line);
+          border-radius: 13px;
+          padding: 13px;
+        }
+        .pipe-node .n {
+          font-family: var(--mono);
+          font-size: 0.62rem;
+          color: var(--green);
+          letter-spacing: 0.12em;
+        }
+        .pipe-node strong {
+          display: block;
+          font-size: 0.86rem;
+          margin: 4px 0;
+        }
+        .pipe-node small {
+          color: var(--muted);
+          font-size: 0.72rem;
+          line-height: 1.45;
+        }
+        .tradeoff {
+          display: flex;
+          gap: 10px;
+          align-items: flex-start;
+          margin-top: 14px;
+          color: var(--muted);
+          font-size: 0.83rem;
+        }
+        .tradeoff .tag {
+          flex: 0 0 auto;
+          font-size: 0.62rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--gold);
+          border: 1px solid rgba(245, 181, 68, 0.28);
+          border-radius: 999px;
+          padding: 3px 9px;
+          background: rgba(245, 181, 68, 0.06);
+        }
+        .challenge h3 {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.98rem;
+        }
+        .challenge h3::before {
+          content: "";
+          width: 7px;
+          height: 7px;
+          border-radius: 2px;
+          background: var(--gold);
+          flex: 0 0 auto;
+        }
+        .challenge p {
+          font-size: 0.81rem;
+          margin-top: 4px;
+        }
+        .challenge .k {
+          color: var(--green);
+          font-weight: 600;
+        }
+        .demo-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .demo-panel {
+          background: linear-gradient(
+            158deg,
+            rgba(255, 255, 255, 0.06),
+            rgba(255, 255, 255, 0.016)
+          );
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          padding: 16px 18px;
+        }
+        .demo-panel h3 {
+          font-size: 0.78rem;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+          color: var(--green);
+          margin-bottom: 10px;
+        }
+        .demo-list {
+          list-style: none;
+          display: grid;
+          gap: 7px;
+          counter-reset: demo;
+        }
+        .demo-list li {
+          position: relative;
+          padding-left: 28px;
+          color: var(--muted);
+          font-size: 0.82rem;
+          line-height: 1.5;
+          counter-increment: demo;
+        }
+        .demo-list li::before {
+          content: counter(demo);
+          position: absolute;
+          left: 0;
+          top: 1px;
+          width: 19px;
+          height: 19px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          font-family: var(--mono);
+          font-size: 0.6rem;
+          color: var(--green);
+          background: rgba(53, 208, 106, 0.08);
+          border: 1px solid rgba(53, 208, 106, 0.24);
+        }
+        .demo-list code {
+          font-size: 0.9em;
+        }
+        .fallback {
+          margin-top: 14px;
+          display: flex;
+          gap: 10px;
+          align-items: flex-start;
+          border: 1px dashed rgba(245, 181, 68, 0.28);
+          background: rgba(245, 181, 68, 0.045);
+          border-radius: 12px;
+          padding: 11px 14px;
+          color: var(--muted);
+          font-size: 0.8rem;
+        }
+        .fallback b {
+          color: var(--gold);
+          font-weight: 600;
+        }
+        .roadmap {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .roadmap .card {
+          padding: 13px 15px;
+        }
+        .roadmap .card h3 {
+          font-size: 0.88rem;
+          margin-bottom: 3px;
+        }
+        .roadmap .card p {
+          font-size: 0.74rem;
+        }
+        .closing {
+          margin-top: 22px;
+          padding: 20px 22px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          background: linear-gradient(
+            120deg,
+            rgba(53, 208, 106, 0.09),
+            rgba(245, 181, 68, 0.04)
+          );
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+          flex-wrap: wrap;
+        }
+        .closing p {
+          font-size: clamp(0.92rem, 1.4vw, 1.06rem);
+          max-width: 66ch;
+        }
+        .closing p strong {
+          color: var(--green);
+        }
+        .thanks {
+          font-size: clamp(1.4rem, 2.6vw, 2rem);
+          font-weight: 700;
+          white-space: nowrap;
+        }
+        @media (max-width: 900px) {
+          .roadmap {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .flow {
+            flex-wrap: wrap;
+          }
+          .flow-node {
+            flex: 1 1 150px;
+          }
+          .flow-arrow {
+            display: none;
+          }
+          .pipe {
+            flex-wrap: wrap;
+          }
+          .pipe-node {
+            flex: 1 1 150px;
+          }
+          .erd {
+            flex-wrap: wrap;
+          }
+          .entity {
+            flex: 1 1 180px;
+          }
+          .rel {
+            display: none;
+          }
+          .erd-foot {
+            grid-template-columns: 1fr;
+          }
+          .admin-grid,
+          .demo-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (max-width: 620px) {
+          .roadmap,
+          .sec-grid,
+          .decisions {
+            grid-template-columns: 1fr;
+          }
+          .closing {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+        }
+      </style>
+
+      <section
+        class="slide"
+        data-title="Request lifecycle"
+        aria-label="Request lifecycle"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">05 · One request</p>
+            <h2 class="reveal" style="--d: 1">GET /home, end to end</h2>
+            <p class="lead reveal" style="--d: 2">
+              Every screen follows this same path. Only the controller and the
+              view change.
+            </p>
+          </div>
+          <div class="timeline">
+            <div class="step reveal" style="--d: 3">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <strong>Browser</strong
+                ><span
+                  >sends <code>GET /shophub/home</code> with the session
+                  cookie</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 4">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <strong>EncodingFilter</strong
+                ><span
+                  >sets UTF-8 and computes <code>cartCount</code> into the
+                  request</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 5">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <strong>HomeServlet.doGet()</strong
+                ><span>the controller chooses the workflow</span>
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 6">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <strong>ProductDao.findFeatured()</strong
+                ><span
+                  ><code>SELECT … WHERE badge IS NOT NULL LIMIT 4</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 7">
+              <span class="step-num">05</span>
+              <div class="step-body">
+                <strong>ResultSet → List&lt;Product&gt;</strong
+                ><span
+                  >stored as the request attribute <code>featured</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 8">
+              <span class="step-num">06</span>
+              <div class="step-body">
+                <strong>forward("/Views/home.jsp")</strong
+                ><span
+                  >server-side render; the URL stays <code>/home</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 9">
+              <span class="step-num">07</span>
+              <div class="step-body">
+                <strong>JSP + JSTL + fragments</strong
+                ><span>HTML goes back to the browser</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">4:00-5:15 · Request lifecycle</p>
+          <p>
+            Trace the seven steps without reading them word for word. Point at
+            the prepared statement in step 4 and the <code>forward</code> in
+            step 6.
+          </p>
+          <p>
+            <strong>Explain forward vs redirect:</strong> a forward stays inside
+            the server and keeps the URL; a redirect sends the browser to a new
+            URL, used after POST.
+          </p>
+          <p>
+            <strong>Say:</strong> "Every screen you'll see follows this exact
+            pattern."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Now you know how a page is built.
+            Let's look at what the user can actually do."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Storefront"
+        aria-label="Storefront features"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">06 · Storefront</p>
+            <h2 class="reveal" style="--d: 1">
+              Four pages, all database-driven
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Change a row in MySQL, refresh the page, and the store changes.
+              Nothing is hard-coded.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <span class="route">/home</span>
+              <h3>Featured storefront</h3>
+              <p>
+                Sale hero plus four featured products:
+                <code>badge IS NOT NULL</code>, ordered by id.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <span class="route">/menu</span>
+              <h3>Live categories</h3>
+              <p>
+                Seven categories with counts from a single
+                <code>GROUP BY</code> query, not a hard-coded list.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <span class="route">/products</span>
+              <h3>Filterable catalog</h3>
+              <p>
+                Category chips use <code>?cat=Mobiles</code>; the servlet
+                selects all or filters by category.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <span class="route">/contact</span>
+              <h3>Validated contact form</h3>
+              <p>
+                Server-side validation, insert into
+                <code>contact_messages</code>, then Post/Redirect/Get with
+                <code>?sent=1</code>.
+              </p>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">PRG</span>
+            <p>
+              <strong>Post/Redirect/Get</strong> means a refresh after
+              submitting does not create a duplicate message or order.
+            </p>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">5:15-6:15 · Storefront</p>
+          <p>
+            Cover four routes quickly: featured products, live category counts,
+            category filter, contact form.
+          </p>
+          <p>
+            <strong>Key line:</strong> "Every number and every card comes from
+            the database, not a hard-coded array."
+          </p>
+          <p>
+            Mention PRG on contact - a small detail that prevents duplicate
+            writes.
+          </p>
+          <p>
+            <strong>Transition:</strong> "The most interesting flow is what
+            happens after Add to Cart."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Cart and checkout"
+        aria-label="Cart and checkout"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">07 · Cart → order</p>
+            <h2 class="reveal" style="--d: 1">
+              From a session map to a consistent order
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The cart is deliberately simple. Checkout is where the data has to
+              become reliable.
+            </p>
+          </div>
+          <div class="flow">
+            <div class="flow-node reveal" style="--d: 3">
+              <span class="n">01</span><strong>Add to cart</strong
+              ><small>Product id and quantity</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 3">→</span>
+            <div class="flow-node reveal" style="--d: 4">
+              <span class="n">02</span><strong>Session map</strong
+              ><small><code>Map&lt;id, qty&gt;</code> in the HttpSession</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 4">→</span>
+            <div class="flow-node reveal" style="--d: 5">
+              <span class="n">03</span><strong>Cart page</strong
+              ><small>Products and prices rebuilt from MySQL</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 5">→</span>
+            <div class="flow-node reveal" style="--d: 6">
+              <span class="n">04</span><strong>Checkout</strong
+              ><small>Login enforced by AuthFilter</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 6">→</span>
+            <div class="flow-node reveal" style="--d: 7">
+              <span class="n">05</span><strong>Transaction</strong
+              ><small
+                ><code>orders</code> + <code>order_items</code>, then cart
+                cleared</small
+              >
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: 16px">
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Why the cart is in the session</div>
+              <p>
+                No cart table to clean up, and the cart works before login. On
+                login, merging a guest cart into a saved cart would be the next
+                step.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 9">
+              <div class="card-label">Why checkout is strict</div>
+              <p>
+                Prices are re-read from the database; the browser never dictates
+                price. Order items keep a <em>snapshot</em> of name and price.
+              </p>
+            </div>
+          </div>
+          <div class="decisions reveal" style="--d: 10">
+            <div class="decision">
+              <span
+                ><b>Transaction:</b> order insert and line items commit
+                together, or roll back together.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Batch insert:</b> one round trip for all order items.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Snapshot:</b> deleting a product later does not destroy
+                order history.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>PRG:</b> confirmation is a redirect; a refresh cannot
+                re-order.</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">6:15-7:45 · Cart and checkout</p>
+          <p>
+            <strong>Walk the five steps.</strong> Then stress two design
+            decisions:
+          </p>
+          <ul>
+            <li>
+              <strong>Never trust client prices.</strong> The cart stores only
+              ids and quantities; the cart page reloads product data from MySQL.
+            </li>
+            <li>
+              <strong>Snapshot order items.</strong>
+              <code>order_items</code> stores <code>product_name</code> and
+              <code>price</code>, so history stays correct even if the catalog
+              changes.
+            </li>
+          </ul>
+          <p>
+            <strong>Explain rollback:</strong> if writing the line items fails,
+            the order insert is rolled back - no half-written order.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Checkout is protected by login. That
+            protection is one part of the security story."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Security"
+        aria-label="Authentication and security"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">08 · Security</p>
+            <h2 class="reveal" style="--d: 1">Security without a framework</h2>
+            <p class="lead reveal" style="--d: 2">
+              No Spring Security, so the protections are explicit: hash at rest,
+              parameterize at the data layer, escape at the view, guard at the
+              filter.
+            </p>
+          </div>
+          <div class="sec-grid">
+            <div class="sec-item reveal" style="--d: 3">
+              <span class="tick">✓</span>
+              <div>
+                <strong>BCrypt, cost 10</strong>
+                <p>
+                  Passwords are hashed with a per-user salt and never stored in
+                  plain text.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 4">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Prepared statements</strong>
+                <p>
+                  Every query binds user input; there is no SQL string
+                  concatenation with input.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 5">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Session identity</strong>
+                <p>
+                  Login stores <code>uid</code>, <code>uname</code> and
+                  <code>role</code> in the HttpSession.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 6">
+              <span class="tick">✓</span>
+              <div>
+                <strong>AuthFilter</strong>
+                <p>
+                  Guards <code>/checkout</code>, <code>/orders</code> and
+                  <code>/admin/*</code>; admin also requires
+                  <code>role = ADMIN</code>.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 7">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Escaped output</strong>
+                <p>
+                  JSTL <code>c:out</code> escapes product names, messages and
+                  user data against XSS.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 8">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Safe redirects + validation</strong>
+                <p>
+                  The <code>next</code> parameter must start with
+                  <code>/</code> and contain no <code>://</code>; forms are
+                  validated server-side.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="sec-foot reveal" style="--d: 9">
+            Defense in depth: validate at the edge, parameterize at the data
+            layer, escape at the view, authorize at the filter.
+          </p>
+          <div class="chips reveal" style="--d: 10; margin-top: 14px">
+            <span class="chip">Not shown: CSRF tokens</span
+            ><span class="chip">Not shown: rate limiting</span
+            ><span class="chip">Not shown: HTTPS / secure cookies</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">7:45-9:00 · Security</p>
+          <p>
+            <strong>Do not read every bullet.</strong> Pick three: BCrypt,
+            prepared statements, AuthFilter. Then mention escaping and the safe
+            redirect.
+          </p>
+          <p>
+            <strong>Be honest:</strong> "These are the fundamentals. A
+            production system would add CSRF tokens, rate limiting, HTTPS and
+            secure cookie flags." That honesty reads as maturity.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Security protects the data; here is
+            how the data is organized."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Data model" aria-label="Data model">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">09 · Data model</p>
+            <h2 class="reveal" style="--d: 1">Five tables, one clear chain</h2>
+            <p class="lead reveal" style="--d: 2">
+              Users own orders; orders own line items. Products feed the
+              catalog, while order items keep their own snapshot.
+            </p>
+          </div>
+          <div class="erd">
+            <div class="entity reveal" style="--d: 3">
+              <h4>users <em>auth</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b>name</b></li>
+                <li><b>email</b> unique</li>
+                <li><b>password_hash</b></li>
+                <li><b>role</b> CUSTOMER / ADMIN</li>
+              </ul>
+            </div>
+            <div class="rel reveal" style="--d: 3"><span></span>1 ─ *</div>
+            <div class="entity reveal" style="--d: 4">
+              <h4>orders <em>purchase</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b class="key">user_id</b> FK → users</li>
+                <li><b>total</b></li>
+                <li><b>created_at</b></li>
+              </ul>
+            </div>
+            <div class="rel reveal" style="--d: 4"><span></span>1 ─ *</div>
+            <div class="entity reveal" style="--d: 5">
+              <h4>order_items <em>snapshot</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b class="key">order_id</b> FK → orders</li>
+                <li><b>product_id</b></li>
+                <li><b>product_name</b></li>
+                <li><b>price</b> · <b>quantity</b></li>
+              </ul>
+            </div>
+            <div class="rel reveal" style="--d: 5"><span></span>ref</div>
+            <div class="entity reveal" style="--d: 6">
+              <h4>products <em>catalog</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b>name</b> · <b>category</b></li>
+                <li><b>price</b> · <b>rating</b></li>
+                <li><b>badge</b></li>
+                <li><b>description</b> · <b>image_url</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="erd-foot">
+            <div class="entity reveal" style="--d: 7">
+              <h4>contact_messages <em>inbox</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK · <b>name</b> · <b>email</b></li>
+                <li><b>subject</b> · <b>message</b> · <b>created_at</b></li>
+              </ul>
+            </div>
+            <div class="note-card reveal" style="--d: 8">
+              <strong>Snapshot by design.</strong>
+              <code>order_items</code> keeps the product name and price at
+              purchase time, so editing or deleting a product never rewrites
+              history.
+            </div>
+            <div class="note-card reveal" style="--d: 9">
+              <strong>Seeded on install:</strong> 14 products across 7
+              categories, plus one admin and one demo customer.
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">9:00-10:00 · Data model</p>
+          <p>
+            Walk the chain: <code>users → orders → order_items</code>. Then
+            explain the products link.
+          </p>
+          <p>
+            <strong>Highlight the snapshot decision:</strong>
+            <code>order_items.product_id</code> is not a foreign key to products
+            on purpose. Historical orders must not change when the catalog
+            changes.
+          </p>
+          <p>
+            Mention <code>contact_messages</code> is standalone, and the seed
+            data (14 products, 2 users).
+          </p>
+          <p>
+            <strong>Transition:</strong> "The admin is the other side of that
+            data."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Admin panel" aria-label="Admin panel">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">10 · Admin</p>
+            <h2 class="reveal" style="--d: 1">
+              One role, three back-office tools
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The admin namespace is protected by a single filter and a single
+              role check.
+            </p>
+          </div>
+          <div class="admin-grid">
+            <div class="grid grid-3">
+              <div class="card reveal" style="--d: 3">
+                <span class="route">/admin/products</span>
+                <h3>Product CRUD</h3>
+                <p>
+                  Create, edit and delete products. Category and badge values
+                  are checked against server-side allowlists.
+                </p>
+              </div>
+              <div class="card reveal" style="--d: 4">
+                <span class="route">/admin/orders</span>
+                <h3>All orders</h3>
+                <p>
+                  Every user's orders with totals, timestamps and line items -
+                  not only the logged-in user's.
+                </p>
+              </div>
+              <div class="card reveal" style="--d: 5">
+                <span class="route">/admin/messages</span>
+                <h3>Contact inbox</h3>
+                <p>
+                  Messages from the contact form, newest first, with formatted
+                  timestamps.
+                </p>
+              </div>
+            </div>
+            <div class="card creds reveal" style="--d: 6">
+              <div class="card-label">Demo accounts</div>
+              <pre
+                class="code"
+              ><span class="k">ADMIN</span>     admin@shophub.com   Admin@123
+<span class="k">CUSTOMER</span>  demo@shophub.com    Demo@123</pre>
+              <p class="hintline">
+                Seeded once by <code>upgrade-001-auth.sql</code>. Both accounts
+                are used in the live demo.
+              </p>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">AuthFilter</span>
+            <p>
+              <strong>One filter, two checks:</strong> a valid session must
+              exist, and for <code>/admin/*</code> the session role must equal
+              <code>ADMIN</code>. Everything under the namespace is covered.
+            </p>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">10:00-10:45 · Admin</p>
+          <p>
+            Three modules in ten seconds each: product CRUD, all orders, contact
+            inbox.
+          </p>
+          <p>
+            <strong>Point at the filter:</strong> "One filter protects the whole
+            <code>/admin/*</code> namespace." Add that category and badge inputs
+            are allowlisted, not free text.
+          </p>
+          <p>
+            Mention the demo accounts now so the audience recognises them during
+            the demo.
+          </p>
+          <p>
+            <strong>Transition:</strong> "So how does all this get from source
+            code to a running server?"
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Build and deploy"
+        aria-label="Build and deploy"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">11 · Build & deploy</p>
+            <h2 class="reveal" style="--d: 1">Two scripts, no build tool</h2>
+            <p class="lead reveal" style="--d: 2">
+              The build is explicit: compile with Tomcat's servlet API, then
+              copy the web root and classes into the container.
+            </p>
+          </div>
+          <div class="pipe">
+            <div class="pipe-node reveal" style="--d: 3">
+              <span class="n">01 · DB</span><strong>schema.sql</strong
+              ><small>Create database, user, tables and seed products.</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 3">→</span>
+            <div class="pipe-node reveal" style="--d: 4">
+              <span class="n">02 · build.sh</span><strong>javac</strong
+              ><small
+                ><code>--release 21</code>, classpath = servlet-api +
+                WEB-INF/lib.</small
+              >
+            </div>
+            <span class="flow-arrow reveal" style="--d: 4">→</span>
+            <div class="pipe-node reveal" style="--d: 5">
+              <span class="n">03 · deploy.sh</span><strong>copy</strong
+              ><small
+                >Web root + classes into <code>webapps/shophub</code>.</small
+              >
+            </div>
+            <span class="flow-arrow reveal" style="--d: 5">→</span>
+            <div class="pipe-node reveal" style="--d: 6">
+              <span class="n">04 · Tomcat</span><strong>serve</strong
+              ><small><code>localhost:8080/shophub</code></small>
+            </div>
+          </div>
+          <pre
+            class="code reveal"
+            style="--d: 7; margin-top: 16px"
+          ><span class="c"># first-time setup</span>
+sudo mysql &lt; db/schema.sql
+sudo mysql &lt; db/upgrade-001-auth.sql
+
+<span class="c"># rebuild and redeploy after code changes</span>
+./build.sh &amp;&amp; ./deploy.sh
+<span class="a">~/Applications/apache-tomcat-11.0.26/bin/startup.sh</span></pre>
+          <div class="tradeoff reveal" style="--d: 8">
+            <span class="tag">Trade-off</span
+            ><span
+              >No Maven means manual dependency management and an explicit
+              <code>CATALINA_HOME</code>. In exchange, the classpath, compiler
+              flags and deployment target are completely visible.</span
+            >
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">10:45-11:45 · Build and deploy</p>
+          <p>
+            Walk the four steps. The database setup runs once; the rebuild loop
+            is just two commands.
+          </p>
+          <p>
+            <strong>Say:</strong> "Two scripts, no build tool. It is not the
+            most scalable setup, but it makes the classpath and deployment
+            obvious."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Not everything went smoothly. Here are
+            the problems that taught me the most."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Challenges and lessons"
+        aria-label="Challenges and lessons"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">12 · Lessons</p>
+            <h2 class="reveal" style="--d: 1">
+              Four problems that shaped the project
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Each one started as a bug and ended as a better understanding of
+              the platform.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card challenge reveal" style="--d: 3">
+              <h3>JSPF fragments rendered raw</h3>
+              <p>
+                Symptom: pages showed <code>${...}</code> and broken layout.
+                <span class="k">Fix:</span> map <code>*.jspf</code> to Jasper in
+                <code>web.xml</code> and configure whitespace trimming. Lesson:
+                URL-pattern mapping decides which servlet handles a file.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 4">
+              <h3>Orders needed atomicity</h3>
+              <p>
+                Symptom: a failed line-item insert could leave an empty order.
+                <span class="k">Fix:</span> <code>setAutoCommit(false)</code>,
+                batch insert, then commit or rollback. Lesson: ACID in practice.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 5">
+              <h3>Auth had to be explicit</h3>
+              <p>
+                Symptom: every protected route repeated the same check.
+                <span class="k">Fix:</span> one <code>AuthFilter</code> for
+                session and role, plus a safe <code>next</code> redirect.
+                Lesson: cross-cutting concerns belong in filters.
+              </p>
+            </div>
+            <div class="card challenge reveal" style="--d: 6">
+              <h3>No Maven, no magic</h3>
+              <p>
+                Symptom: the build had to find the servlet API and every jar.
+                <span class="k">Fix:</span> the script derives
+                <code>CATALINA_HOME</code> and uses <code>WEB-INF/lib</code>.
+                Lesson: classpath and container internals.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">11:45-13:00 · Lessons</p>
+          <p>
+            <strong>Tell one or two stories</strong> in symptom → diagnosis →
+            fix → lesson format. The JSPF issue is the most memorable; the
+            transaction is the strongest engineering story.
+          </p>
+          <p>
+            Do not rush this slide - evaluators often care more about how you
+            debug than about the feature list.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let me show you the result rather than
+            tell you."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Live demo" aria-label="Live demo plan">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">13 · Demo</p>
+            <h2 class="reveal" style="--d: 1">Three minutes, two accounts</h2>
+            <p class="lead reveal" style="--d: 2">
+              Follow one order from the storefront to the admin dashboard.
+            </p>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-panel reveal" style="--d: 3">
+              <h3>As the customer</h3>
+              <ol class="demo-list">
+                <li>
+                  Open <code>/home</code>, add two featured products to the
+                  cart.
+                </li>
+                <li>
+                  Open <code>/cart</code>, change one quantity, show the total.
+                </li>
+                <li>Click checkout - the filter redirects to login.</li>
+                <li>
+                  Log in as <code>demo@shophub.com</code> /
+                  <code>Demo@123</code>.
+                </li>
+                <li>
+                  Place the order, then open <code>/orders</code> to show
+                  history.
+                </li>
+              </ol>
+            </div>
+            <div class="demo-panel reveal" style="--d: 4">
+              <h3>As the admin</h3>
+              <ol class="demo-list">
+                <li>
+                  Log out, then log in as <code>admin@shophub.com</code> /
+                  <code>Admin@123</code>.
+                </li>
+                <li>Open <code>/admin/products</code> and add a product.</li>
+                <li>
+                  Open <code>/admin/orders</code> and point out the new order.
+                </li>
+                <li>
+                  Open <code>/admin/messages</code> to show the contact inbox.
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div class="fallback reveal" style="--d: 5">
+            <b>Fallback plan:</b> start Tomcat and MySQL before the talk, keep a
+            backup screen recording, and if the demo breaks, switch to the code
+            walkthrough - never debug live.
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">13:00-15:30 · Demo</p>
+          <p>
+            <strong>Before you present:</strong> start MySQL, run Tomcat, seed
+            the DB, and open two tabs (or one normal + one incognito) for the
+            two accounts. Test the flow once.
+          </p>
+          <p>
+            <strong>Narrate while clicking:</strong> "I'm a customer... now I'm
+            the admin..." Keep it under three minutes.
+          </p>
+          <p>
+            Do not type long text in forms; use short product names. If
+            something fails, say "I'll show the same flow in the code" and move
+            on.
+          </p>
+          <p>
+            <strong>Transition:</strong> "That is the product. Here is what I
+            would build next."
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="slide"
+        data-title="Next steps"
+        aria-label="Next steps and questions"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">14 · Next steps</p>
+            <h2 class="reveal" style="--d: 1">What I would build next</h2>
+            <p class="lead reveal" style="--d: 2">
+              The core flow works. These are the gaps I would close before
+              calling it production-ready.
+            </p>
+          </div>
+          <div class="roadmap">
+            <div class="card reveal" style="--d: 3">
+              <h3>Connection pooling</h3>
+              <p>
+                HikariCP instead of a new DriverManager connection per query.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <h3>BigDecimal money</h3>
+              <p>Replace double with exact decimal arithmetic for currency.</p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <h3>CSRF + rate limiting</h3>
+              <p>Protect state-changing POSTs and slow down login attempts.</p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <h3>Pagination + search</h3>
+              <p>Make the catalog usable beyond the 14 seed products.</p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <h3>JUnit tests</h3>
+              <p>DAO and servlet tests against an isolated test database.</p>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <h3>Docker + env config</h3>
+              <p>Remove hard-coded credentials; one-command setup.</p>
+            </div>
+          </div>
+          <div class="closing reveal" style="--d: 9">
+            <p>
+              <strong>Build the small version first.</strong> Frameworks make
+              sense once the machinery is visible.
+            </p>
+            <span class="thanks">Thank you. Questions?</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">15:30-16:30 · Close and Q&amp;A</p>
+          <p>
+            <strong>Close with the learning outcome:</strong> "Building without
+            a framework was the point: I can now explain what Spring does,
+            because I wrote the small version myself." Then invite questions and
+            stop talking.
+          </p>
+          <p><strong>Likely questions:</strong></p>
+          <ul>
+            <li>
+              <strong>Why no Spring?</strong> To learn the servlet lifecycle and
+              the layers a framework hides.
+            </li>
+            <li>
+              <strong>Where is the cart stored?</strong> In the HttpSession as
+              id → quantity; only prices are fetched from MySQL.
+            </li>
+            <li>
+              <strong>How is SQL injection prevented?</strong> Every query uses
+              PreparedStatement; no user input is concatenated.
+            </li>
+            <li>
+              <strong>Is payment integrated?</strong> No; checkout creates an
+              order, but there is no payment gateway.
+            </li>
+            <li>
+              <strong>Is it production-ready?</strong> No: hard-coded DB
+              credentials, no pooling, no CSRF, no tests, and double for money.
+            </li>
+            <li>
+              <strong>How would you scale sessions?</strong> Sticky sessions or
+              a shared store such as Redis.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="chrome-bottom">
+      <span class="nav-hint"
+        >← → navigate · N speaker notes · F fullscreen</span
+      >
+      <div class="controls">
+        <span class="counter" id="counter">01 / 14</span>
+        <button
+          class="ctrl"
+          id="prev"
+          type="button"
+          aria-label="Previous slide"
+        >
+          ← Prev
+        </button>
+        <button class="ctrl" id="next" type="button" aria-label="Next slide">
+          Next →
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-notes"
+          type="button"
+          aria-pressed="false"
+        >
+          Notes <kbd>N</kbd>
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-full"
+          type="button"
+          aria-label="Toggle fullscreen"
+        >
+          Full <kbd>F</kbd>
+        </button>
+      </div>
+    </footer>
+
+    <aside id="notes-panel" aria-label="Speaker notes">
+      <div class="notes-head">
+        <strong>Speaker notes</strong
+        ><button class="notes-close" id="notes-close" type="button">
+          Close
+        </button>
+      </div>
+      <div id="notes-content"></div>
+    </aside>
+
+    <script>
+      (function () {
+        var slides = Array.prototype.slice.call(
+          document.querySelectorAll(".slide"),
+        );
+        var total = slides.length;
+        var current = 0;
+        var notesOpen = false;
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var progress = document.getElementById("progress");
+        var counter = document.getElementById("counter");
+        var chromeTitle = document.getElementById("chrome-title");
+        var notesPanel = document.getElementById("notes-panel");
+        var notesContent = document.getElementById("notes-content");
+        var notesBtn = document.getElementById("toggle-notes");
+
+        slides.forEach(function (slide, i) {
+          if (i !== 0) {
+            slide.inert = true;
+            slide.setAttribute("aria-hidden", "true");
+          }
+        });
+
+        function animateCounts(slide) {
+          if (reduce) return;
+          var counters = slide.querySelectorAll("[data-count]");
+          Array.prototype.forEach.call(counters, function (el) {
+            if (el._raf) cancelAnimationFrame(el._raf);
+            var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+            var start = performance.now();
+            function step(now) {
+              var p = Math.min(1, (now - start) / 900);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) el._raf = requestAnimationFrame(step);
+            }
+            el._raf = requestAnimationFrame(step);
+          });
+        }
+
+        function updateNotes() {
+          var note = slides[current].querySelector(".notes");
+          notesContent.innerHTML = note
+            ? note.innerHTML
+            : "<p>No notes for this slide.</p>";
+          notesContent.scrollTop = 0;
+        }
+
+        function syncChrome() {
+          progress.style.width = ((current + 1) / total) * 100 + "%";
+          counter.textContent =
+            String(current + 1).padStart(2, "0") +
+            " / " +
+            String(total).padStart(2, "0");
+          chromeTitle.textContent =
+            slides[current].getAttribute("data-title") || "";
+          updateNotes();
+        }
+
+        function goTo(n, initial) {
+          n = Math.max(0, Math.min(total - 1, n));
+          if (n === current && !initial) return;
+          var dir = n > current ? 1 : -1;
+          var old = slides[current];
+          var next = slides[n];
+
+          if (old && old !== next) {
+            old.style.setProperty("--enter-x", dir > 0 ? "-5%" : "5%");
+            old.classList.remove("is-active");
+            old.setAttribute("aria-hidden", "true");
+            old.inert = true;
+          }
+
+          current = n;
+          next.style.setProperty("--enter-x", dir > 0 ? "5%" : "-5%");
+          void next.offsetWidth;
+          next.classList.add("is-active");
+          next.removeAttribute("aria-hidden");
+          next.inert = false;
+
+          var inner = next.querySelector(".slide-inner");
+          if (inner) inner.scrollTop = 0;
+
+          syncChrome();
+          animateCounts(next);
+
+          try {
+            history.replaceState(null, "", "#slide-" + (n + 1));
+          } catch (err) {}
+        }
+
+        function toggleNotes(force) {
+          notesOpen = typeof force === "boolean" ? force : !notesOpen;
+          notesPanel.classList.toggle("open", notesOpen);
+          notesBtn.setAttribute("aria-pressed", String(notesOpen));
+          if (notesOpen) updateNotes();
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement
+                .requestFullscreen()
+                .catch(function () {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+
+        document.getElementById("prev").addEventListener("click", function () {
+          goTo(current - 1);
+        });
+        document.getElementById("next").addEventListener("click", function () {
+          goTo(current + 1);
+        });
+        notesBtn.addEventListener("click", function () {
+          toggleNotes();
+        });
+        document
+          .getElementById("notes-close")
+          .addEventListener("click", function () {
+            toggleNotes(false);
+          });
+        document
+          .getElementById("toggle-full")
+          .addEventListener("click", toggleFullscreen);
+
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.target instanceof Element &&
+            e.target.closest("input, textarea, select")
+          )
+            return;
+          switch (e.key) {
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+              e.preventDefault();
+              goTo(current + 1);
+              break;
+            case "ArrowLeft":
+            case "PageUp":
+              e.preventDefault();
+              goTo(current - 1);
+              break;
+            case "Home":
+              e.preventDefault();
+              goTo(0);
+              break;
+            case "End":
+              e.preventDefault();
+              goTo(total - 1);
+              break;
+            case "n":
+            case "N":
+              toggleNotes();
+              break;
+            case "f":
+            case "F":
+              toggleFullscreen();
+              break;
+            case "Escape":
+              if (notesOpen) toggleNotes(false);
+              break;
+          }
+        });
+
+        var startX = null;
+        var startY = null;
+        var deck = document.getElementById("deck");
+
+        deck.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse") return;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        deck.addEventListener("pointerup", function (e) {
+          if (startX === null) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            goTo(current + (dx < 0 ? 1 : -1));
+          }
+          startX = null;
+        });
+
+        var match = location.hash.match(/slide-(\d+)/);
+        var start = match
+          ? Math.max(0, Math.min(total - 1, parseInt(match[1], 10) - 1))
+          : 0;
+        if (start === 0) {
+          syncChrome();
+          animateCounts(slides[0]);
+        } else {
+          goTo(start, true);
+        }
+      })();
+    </script>
+  </body>
+</html>

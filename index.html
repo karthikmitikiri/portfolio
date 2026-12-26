@@ -1,0 +1,4341 @@
+<!doctype html>
+<html lang="en" data-accent="teal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karthik — Java Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Karthik, a Java Full Stack Developer designing and building scalable backends with Spring Boot and polished frontends with React."
+    />
+    <meta name="theme-color" content="#090B0B" />
+    <meta property="og:title" content="Karthik — Java Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Designing & Building Digital Experiences — Java, Spring Boot, React and cloud-native systems."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var t = localStorage.getItem("portfolio-accent");
+          if (t && /^(teal|sky|amber|violet)$/.test(t))
+            d.setAttribute("data-accent", t);
+          if (localStorage.getItem("portfolio-fx") === "off")
+            d.classList.add("fx-off");
+          if (localStorage.getItem("portfolio-cursor") === "off")
+            d.classList.add("cursor-off");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- ============ ICON SPRITE ============ -->
+    <svg
+      class="sprite"
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+    >
+      <defs>
+        <symbol id="i-arrow-ur" viewBox="0 0 24 24">
+          <path d="M7 17 17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24">
+          <path d="M12 19V5M6 11l6-6 6 6" />
+        </symbol>
+        <symbol id="i-send" viewBox="0 0 24 24">
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12M7 11l5 5 5-5M4 20h16" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 16 16">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 1.76.69a5.9 5.9 0 0 1 3.2 0c1.09-.9 1.76-.69 1.76-.69.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+          />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"
+          />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M18.9 2.5h3.2l-7 8 8.2 11h-6.4l-5-6.6-5.8 6.6H2.9l7.5-8.6L2.5 2.5h6.6l4.5 6 5.3-6zm-1.1 17.1h1.8L7.3 4.3H5.4l12.4 15.3z"
+          />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+          />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m20 6-11 11-5-5" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </symbol>
+        <symbol id="i-x-mark" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+          />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16" />
+        </symbol>
+        <symbol id="i-server" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="8" rx="2" />
+          <rect x="2" y="13" width="20" height="8" rx="2" />
+          <path d="M6 7h.01M6 17h.01M10 7h4M10 17h4" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path d="m12 2 10 5-10 5L2 7l10-5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24">
+          <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+        </symbol>
+        <symbol id="i-database" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path
+            d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"
+          />
+        </symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24">
+          <path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5" />
+        </symbol>
+        <symbol id="i-gauge" viewBox="0 0 24 24">
+          <path d="M12 15l4-4M3.34 19a10 10 0 1 1 17.32 0" />
+          <circle cx="12" cy="15" r="1" />
+        </symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M2 13h20" />
+        </symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24">
+          <path
+            d="m22 9-10-5L2 9l10 5 10-5zM6 11.5V17c3 3 9 3 12 0v-5.5M22 9v6"
+          />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6M8 13h8M8 17h6"
+          />
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path
+            d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"
+          />
+          <circle cx="12" cy="12" r="2" />
+        </symbol>
+        <symbol id="i-hex" viewBox="0 0 32 32">
+          <path
+            d="M16 3 27 9.5v13L16 29 5 22.5v-13L16 3z"
+            fill="currentColor"
+            stroke="none"
+            opacity=".16"
+          />
+          <path d="M16 3 27 9.5v13L16 29 5 22.5v-13L16 3z" />
+          <path d="m13 12-3.5 4 3.5 4M19 12l3.5 4-3.5 4" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ============ BACKGROUND LAYERS ============ -->
+    <div class="bg" aria-hidden="true">
+      <canvas class="bg__canvas" id="bg-canvas"></canvas>
+      <div class="bg__grid"></div>
+      <div class="bg__orbs"><span></span><span></span><span></span></div>
+      <div class="bg__glow" id="bg-glow"></div>
+      <div class="bg__noise"></div>
+    </div>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <span class="cursor__dot"></span>
+      <span class="cursor__ring"></span>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav" id="navbar">
+      <div class="container nav__inner">
+        <a class="logo" href="#home" aria-label="Karthik dot dev — back to top">
+          <span class="logo__mark" aria-hidden="true"
+            ><svg viewBox="0 0 32 32"><use href="#i-hex" /></svg
+          ></span>
+          <span class="logo__text"
+            >Karthik<span class="logo__dot">.dev</span></span
+          >
+        </a>
+
+        <nav class="nav__menu" id="primary-nav" aria-label="Primary navigation">
+          <ul class="nav__list">
+            <li><a class="nav__link is-active" href="#home">Home</a></li>
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#experience">Experience</a></li>
+            <li><a class="nav__link" href="#skills">Skills</a></li>
+            <li><a class="nav__link" href="#portfolio">Portfolio</a></li>
+            <li><a class="nav__link" href="#services">Services</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+          </ul>
+          <a
+            class="btn btn--primary btn--sm nav__menu-cta"
+            href="#contact"
+            data-magnetic
+            >Hire Me
+            <span class="btn__icon" aria-hidden="true"
+              ><svg><use href="#i-arrow-ur" /></svg></span
+          ></a>
+        </nav>
+
+        <div class="nav__actions">
+          <button
+            class="icon-btn"
+            id="settings-btn"
+            type="button"
+            aria-label="Appearance settings"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+          >
+            <svg aria-hidden="true"><use href="#i-settings" /></svg>
+          </button>
+          <button
+            class="icon-btn nav__toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <svg class="icon-open" aria-hidden="true">
+              <use href="#i-menu" />
+            </svg>
+            <svg class="icon-close" aria-hidden="true">
+              <use href="#i-x-mark" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ SETTINGS POPOVER ============ -->
+    <div
+      class="settings-panel"
+      id="settings-panel"
+      role="dialog"
+      aria-label="Appearance settings"
+      hidden
+    >
+      <p class="settings-panel__title">Accent color</p>
+      <div class="swatches" role="radiogroup" aria-label="Accent color">
+        <button
+          class="swatch is-active"
+          type="button"
+          role="radio"
+          aria-checked="true"
+          aria-label="Teal"
+          data-accent="teal"
+          style="--sw: #35c6ae"
+        >
+          <svg aria-hidden="true"><use href="#i-check" /></svg>
+        </button>
+        <button
+          class="swatch"
+          type="button"
+          role="radio"
+          aria-checked="false"
+          aria-label="Sky blue"
+          data-accent="sky"
+          tabindex="-1"
+          style="--sw: #4cc3f7"
+        >
+          <svg aria-hidden="true"><use href="#i-check" /></svg>
+        </button>
+        <button
+          class="swatch"
+          type="button"
+          role="radio"
+          aria-checked="false"
+          aria-label="Amber"
+          data-accent="amber"
+          tabindex="-1"
+          style="--sw: #f2b65c"
+        >
+          <svg aria-hidden="true"><use href="#i-check" /></svg>
+        </button>
+        <button
+          class="swatch"
+          type="button"
+          role="radio"
+          aria-checked="false"
+          aria-label="Violet"
+          data-accent="violet"
+          tabindex="-1"
+          style="--sw: #a78bfa"
+        >
+          <svg aria-hidden="true"><use href="#i-check" /></svg>
+        </button>
+      </div>
+      <div class="settings-panel__row">
+        <span id="lbl-fx">Ambient effects</span>
+        <button
+          class="switch"
+          id="toggle-fx"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-labelledby="lbl-fx"
+        >
+          <span></span>
+        </button>
+      </div>
+      <div class="settings-panel__row">
+        <span id="lbl-cursor">Custom cursor</span>
+        <button
+          class="switch"
+          id="toggle-cursor"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-labelledby="lbl-cursor"
+        >
+          <span></span>
+        </button>
+      </div>
+      <p class="settings-panel__hint">Preferences are saved on this device.</p>
+    </div>
+
+    <main id="main">
+      <!-- ============================================================
+         HERO
+    ============================================================= -->
+      <section class="hero" id="home" aria-label="Introduction">
+        <div class="container hero__container">
+          <!-- decorative code snippets -->
+          <span class="code-snippet code-snippet--tl" aria-hidden="true"
+            >&lt;div class="code"&gt;</span
+          >
+          <span class="code-snippet code-snippet--tr" aria-hidden="true"
+            >function create() {</span
+          >
+          <span class="code-snippet code-snippet--bl" aria-hidden="true"
+            >return &lt;Project /&gt;<i class="code-caret"></i
+          ></span>
+
+          <div class="hero__inner">
+            <!-- LEFT COLUMN -->
+            <div class="hero__left">
+              <a
+                class="latest-card card hero-anim"
+                style="--delay: 0.15s"
+                href="#portfolio"
+                aria-label="Latest project: FactoryIQ, manufacturing client portal. View projects."
+              >
+                <div class="latest-card__top">
+                  <span class="latest-card__label"
+                    ><i class="pulse-dot"></i>Latest Project</span
+                  >
+                  <span class="latest-card__arrow" aria-hidden="true"
+                    ><svg><use href="#i-arrow-ur" /></svg
+                  ></span>
+                </div>
+                <h2 class="latest-card__title">
+                  FactoryIQ — manufacturing client portal
+                </h2>
+                <p class="latest-card__desc">
+                  Building secure, role-based manufacturing portals with Spring
+                  Boot and React.
+                </p>
+                <ul class="chips" aria-label="Technologies used">
+                  <li>Spring Boot</li>
+                  <li>React</li>
+                  <li>MySQL</li>
+                </ul>
+              </a>
+
+              <div class="hero__stats">
+                <div class="stat-card card hero-anim" style="--delay: 0.25s">
+                  <p class="stat-card__num">
+                    <span data-count="10" data-suffix="+">10+</span>
+                  </p>
+                  <p class="stat-card__label">Projects Completed</p>
+                </div>
+                <div class="stat-card card hero-anim" style="--delay: 0.32s">
+                  <p class="stat-card__num">
+                    <span data-count="30" data-suffix="+">30+</span>
+                  </p>
+                  <p class="stat-card__label">Technologies Explored</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER COLUMN : character + animated frames -->
+            <div class="hero__center hero-anim" style="--delay: 0.05s">
+              <div class="hero__visual" id="hero-visual">
+                <div class="hero__glow" aria-hidden="true"></div>
+                <div class="hero__frames" aria-hidden="true">
+                  <span class="frame frame--1"></span>
+                  <span class="frame frame--2"></span>
+                  <span class="frame frame--3"></span>
+                  <span class="frame-glow frame-glow--1"></span>
+                  <span class="frame-glow frame-glow--2"></span>
+                </div>
+                <div class="character-wrap">
+                  <img
+                    class="character"
+                    src="assets/cartoon_character_transparent.svg"
+                    width="480"
+                    height="560"
+                    alt="3D-style illustration of a young software developer holding a laptop with code on screen and pointing upward"
+                    draggable="false"
+                  />
+                </div>
+                <div class="hero__floor" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="hero__right hero-anim" style="--delay: 0.1s">
+              <p class="hero__badge">Java Full Stack Developer</p>
+              <h1 class="hero__title">
+                <span class="hero__title-line">Designing &amp; Building</span>
+                <span class="hero__title-line"
+                  ><em class="hl">Digital</em>
+                  <em class="hl hl--underline"
+                    >Experiences<svg
+                      class="swash"
+                      viewBox="0 0 260 18"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M4 11 C60 4 152 2 255 8"
+                        vector-effect="non-scaling-stroke"
+                      />
+                      <path
+                        class="swash__thin"
+                        d="M44 15 C100 11 172 10 232 13"
+                        vector-effect="non-scaling-stroke"
+                      /></svg></em
+                ></span>
+              </h1>
+              <p class="hero__intro">
+                I'm Karthik — I turn complex problems into clean, dependable
+                products, pairing rock-solid Java backends with fast, thoughtful
+                interfaces that people enjoy using.
+              </p>
+
+              <!-- Interactive skills showcase -->
+              <div class="skill-panel card" id="skill-panel">
+                <div
+                  class="skill-tabs"
+                  role="tablist"
+                  aria-label="Skill categories"
+                >
+                  <button
+                    class="skill-tab is-active"
+                    id="tab-backend"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="pane-backend"
+                    data-skill-tab="backend"
+                  >
+                    Backend
+                  </button>
+                  <button
+                    class="skill-tab"
+                    id="tab-frontend"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="pane-frontend"
+                    tabindex="-1"
+                    data-skill-tab="frontend"
+                  >
+                    Frontend
+                  </button>
+                  <button
+                    class="skill-tab"
+                    id="tab-cloud"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="pane-cloud"
+                    tabindex="-1"
+                    data-skill-tab="cloud"
+                  >
+                    Data &amp; Cloud
+                  </button>
+                </div>
+
+                <div class="skill-panes">
+                  <div
+                    class="skill-pane is-active"
+                    id="pane-backend"
+                    role="tabpanel"
+                    aria-labelledby="tab-backend"
+                  >
+                    <h2 class="skill-pane__title">
+                      Backend Engineering Skills
+                    </h2>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>Java &amp; Spring Boot</span
+                        ><span class="skill-row__val">95%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="Java and Spring Boot proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="95"
+                      >
+                        <i style="--val: 95%"></i>
+                      </div>
+                    </div>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>REST APIs &amp; Microservices</span
+                        ><span class="skill-row__val">92%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="REST APIs and microservices proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="92"
+                      >
+                        <i style="--val: 92%"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="skill-pane"
+                    id="pane-frontend"
+                    role="tabpanel"
+                    aria-labelledby="tab-frontend"
+                    hidden
+                  >
+                    <h2 class="skill-pane__title">
+                      Frontend Engineering Skills
+                    </h2>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>React &amp; JavaScript</span
+                        ><span class="skill-row__val">80%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="React and JavaScript proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="80"
+                      >
+                        <i style="--val: 80%"></i>
+                      </div>
+                    </div>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>UI Engineering &amp; CSS</span
+                        ><span class="skill-row__val">88%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="UI engineering and CSS proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="88"
+                      >
+                        <i style="--val: 88%"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="skill-pane"
+                    id="pane-cloud"
+                    role="tabpanel"
+                    aria-labelledby="tab-cloud"
+                    hidden
+                  >
+                    <h2 class="skill-pane__title">Data &amp; Cloud Skills</h2>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>SQL &amp; Database Design</span
+                        ><span class="skill-row__val">91%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="SQL and database design proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="91"
+                      >
+                        <i style="--val: 91%"></i>
+                      </div>
+                    </div>
+                    <div class="skill-row">
+                      <div class="skill-row__head">
+                        <span>Docker &amp; AWS</span
+                        ><span class="skill-row__val">85%</span>
+                      </div>
+                      <div
+                        class="skill-bar"
+                        role="progressbar"
+                        aria-label="Docker and AWS proficiency"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="85"
+                      >
+                        <i style="--val: 85%"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero__cta">
+                <a class="btn btn--primary" href="#portfolio" data-magnetic
+                  >Explore Projects
+                  <span class="btn__icon" aria-hidden="true"
+                    ><svg><use href="#i-arrow-ur" /></svg></span
+                ></a>
+                <a class="btn btn--ghost" href="#contact" data-magnetic
+                  >Hire Me
+                  <span class="btn__icon btn__icon--line" aria-hidden="true"
+                    ><svg><use href="#i-send" /></svg></span
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- scroll cue -->
+          <a
+            class="scroll-cue"
+            href="#about"
+            aria-label="Scroll to the about section"
+          >
+            <span class="scroll-cue__mouse" aria-hidden="true"><i></i></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         ABOUT
+    ============================================================= -->
+      <section
+        class="section section--tint"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 01. about me</p>
+              <h2 class="section-title" id="about-title">
+                Turning complex problems into <em>clean, scalable</em> software
+              </h2>
+            </div>
+            <p class="section-lead">
+              Part engineer, part problem-solver. I care about the architecture
+              behind the screen as much as the experience in front of it.
+            </p>
+          </header>
+
+          <div class="about-grid">
+            <div class="about-copy reveal">
+              <p>
+                I'm a Java Full Stack Developer with experience of building
+                production-grade applications — from resilient Spring Boot
+                microservices and well-modelled MySQL schemas to responsive
+                React interfaces that feel effortless.
+              </p>
+              <p>
+                I believe great software is equal parts engineering and empathy:
+                clean architecture, readable code, thoughtful APIs and
+                interfaces that respect the people using them. Right now I'm
+                focused on cloud-native Java systems and design-driven front
+                ends.
+              </p>
+
+              <dl class="facts">
+                <div class="fact card">
+                  <dt>Name</dt>
+                  <dd>Mitikiri Karthik</dd>
+                </div>
+                <div class="fact card">
+                  <dt>Role</dt>
+                  <dd>
+                    Java Full Stack Developer / Software Developer / AI/ML
+                    Engineer
+                  </dd>
+                </div>
+                <div class="fact card">
+                  <dt>Experience in building projects</dt>
+                  <dd>3+ Years</dd>
+                </div>
+                <div class="fact card">
+                  <dt>Location</dt>
+                  <dd>Bengaluru / Hyderabad, India</dd>
+                </div>
+                <div class="fact card">
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:mitikirikarthik@gmail.com"
+                      >mitikirikarthik@gmail.com</a
+                    >
+                  </dd>
+                </div>
+                <div class="fact card">
+                  <dt>Availability</dt>
+                  <dd class="fact__status">
+                    <i class="pulse-dot"></i>Open to opportunities
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="about-actions">
+                <a
+                  class="btn btn--primary"
+                  href="assets/resume.pdf"
+                  download="Karthik-Java-Full-Stack-Developer-Resume.pdf"
+                  data-magnetic
+                  >Download Resume
+                  <span class="btn__icon" aria-hidden="true"
+                    ><svg><use href="#i-download" /></svg></span
+                ></a>
+                <a class="btn btn--ghost" href="#contact" data-magnetic
+                  >Let's Talk
+                  <span class="btn__icon btn__icon--line" aria-hidden="true"
+                    ><svg><use href="#i-send" /></svg></span
+                ></a>
+              </div>
+            </div>
+
+            <div class="about-code reveal" style="--delay: 0.12s">
+              <div class="code-window card">
+                <div class="code-window__bar">
+                  <span class="code-window__dots" aria-hidden="true"
+                    ><i></i><i></i><i></i
+                  ></span>
+                  <span class="code-window__file"
+                    ><svg aria-hidden="true"><use href="#i-file" /></svg
+                    >Developer.java</span
+                  >
+                  <span class="code-window__lang">Java 17</span>
+                </div>
+                <pre
+                  class="code-window__body"
+                  tabindex="0"
+                  aria-label="Java code describing Karthik as a developer"
+                ><code><span class="ln">1</span><span class="tok-k">public class</span> <span class="tok-t">Developer</span> {
+<span class="ln">2</span>
+<span class="ln">3</span>    <span class="tok-k">private final</span> <span class="tok-t">String</span> name = <span class="tok-s">"Karthik"</span>;
+<span class="ln">4</span>    <span class="tok-k">private final</span> <span class="tok-t">String</span> role = <span class="tok-s">"Java Full Stack Developer"</span>;
+<span class="ln">5</span>    <span class="tok-k">private final</span> <span class="tok-t">String</span>[] stack = {
+<span class="ln">6</span>        <span class="tok-s">"Java 17"</span>, <span class="tok-s">"Spring Boot"</span>, <span class="tok-s">"React"</span>, <span class="tok-s">"PostgreSQL"</span>
+<span class="ln">7</span>    };
+<span class="ln">8</span>
+<span class="ln">9</span>    <span class="tok-k">public</span> <span class="tok-t">String</span> <span class="tok-f">build</span>(<span class="tok-t">String</span> idea) {
+<span class="ln">10</span>        <span class="tok-k">return</span> <span class="tok-s">"Clean code. Scalable systems. Real impact."</span>;
+<span class="ln">11</span>    }
+<span class="ln">12</span>
+<span class="ln">13</span>    <span class="tok-k">public static void</span> <span class="tok-f">main</span>(<span class="tok-t">String</span>[] args) {
+<span class="ln">14</span>        <span class="tok-t">System</span>.out.<span class="tok-f">println</span>(<span class="tok-s">"Let's build something great."</span>);
+<span class="ln">15</span>    }
+<span class="ln">16</span>}</code></pre>
+                <div class="code-window__status">
+                  <span class="code-window__ok"
+                    ><i class="pulse-dot"></i>Build successful</span
+                  >
+                  <span class="code-window__meta"
+                    >0 warnings · 0 errors · UTF-8</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         EXPERIENCE
+    ============================================================= -->
+      <section
+        class="section"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 02. experience</p>
+              <h2 class="section-title" id="experience-title">
+                A track record of <em>shipping</em> reliable software
+              </h2>
+            </div>
+            <p class="section-lead">
+              Three roles, one constant: owning features end to end and leaving
+              every codebase better than I found it.
+            </p>
+          </header>
+
+          <div class="experience-grid">
+            <ol class="timeline">
+              <li class="timeline__item card reveal">
+                <div class="timeline__meta">
+                  <span class="timeline__date"
+                    >December 2025 — January 2026</span
+                  >
+                  <span class="badge-soft">Internship</span>
+                </div>
+                <h3 class="timeline__role">AI Intern</h3>
+                <p class="timeline__company">
+                  1M1B | IBM SkillsBuild<span> · Remote</span>
+                </p>
+                <p class="timeline__desc">
+                  Applied Responsible AI, Agentic AI, and Retrieval-Augmented
+                  Generation concepts to develop practical AI solutions aligned
+                  with the UN Sustainable Development Goals.
+                </p>
+                <ul class="chips" aria-label="Technologies used">
+                  <li>Resposible AI</li>
+                  <li>Agentic AI</li>
+                  <li>RAG</li>
+                  <li>React</li>
+                  <li>SDG Goals</li>
+                </ul>
+              </li>
+
+              <li class="timeline__item card reveal" style="--delay: 0.1s">
+                <div class="timeline__meta">
+                  <span class="timeline__date">March 2025 — April 2025</span>
+                  <span class="badge-soft">Internship</span>
+                </div>
+                <h3 class="timeline__role">Java Programming Intern</h3>
+                <p class="timeline__company">
+                  VaultOfCodes<span> · Remote</span>
+                </p>
+                <p class="timeline__desc">
+                  Developed Java applications using object-oriented programming,
+                  backend logic, and database integration.
+                </p>
+                <ul class="chips" aria-label="Technologies used">
+                  <li>Java 17</li>
+                  <li>JDBC</li>
+                  <li>Java Server Pages(JSP)</li>
+                  <li>Tomcat Server</li>
+                  <li>MySQL</li>
+                </ul>
+              </li>
+
+              <li class="timeline__item card reveal" style="--delay: 0.2s">
+                <div class="timeline__meta">
+                  <span class="timeline__date">June 2024 — August 2024</span>
+                  <span class="badge-soft">Internship</span>
+                </div>
+                <h3 class="timeline__role">Machine Learning Intern</h3>
+                <p class="timeline__company">InTrainz<span> · Remote</span></p>
+                <p class="timeline__desc">
+                  Gained exposure to Machine Learning concepts and their
+                  practical applications.
+                </p>
+                <ul class="chips" aria-label="Technologies used">
+                  <li>Regression Algorithms</li>
+                  <li>Classification Algorithms</li>
+                  <li>Clustering Algorithms</li>
+                </ul>
+              </li>
+            </ol>
+
+            <aside class="experience-side" aria-label="Education and resume">
+              <div class="side-card card reveal" style="--delay: 0.1s">
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-cap" /></svg
+                ></span>
+                <p class="eyebrow">Education</p>
+                <h3>B.Tech, Computer Science &amp; Engineering</h3>
+                <p class="side-card__text">
+                  Alliance University<br />2022 — 2026 · CGPA 8.5 / 10
+                </p>
+              </div>
+
+              <div
+                class="resume-card card reveal"
+                id="resume"
+                style="--delay: 0.18s"
+              >
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-file" /></svg
+                ></span>
+                <p class="eyebrow">Resume</p>
+                <h3>The full story, on one page.</h3>
+                <p class="side-card__text">
+                  A concise PDF with my experience, technical skills, projects
+                  and education.
+                </p>
+                <a
+                  class="btn btn--primary btn--full"
+                  href="assets/resume.pdf"
+                  download="Karthik-Java-Full-Stack-Developer-Resume.pdf"
+                  data-magnetic
+                  >Download Resume
+                  <span class="btn__icon" aria-hidden="true"
+                    ><svg><use href="#i-download" /></svg></span
+                ></a>
+                <p class="resume-card__meta">
+                  <svg aria-hidden="true"><use href="#i-check" /></svg>PDF · 1
+                  page · Updated 2026
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         SKILLS
+    ============================================================= -->
+      <section
+        class="section section--tint"
+        id="skills"
+        aria-labelledby="skills-title"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 03. skills</p>
+              <h2 class="section-title" id="skills-title">
+                A toolkit built for <em>end-to-end</em> delivery
+              </h2>
+            </div>
+            <p class="section-lead">
+              From the first database table to the final CSS pixel — the stack I
+              reach for to take an idea from whiteboard to production.
+            </p>
+          </header>
+
+          <div class="skills-grid">
+            <article class="skill-card card reveal">
+              <div class="skill-card__head">
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-server" /></svg
+                ></span>
+                <span class="skill-card__num" aria-hidden="true">01</span>
+              </div>
+              <h3>Backend Engineering</h3>
+              <p>
+                Robust, testable services built on the Java ecosystem and clean
+                architecture principles.
+              </p>
+              <ul class="chips" aria-label="Backend skills">
+                <li>Java 17</li>
+                <li>Spring</li>
+                <li>Spring Boot</li>
+                <li>Spring Security</li>
+                <li>Hibernate / JPA</li>
+                <li>REST APIs</li>
+                <li>Microservices</li>
+              </ul>
+            </article>
+
+            <article class="skill-card card reveal" style="--delay: 0.08s">
+              <div class="skill-card__head">
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-layers" /></svg
+                ></span>
+                <span class="skill-card__num" aria-hidden="true">02</span>
+              </div>
+              <h3>Frontend Engineering</h3>
+              <p>
+                Fast, accessible interfaces with component thinking and
+                pixel-level attention to detail.
+              </p>
+              <ul class="chips" aria-label="Frontend skills">
+                <li>React</li>
+                <li>JavaScript ES6+</li>
+                <li>TypeScript</li>
+                <li>HTML5</li>
+                <li>CSS3 / Bootstrap / Tailwind</li>
+              </ul>
+            </article>
+
+            <article class="skill-card card reveal" style="--delay: 0.16s">
+              <div class="skill-card__head">
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-database" /></svg
+                ></span>
+                <span class="skill-card__num" aria-hidden="true">03</span>
+              </div>
+              <h3>Data &amp; Cloud</h3>
+              <p>
+                Well-modelled data stores and containerized deployments that
+                scale without drama.
+              </p>
+              <ul class="chips" aria-label="Data and cloud skills">
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+                <li>MongoDB</li>
+                <li>Redis</li>
+                <li>Docker</li>
+                <li>AWS</li>
+              </ul>
+            </article>
+
+            <article class="skill-card card reveal" style="--delay: 0.24s">
+              <div class="skill-card__head">
+                <span class="icon-box" aria-hidden="true"
+                  ><svg><use href="#i-gauge" /></svg
+                ></span>
+                <span class="skill-card__num" aria-hidden="true">04</span>
+              </div>
+              <h3>Testing &amp; DevOps</h3>
+              <p>
+                Confidence through automated testing, clean builds and smooth
+                delivery pipelines.
+              </p>
+              <ul class="chips" aria-label="Testing and DevOps skills">
+                <li>JUnit 5</li>
+                <li>Postman</li>
+                <li>Maven</li>
+                <li>Git &amp; GitHub</li>
+                <li>CI/CD Pipelines</li>
+                <li>Agile / Scrum</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="marquee reveal" aria-hidden="true">
+            <div class="marquee__track">
+              <div class="marquee__group">
+                <span>Java</span><i></i><span>Spring Boot</span><i></i
+                ><span>React</span><i></i><span>MySQL</span><i></i
+                ><span>Microservices</span><i></i><span>Docker</span><i></i
+                ><span>JavaScript</span><i></i><span>AWS</span><i></i
+                ><span>Kafka</span><i></i><span>REST APIs</span><i></i>
+              </div>
+              <div class="marquee__group">
+                <span>Java</span><i></i><span>Spring Boot</span><i></i
+                ><span>React</span><i></i><span>MySQL</span><i></i
+                ><span>Microservices</span><i></i><span>Docker</span><i></i
+                ><span>TypeScript</span><i></i><span>AWS</span><i></i
+                ><span>Kafka</span><i></i><span>REST APIs</span><i></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         PORTFOLIO
+    ============================================================= -->
+      <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 04. portfolio</p>
+              <h2 class="section-title" id="portfolio-title">
+                Selected <em>projects</em> &amp; case studies
+              </h2>
+            </div>
+            <p class="section-lead">
+              Real products, real constraints. A few builds that show how I
+              think about backend depth and frontend polish.
+            </p>
+          </header>
+
+          <div
+            class="filters reveal"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            <button
+              class="filter is-active"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All <span class="filter__count">6</span>
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="fullstack"
+              aria-pressed="false"
+            >
+              Full Stack <span class="filter__count">4</span>
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="backend"
+              aria-pressed="false"
+            >
+              Backend <span class="filter__count">1</span>
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="frontend"
+              aria-pressed="false"
+            >
+              Frontend <span class="filter__count">1</span>
+            </button>
+          </div>
+          <p
+            class="sr-only"
+            id="filter-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div class="projects-grid" id="projects-grid">
+            <!-- 01 · FactoryIQ -->
+            <article class="project-card reveal" data-cat="fullstack" data-tilt>
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the FactoryIQ dashboard"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <defs>
+                      <linearGradient id="finG" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" style="stop-color: var(--accent)" />
+                        <stop
+                          offset="1"
+                          style="stop-color: var(--accent-deep)"
+                        />
+                      </linearGradient>
+                      <linearGradient id="finA" x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                          offset="0"
+                          style="stop-color: var(--accent); stop-opacity: 0.45"
+                        />
+                        <stop
+                          offset="1"
+                          style="stop-color: var(--accent); stop-opacity: 0"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="24"
+                      y="22"
+                      width="512"
+                      height="276"
+                      rx="16"
+                      class="a-panel"
+                      stroke="rgba(var(--accent-rgb),.22)"
+                    />
+                    <circle cx="46" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="60" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="74" cy="44" r="4.5" class="a-dim" />
+                    <rect
+                      x="196"
+                      y="34"
+                      width="168"
+                      height="20"
+                      rx="10"
+                      fill="rgba(255,255,255,.05)"
+                    />
+                    <circle cx="210" cy="44" r="3" class="a-fill" />
+                    <text
+                      x="284"
+                      y="47.5"
+                      text-anchor="middle"
+                      class="art-dim"
+                      font-size="9"
+                    >
+                      FactoryIQ.app/dashboard
+                    </text>
+                    <rect
+                      x="38"
+                      y="64"
+                      width="48"
+                      height="220"
+                      rx="12"
+                      fill="rgba(255,255,255,.035)"
+                    />
+                    <rect
+                      x="50"
+                      y="76"
+                      width="24"
+                      height="24"
+                      rx="7"
+                      class="a-fill"
+                    />
+                    <circle cx="62" cy="88" r="4" class="a-ink" />
+                    <rect
+                      x="53"
+                      y="116"
+                      width="20"
+                      height="6"
+                      rx="3"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="53"
+                      y="134"
+                      width="20"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="53"
+                      y="152"
+                      width="20"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="53"
+                      y="170"
+                      width="20"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle
+                      cx="62"
+                      cy="258"
+                      r="9"
+                      fill="rgba(var(--accent-rgb),.2)"
+                    />
+                    <circle cx="62" cy="258" r="3.5" class="a-fill" />
+                    <rect
+                      x="102"
+                      y="72"
+                      width="104"
+                      height="10"
+                      rx="5"
+                      class="a-white"
+                      opacity=".9"
+                    />
+                    <rect
+                      x="102"
+                      y="90"
+                      width="64"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="102"
+                      y="108"
+                      width="196"
+                      height="82"
+                      rx="14"
+                      fill="url(#finG)"
+                    />
+                    <rect
+                      x="118"
+                      y="122"
+                      width="52"
+                      height="6"
+                      rx="3"
+                      fill="rgba(5,20,18,.4)"
+                    />
+                    <text
+                      x="118"
+                      y="160"
+                      font-size="21"
+                      font-weight="600"
+                      fill="#06201B"
+                    >
+                      $24,580.00
+                    </text>
+                    <rect
+                      x="118"
+                      y="170"
+                      width="40"
+                      height="5"
+                      rx="2.5"
+                      fill="rgba(5,20,18,.35)"
+                    />
+                    <circle
+                      cx="258"
+                      cy="158"
+                      r="24"
+                      fill="none"
+                      stroke="rgba(5,20,18,.22)"
+                      stroke-width="8"
+                    />
+                    <circle
+                      cx="258"
+                      cy="158"
+                      r="33"
+                      fill="none"
+                      stroke="rgba(5,20,18,.14)"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M240 146a26 26 0 0 0-10 12"
+                      fill="none"
+                      stroke="rgba(255,255,255,.55)"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                    <g fill="rgba(255,255,255,.045)">
+                      <rect x="312" y="108" width="98" height="36" rx="10" />
+                      <rect x="418" y="108" width="98" height="36" rx="10" />
+                      <rect x="312" y="150" width="98" height="36" rx="10" />
+                      <rect x="418" y="150" width="98" height="36" rx="10" />
+                    </g>
+                    <rect
+                      x="322"
+                      y="117"
+                      width="18"
+                      height="18"
+                      rx="6"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="348"
+                      y="123"
+                      width="42"
+                      height="6"
+                      rx="3"
+                      class="a-white"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="428"
+                      y="117"
+                      width="18"
+                      height="18"
+                      rx="6"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="454"
+                      y="123"
+                      width="38"
+                      height="6"
+                      rx="3"
+                      class="a-mid"
+                    />
+                    <rect
+                      x="322"
+                      y="159"
+                      width="18"
+                      height="18"
+                      rx="6"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="348"
+                      y="165"
+                      width="34"
+                      height="6"
+                      rx="3"
+                      class="a-mid"
+                    />
+                    <rect
+                      x="428"
+                      y="159"
+                      width="18"
+                      height="18"
+                      rx="6"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="454"
+                      y="165"
+                      width="44"
+                      height="6"
+                      rx="3"
+                      class="a-mid"
+                    />
+                    <rect
+                      x="102"
+                      y="200"
+                      width="414"
+                      height="86"
+                      rx="14"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="118"
+                      y="212"
+                      width="46"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <path
+                      d="M118 236H500M118 260H500"
+                      stroke="rgba(255,255,255,.05)"
+                      stroke-dasharray="3 5"
+                    />
+                    <path
+                      d="M118 272 C150 258 168 266 196 246 C224 226 246 240 280 226 C312 212 342 222 378 202 C410 186 450 196 496 178 L496 276 L118 276 Z"
+                      fill="url(#finA)"
+                    />
+                    <path
+                      d="M118 272 C150 258 168 266 196 246 C224 226 246 240 280 226 C312 212 342 222 378 202 C410 186 450 196 496 178"
+                      fill="none"
+                      class="a-teal-s"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="280"
+                      cy="226"
+                      r="4.5"
+                      class="a-fill"
+                      stroke="#0F1B1A"
+                      stroke-width="2"
+                    />
+                    <circle
+                      cx="378"
+                      cy="202"
+                      r="4.5"
+                      class="a-fill"
+                      stroke="#0F1B1A"
+                      stroke-width="2"
+                    />
+                    <rect
+                      x="352"
+                      y="170"
+                      width="52"
+                      height="19"
+                      rx="9.5"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="361"
+                      y="177"
+                      width="34"
+                      height="5"
+                      rx="2.5"
+                      class="a-ink"
+                    />
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Full Stack <span>·</span> Featured
+                  </p>
+                  <h3 class="project-card__title">
+                    FactoryIQ — Manufacturing Client Portal
+                  </h3>
+                  <p class="project-card__desc">
+                    A full-stack prototype that lets a manufacturer and its
+                    client companies track programs from R&D through production
+                    and after-sales. Built with AI assistance, using sample
+                    data.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>Spring Boot</li>
+                    <li>React</li>
+                    <li>MySQL</li>
+                    <li>Rest APIs</li>
+                    <li>Git & GitHub</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://karthikmitikiri.github.io/FactoryIQ---manufacturing-client-portal/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/karthikmitikiri/FactoryIQ---manufacturing-client-portal"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 · ShopHub -->
+            <article
+              class="project-card reveal"
+              data-cat="fullstack"
+              data-tilt
+              style="--delay: 0.08s"
+            >
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the ShopSphere e-commerce storefront"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <a href="assets/ShopHub.html">
+                      <defs>
+                        <linearGradient id="shopG1" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" style="stop-color: var(--accent)" />
+                          <stop offset="1" stop-color="#123F39" />
+                        </linearGradient>
+                        <linearGradient id="shopG2" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" stop-color="#35544F" />
+                          <stop offset="1" stop-color="#0E1B1A" />
+                        </linearGradient>
+                        <linearGradient id="shopG3" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0" stop-color="#EBCB93" />
+                          <stop offset="1" stop-color="#8C6C3F" />
+                        </linearGradient>
+                      </defs>
+                      <rect
+                        x="24"
+                        y="22"
+                        width="512"
+                        height="276"
+                        rx="16"
+                        class="a-panel"
+                        stroke="rgba(var(--accent-rgb),.22)"
+                      />
+                      <rect
+                        x="42"
+                        y="35"
+                        width="66"
+                        height="18"
+                        rx="9"
+                        class="a-soft"
+                      />
+                      <circle cx="53" cy="44" r="3.5" class="a-fill" />
+                      <rect
+                        x="61"
+                        y="41"
+                        width="36"
+                        height="6"
+                        rx="3"
+                        class="a-fill"
+                      />
+                      <rect
+                        x="174"
+                        y="34"
+                        width="212"
+                        height="20"
+                        rx="10"
+                        fill="rgba(255,255,255,.05)"
+                      />
+                      <circle
+                        cx="188"
+                        cy="44"
+                        r="3.5"
+                        fill="none"
+                        stroke="rgba(255,255,255,.4)"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M191 47l3 3"
+                        stroke="rgba(255,255,255,.4)"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <rect
+                        x="202"
+                        y="41"
+                        width="70"
+                        height="6"
+                        rx="3"
+                        class="a-dim"
+                      />
+                      <circle
+                        cx="492"
+                        cy="44"
+                        r="11"
+                        fill="rgba(255,255,255,.06)"
+                      />
+                      <path
+                        d="M487 41h10l-1.5 7h-7zM489 41a3 3 0 0 1 6 0"
+                        fill="none"
+                        stroke="rgba(255,255,255,.65)"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="502" cy="35" r="6" class="a-fill" />
+                      <rect
+                        x="44"
+                        y="66"
+                        width="58"
+                        height="20"
+                        rx="10"
+                        class="a-fill"
+                      />
+                      <rect
+                        x="55"
+                        y="73"
+                        width="36"
+                        height="6"
+                        rx="3"
+                        class="a-ink"
+                      />
+                      <rect
+                        x="110"
+                        y="66"
+                        width="66"
+                        height="20"
+                        rx="10"
+                        fill="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="123"
+                        y="73"
+                        width="40"
+                        height="6"
+                        rx="3"
+                        class="a-dim"
+                      />
+                      <rect
+                        x="184"
+                        y="66"
+                        width="54"
+                        height="20"
+                        rx="10"
+                        fill="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="195"
+                        y="73"
+                        width="32"
+                        height="6"
+                        rx="3"
+                        class="a-dim"
+                      />
+                      <rect
+                        x="246"
+                        y="66"
+                        width="72"
+                        height="20"
+                        rx="10"
+                        fill="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="259"
+                        y="73"
+                        width="46"
+                        height="6"
+                        rx="3"
+                        class="a-dim"
+                      />
+                      <!-- product 1 -->
+                      <rect
+                        x="44"
+                        y="98"
+                        width="148"
+                        height="180"
+                        rx="12"
+                        fill="rgba(255,255,255,.035)"
+                        stroke="rgba(255,255,255,.06)"
+                      />
+                      <rect
+                        x="54"
+                        y="108"
+                        width="128"
+                        height="92"
+                        rx="9"
+                        fill="url(#shopG1)"
+                      />
+                      <path
+                        d="M96 146c0-14 10-22 22-22s22 8 22 22"
+                        fill="none"
+                        stroke="#06201B"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="86"
+                        y="142"
+                        width="64"
+                        height="46"
+                        rx="9"
+                        fill="#06201B"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="96"
+                        y="152"
+                        width="24"
+                        height="5"
+                        rx="2.5"
+                        fill="rgba(255,255,255,.35)"
+                      />
+                      <rect
+                        x="56"
+                        y="116"
+                        width="22"
+                        height="12"
+                        rx="6"
+                        class="a-ink"
+                      />
+                      <rect
+                        x="61"
+                        y="120"
+                        width="12"
+                        height="4"
+                        rx="2"
+                        fill="#fff"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="56"
+                        y="212"
+                        width="76"
+                        height="7"
+                        rx="3.5"
+                        class="a-white"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="56"
+                        y="226"
+                        width="46"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <rect
+                        x="56"
+                        y="244"
+                        width="36"
+                        height="9"
+                        rx="4.5"
+                        class="a-fill"
+                      />
+                      <circle cx="130" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="138" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="146" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="154" cy="248" r="2.5" class="a-dim" />
+                      <rect
+                        x="148"
+                        y="240"
+                        width="34"
+                        height="22"
+                        rx="8"
+                        class="a-soft"
+                        stroke="rgba(var(--accent-rgb),.45)"
+                      />
+                      <path
+                        d="M165 246v10M160 251h10"
+                        class="a-teal-s"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <!-- product 2 -->
+                      <rect
+                        x="206"
+                        y="98"
+                        width="148"
+                        height="180"
+                        rx="12"
+                        fill="rgba(255,255,255,.035)"
+                        stroke="rgba(255,255,255,.06)"
+                      />
+                      <rect
+                        x="216"
+                        y="108"
+                        width="128"
+                        height="92"
+                        rx="9"
+                        fill="url(#shopG2)"
+                      />
+                      <rect
+                        x="250"
+                        y="132"
+                        width="60"
+                        height="38"
+                        rx="5"
+                        fill="#081211"
+                      />
+                      <rect
+                        x="242"
+                        y="170"
+                        width="76"
+                        height="8"
+                        rx="4"
+                        fill="#0B1716"
+                      />
+                      <rect
+                        x="258"
+                        y="140"
+                        width="22"
+                        height="4"
+                        rx="2"
+                        class="a-fill"
+                      />
+                      <rect
+                        x="258"
+                        y="148"
+                        width="36"
+                        height="4"
+                        rx="2"
+                        fill="rgba(255,255,255,.3)"
+                      />
+                      <rect
+                        x="258"
+                        y="156"
+                        width="28"
+                        height="4"
+                        rx="2"
+                        fill="rgba(255,255,255,.18)"
+                      />
+                      <rect
+                        x="218"
+                        y="212"
+                        width="66"
+                        height="7"
+                        rx="3.5"
+                        class="a-white"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="218"
+                        y="226"
+                        width="52"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <rect
+                        x="218"
+                        y="244"
+                        width="36"
+                        height="9"
+                        rx="4.5"
+                        class="a-fill"
+                      />
+                      <circle cx="292" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="300" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="308" cy="248" r="2.5" class="a-amber" />
+                      <circle cx="316" cy="248" r="2.5" class="a-dim" />
+                      <rect
+                        x="310"
+                        y="240"
+                        width="34"
+                        height="22"
+                        rx="8"
+                        class="a-soft"
+                        stroke="rgba(var(--accent-rgb),.45)"
+                      />
+                      <path
+                        d="M327 246v10M322 251h10"
+                        class="a-teal-s"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <!-- product 3 -->
+                      <rect
+                        x="368"
+                        y="98"
+                        width="148"
+                        height="180"
+                        rx="12"
+                        fill="rgba(255,255,255,.035)"
+                        stroke="rgba(255,255,255,.06)"
+                      />
+                      <rect
+                        x="378"
+                        y="108"
+                        width="128"
+                        height="92"
+                        rx="9"
+                        fill="url(#shopG3)"
+                      />
+                      <rect
+                        x="426"
+                        y="122"
+                        width="24"
+                        height="62"
+                        rx="7"
+                        fill="#3B2C17"
+                        opacity=".8"
+                      />
+                      <circle
+                        cx="438"
+                        cy="153"
+                        r="23"
+                        fill="#0B1615"
+                        stroke="#3B2C17"
+                        stroke-width="4"
+                      />
+                      <path
+                        d="M438 142v11l7 5"
+                        fill="none"
+                        class="a-teal-s"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <rect
+                        x="380"
+                        y="212"
+                        width="80"
+                        height="7"
+                        rx="3.5"
+                        class="a-white"
+                        opacity=".85"
+                      />
+                      <rect
+                        x="380"
+                        y="226"
+                        width="42"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <rect
+                        x="380"
+                        y="244"
+                        width="36"
+                        height="9"
+                        rx="4.5"
+                        class="a-fill"
+                      />
+                      <rect
+                        x="472"
+                        y="240"
+                        width="34"
+                        height="22"
+                        rx="8"
+                        class="a-soft"
+                        stroke="rgba(var(--accent-rgb),.45)"
+                      />
+                      <path
+                        d="M489 246v10M484 251h10"
+                        class="a-teal-s"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </a>
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Full Stack <span>·</span> E-commerce
+                  </p>
+                  <h3 class="project-card__title">
+                    ShopHub — E-Commerce Web Application
+                  </h3>
+                  <p class="project-card__desc">
+                    A full-stack e-commerce prototype that lets customers browse
+                    products, add them to a cart and place orders, while an
+                    admin manages the catalog, orders and messages.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>Java 21</li>
+                    <li>Java Servlets 6</li>
+                    <li>JSP + JSTL</li>
+                    <li>Tomcat 11</li>
+                    <li>JDBC</li>
+                    <li>MySQL</li>
+                    <li>BCrypt</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://example.com/shopsphere"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 · StudyPath AI -->
+            <article
+              class="project-card reveal"
+              data-cat="fullstack"
+              data-tilt
+              style="--delay: 0.16s"
+            >
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the StudyPath AI productivity dashboard"
+                    preserveAspectRatio="xMidYMid slice"
+                    xmlns:c2pa="http://c2pa.org/manifest"
+                  >
+                    <a href="assets/StudyPathAI.html">
+                      <defs>
+                        <linearGradient
+                          id="spArea"
+                          x1="0"
+                          y1="751"
+                          x2="0"
+                          y2="816"
+                          gradientUnits="userSpaceOnUse"
+                        >
+                          <stop
+                            offset="0"
+                            stop-opacity=".25"
+                            style="stop-color: var(--accent, #3fd0b6)"
+                          />
+                          <stop
+                            offset="1"
+                            stop-opacity="0"
+                            style="stop-color: var(--accent, #3fd0b6)"
+                          />
+                        </linearGradient>
+                        <clipPath id="spClip">
+                          <rect width="1915" height="982" rx="44" />
+                        </clipPath>
+                      </defs>
+
+                      <!-- drawn in screenshot pixels (1915 x 982), scaled into the card -->
+                      <g
+                        transform="translate(24 28.7) scale(.26736)"
+                        font-family="'Segoe UI', system-ui, sans-serif"
+                        font-weight="700"
+                      >
+                        <g clip-path="url(#spClip)">
+                          <rect width="1915" height="982" fill="#0E1B1A" />
+                          <rect width="290" height="982" fill="#122321" />
+                          <rect
+                            x="290"
+                            width="1625"
+                            height="124"
+                            fill="#122321"
+                          />
+                          <path
+                            d="M290 0V982M290 124H1915"
+                            stroke="#223A36"
+                            stroke-width="2"
+                          />
+
+                          <!-- logo -->
+                          <rect
+                            x="42"
+                            y="44"
+                            width="44"
+                            height="44"
+                            rx="11"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <path
+                            d="M62 54l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM75 53v10M70 58h10"
+                            fill="none"
+                            stroke="#06201B"
+                            stroke-width="2.5"
+                            stroke-linejoin="round"
+                          />
+                          <text
+                            x="98"
+                            y="74"
+                            font-size="19"
+                            font-weight="800"
+                            fill="#F1F7F5"
+                            textLength="136"
+                            lengthAdjust="spacingAndGlyphs"
+                          >
+                            STUDYPATH
+                            <tspan style="fill: var(--accent, #3fd0b6)">
+                              AI
+                            </tspan>
+                          </text>
+
+                          <!-- sidebar -->
+                          <rect
+                            x="24"
+                            y="160"
+                            width="244"
+                            height="53"
+                            rx="16"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <g fill="none" stroke="#06201B" stroke-width="2">
+                            <path
+                              d="M50 178h6v9h-6zM60 178h6v5h-6zM50 191h6v3h-6zM60 187h6v7h-6z"
+                            />
+                          </g>
+                          <g
+                            fill="none"
+                            stroke="#7F9893"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path
+                              d="M52 240h16v15H52zM52 245h16M56 237v5M64 237v5"
+                            />
+                            <path d="M67 305v8H52v-15h11M56 305l4 4 9-10" />
+                            <path d="M62 357l-10 11h8l-2 7 10-11h-8z" />
+                            <path d="M51 418h18v13H56l-5 4z" />
+                          </g>
+                          <g font-size="11" fill="#7F9893" letter-spacing=".8">
+                            <text x="85" y="190" fill="#06201B">DASHBOARD</text>
+                            <text x="86" y="250">CALENDAR</text>
+                            <text x="86" y="310">TASKS</text>
+                            <text x="86" y="370">EXAM PREP</text>
+                            <text x="86" y="430">AI TUTOR</text>
+                          </g>
+                          <rect
+                            x="34"
+                            y="828"
+                            width="223"
+                            height="117"
+                            rx="22"
+                            fill="#142624"
+                            stroke="#223A36"
+                            stroke-width="2"
+                          />
+                          <text
+                            x="58"
+                            y="880"
+                            font-size="38"
+                            style="fill: var(--accent, #3fd0b6)"
+                          >
+                            ”
+                          </text>
+                          <g font-size="9" font-style="italic" fill="#9DB5B0">
+                            <text x="59" y="898">
+                              "Your future self will thank you
+                            </text>
+                            <text x="59" y="916">for today's effort."</text>
+                          </g>
+
+                          <!-- header -->
+                          <rect
+                            x="338"
+                            y="36"
+                            width="56"
+                            height="56"
+                            rx="14"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <path
+                            d="M366 56q-5-5-12-3v19q7-2 12 2 5-4 12-2V53q-7-2-12 3v18"
+                            fill="none"
+                            stroke="#06201B"
+                            stroke-width="2.5"
+                            stroke-linejoin="round"
+                          />
+                          <text
+                            x="418"
+                            y="61"
+                            font-size="23"
+                            font-weight="800"
+                            fill="#F1F7F5"
+                            textLength="284"
+                            lengthAdjust="spacingAndGlyphs"
+                          >
+                            OPERATING SYSTEM N...
+                          </text>
+                          <text
+                            x="418"
+                            y="86"
+                            font-size="11"
+                            letter-spacing="1"
+                            style="fill: var(--accent, #3fd0b6)"
+                          >
+                            ACTIVE WORKSPACE
+                          </text>
+                          <path
+                            d="M731 58l1-4 9-9 3 3-9 9zM765 48h12M769 48v-3h4v3M767 49v9h8v-9"
+                            fill="none"
+                            stroke="#55706B"
+                            stroke-width="1.5"
+                          />
+                          <rect
+                            x="1726"
+                            y="42"
+                            width="138"
+                            height="45"
+                            rx="14"
+                            fill="#1D3431"
+                            stroke="#223A36"
+                          />
+                          <text
+                            x="1795"
+                            y="68"
+                            font-size="11"
+                            fill="#7F9893"
+                            text-anchor="middle"
+                            letter-spacing="1"
+                          >
+                            WORKSPACE
+                          </text>
+
+                          <text
+                            x="330"
+                            y="195"
+                            font-size="30"
+                            font-weight="800"
+                            fill="#F1F7F5"
+                            textLength="242"
+                            lengthAdjust="spacingAndGlyphs"
+                          >
+                            Productivity Hub
+                          </text>
+                          <rect
+                            x="1731"
+                            y="167"
+                            width="141"
+                            height="33"
+                            rx="11"
+                            fill="#142624"
+                            stroke="#223A36"
+                          />
+                          <path
+                            d="M1750 187h10l-2-2v-4a3 3 0 0 0-6 0v4zM1753 190h4"
+                            fill="none"
+                            stroke-width="1.5"
+                            style="stroke: var(--accent, #3fd0b6)"
+                          />
+                          <text
+                            x="1769"
+                            y="187"
+                            font-size="11"
+                            fill="#7F9893"
+                            letter-spacing=".8"
+                          >
+                            15 REMINDERS
+                          </text>
+
+                          <!-- stat cards -->
+                          <g fill="#142624" stroke="#223A36" stroke-width="2">
+                            <rect
+                              x="331"
+                              y="242"
+                              width="366"
+                              height="171"
+                              rx="40"
+                            />
+                            <rect
+                              x="723"
+                              y="242"
+                              width="365"
+                              height="171"
+                              rx="40"
+                            />
+                            <rect
+                              x="1114"
+                              y="242"
+                              width="366"
+                              height="171"
+                              rx="40"
+                            />
+                            <rect
+                              x="1506"
+                              y="242"
+                              width="365"
+                              height="171"
+                              rx="40"
+                            />
+                          </g>
+                          <rect
+                            x="363"
+                            y="274"
+                            width="40"
+                            height="40"
+                            rx="12"
+                            fill="#1D3431"
+                          />
+                          <rect
+                            x="755"
+                            y="274"
+                            width="40"
+                            height="40"
+                            rx="12"
+                            fill="#1D3431"
+                          />
+                          <rect
+                            x="1146"
+                            y="274"
+                            width="40"
+                            height="40"
+                            rx="12"
+                            fill="#1D3431"
+                          />
+                          <rect
+                            x="1538"
+                            y="274"
+                            width="40"
+                            height="40"
+                            rx="12"
+                            fill="#1D3431"
+                          />
+                          <g
+                            fill="none"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path
+                              d="M376 294l5 5 9-10M383 285a9 9 0 1 0 0 18 9 9 0 1 0 0-18"
+                              style="stroke: var(--accent, #3fd0b6)"
+                            />
+                            <path
+                              d="M775 285l10 5-10 5-10-5zM765 295l10 5 10-5M765 300l10 5 10-5"
+                              style="stroke: var(--accent, #3fd0b6)"
+                            />
+                            <path
+                              d="M1168 285l-10 11h8l-2 7 10-11h-8z"
+                              stroke="#EBCB93"
+                            />
+                            <path
+                              d="M1558 285a9 9 0 1 0 0 18 9 9 0 1 0 0-18M1558 289v5l4 2"
+                              stroke="#9DB5B0"
+                            />
+                          </g>
+                          <g font-size="23" font-weight="800" fill="#F1F7F5">
+                            <text x="363" y="355">6%</text>
+                            <text x="755" y="355">16</text>
+                            <text x="1146" y="355">1</text>
+                            <text x="1538" y="355">15</text>
+                          </g>
+                          <g font-size="11" fill="#7F9893" letter-spacing="1.8">
+                            <text x="363" y="377">MASTERY SCORE</text>
+                            <text x="755" y="377">TASK LOAD</text>
+                            <text x="1146" y="377">SESSIONS RUN</text>
+                            <text x="1538" y="377">REMAINING</text>
+                          </g>
+
+                          <!-- completion chart -->
+                          <rect
+                            x="331"
+                            y="455"
+                            width="1013"
+                            height="436"
+                            rx="46"
+                            fill="#142624"
+                            stroke="#223A36"
+                            stroke-width="2"
+                          />
+                          <text
+                            x="371"
+                            y="508"
+                            font-size="13"
+                            fill="#7F9893"
+                            letter-spacing="1"
+                          >
+                            COMPLETION VELOCITY
+                          </text>
+                          <circle
+                            cx="1142"
+                            cy="503"
+                            r="4"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <circle cx="1240" cy="503" r="4" fill="#55706B" />
+                          <g font-size="10" fill="#7F9893" letter-spacing=".5">
+                            <text x="1152" y="507">COMPLETED</text>
+                            <text x="1250" y="507">PLANNED</text>
+                          </g>
+                          <path
+                            d="M376 556H1297M376 621H1297M376 686H1297M376 751H1297"
+                            stroke="#223A36"
+                            stroke-width="2"
+                            stroke-dasharray="4 4"
+                          />
+                          <path
+                            d="M1150 751H1297"
+                            stroke="#55706B"
+                            stroke-width="2"
+                            stroke-dasharray="7 6"
+                          />
+                          <path
+                            d="M991 556V816"
+                            stroke="#55706B"
+                            stroke-width="2"
+                          />
+                          <path
+                            d="M991 816C1045 816 1090 751 1145 751S1248 785 1299 816Z"
+                            fill="url(#spArea)"
+                          />
+                          <path
+                            d="M376 816H991C1045 816 1090 751 1145 751S1248 785 1299 816"
+                            fill="none"
+                            stroke-width="3"
+                            style="stroke: var(--accent, #3fd0b6)"
+                          />
+                          <circle
+                            cx="991"
+                            cy="816"
+                            r="4.5"
+                            stroke="#0E1B1A"
+                            stroke-width="2"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <g font-size="10" fill="#7F9893" text-anchor="middle">
+                            <text x="530" y="831">Tue</text>
+                            <text x="684" y="831">Wed</text>
+                            <text x="838" y="831">Thu</text>
+                            <text x="991" y="831">Fri</text>
+                            <text x="1145" y="831">Sat</text>
+                            <text x="1295" y="831">Sun</text>
+                          </g>
+                          <rect
+                            x="1001"
+                            y="642"
+                            width="116"
+                            height="102"
+                            rx="14"
+                            fill="#000"
+                            opacity=".2"
+                          />
+                          <rect
+                            x="1001"
+                            y="637"
+                            width="116"
+                            height="102"
+                            rx="14"
+                            fill="#1C3330"
+                            stroke="#2B4742"
+                          />
+                          <g font-size="15" font-weight="400">
+                            <text x="1011" y="660" fill="#F1F7F5">Fri</text>
+                            <text
+                              x="1011"
+                              y="688"
+                              style="fill: var(--accent, #3fd0b6)"
+                            >
+                              completed : 0
+                            </text>
+                            <text x="1011" y="720" fill="#55706B">
+                              planned : 0
+                            </text>
+                          </g>
+
+                          <!-- flow session timer -->
+                          <rect
+                            x="1385"
+                            y="468"
+                            width="487"
+                            height="438"
+                            rx="48"
+                            fill="#000"
+                            opacity=".25"
+                          />
+                          <rect
+                            x="1385"
+                            y="454"
+                            width="487"
+                            height="438"
+                            rx="48"
+                            fill="#081211"
+                            stroke="#223A36"
+                            stroke-width="2"
+                          />
+                          <text
+                            x="1628"
+                            y="561"
+                            font-size="11"
+                            text-anchor="middle"
+                            letter-spacing="3"
+                            style="fill: var(--accent, #3fd0b6)"
+                          >
+                            FLOW SESSION
+                          </text>
+                          <text
+                            x="1630"
+                            y="672"
+                            font-family="Consolas, monospace"
+                            font-size="66"
+                            fill="#F1F7F5"
+                            text-anchor="middle"
+                            textLength="180"
+                            lengthAdjust="spacingAndGlyphs"
+                          >
+                            25:00
+                          </text>
+                          <rect
+                            x="1514"
+                            y="733"
+                            width="68"
+                            height="64"
+                            rx="15"
+                            style="fill: var(--accent, #3fd0b6)"
+                          />
+                          <rect
+                            x="1598"
+                            y="733"
+                            width="64"
+                            height="64"
+                            rx="15"
+                            fill="#1D3431"
+                          />
+                          <rect
+                            x="1678"
+                            y="733"
+                            width="64"
+                            height="64"
+                            rx="15"
+                            fill="#1D3431"
+                          />
+                          <path
+                            d="M1542 756l16 9-16 9z"
+                            fill="none"
+                            stroke="#06201B"
+                            stroke-width="2.5"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M1621 760a10 10 0 1 1 0 10M1620 754v7h7"
+                            fill="none"
+                            stroke="#7F9893"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                          />
+                          <g fill="none" stroke="#7F9893">
+                            <circle
+                              cx="1710"
+                              cy="765"
+                              r="9"
+                              stroke-width="3"
+                              stroke-dasharray="4 3"
+                            />
+                            <circle cx="1710" cy="765" r="7" stroke-width="2" />
+                            <circle
+                              cx="1710"
+                              cy="765"
+                              r="2.5"
+                              stroke-width="2"
+                            />
+                          </g>
+                        </g>
+                        <rect
+                          width="1915"
+                          height="982"
+                          rx="44"
+                          fill="none"
+                          stroke-width="4"
+                          style="
+                            stroke: rgba(var(--accent-rgb, 63, 208, 182), 0.25);
+                          "
+                        />
+                      </g>
+                    </a>
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Frontend Project <span>·</span> AI Integration
+                  </p>
+                  <h3 class="project-card__title">
+                    StudyPath AI — An AI Powered Personalized Academic Planner
+                  </h3>
+                  <p class="project-card__desc">
+                    StudyPath AI is a web app that turns a syllabus into a dated weekly study plan.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>Gemini 3.5 Flash Lite</li>
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Tailwind CSS</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://karthikmitikiri.github.io/StudyPathAI/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/karthikmitikiri/StudyPathAI"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 · DevConnect -->
+            <article class="project-card reveal" data-cat="backend" data-tilt>
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg-->
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the DevConnect API hub with endpoint list and JSON response"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <rect
+                      x="24"
+                      y="22"
+                      width="512"
+                      height="276"
+                      rx="16"
+                      class="a-panel"
+                      stroke="rgba(var(--accent-rgb),.22)"
+                    />
+                    <circle cx="46" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="60" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="74" cy="44" r="4.5" class="a-dim" />
+                    <rect
+                      x="190"
+                      y="34"
+                      width="180"
+                      height="20"
+                      rx="10"
+                      fill="rgba(255,255,255,.05)"
+                    />
+                    <circle cx="204" cy="44" r="3" class="a-fill" />
+                    <text
+                      x="284"
+                      y="47.5"
+                      text-anchor="middle"
+                      class="art-dim"
+                      font-size="9"
+                    >
+                      api.devconnect.io/v1
+                    </text>
+                    <!-- endpoint list -->
+                    <rect
+                      x="40"
+                      y="64"
+                      width="176"
+                      height="220"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="54"
+                      y="78"
+                      width="64"
+                      height="7"
+                      rx="3.5"
+                      class="a-white"
+                      opacity=".8"
+                    />
+                    <circle cx="194" cy="82" r="8" class="a-soft" />
+                    <rect
+                      x="190"
+                      y="80"
+                      width="8"
+                      height="6"
+                      rx="1.5"
+                      class="a-fill"
+                    />
+                    <path
+                      d="M191.5 80v-2a2.5 2.5 0 0 1 5 0v2"
+                      fill="none"
+                      class="a-teal-s"
+                      stroke-width="1.5"
+                    />
+                    <rect
+                      x="48"
+                      y="98"
+                      width="160"
+                      height="36"
+                      rx="9"
+                      fill="rgba(var(--accent-rgb),.1)"
+                      stroke="rgba(var(--accent-rgb),.45)"
+                    />
+                    <rect
+                      x="56"
+                      y="108"
+                      width="40"
+                      height="16"
+                      rx="6"
+                      class="a-fill"
+                    />
+                    <text
+                      x="76"
+                      y="119.5"
+                      text-anchor="middle"
+                      font-size="8"
+                      font-weight="600"
+                      fill="#06201B"
+                    >
+                      GET
+                    </text>
+                    <text
+                      x="104"
+                      y="120"
+                      font-size="9.5"
+                      class="a-white"
+                      opacity=".85"
+                    >
+                      /developers
+                    </text>
+                    <rect
+                      x="48"
+                      y="140"
+                      width="160"
+                      height="36"
+                      rx="9"
+                      fill="rgba(255,255,255,.03)"
+                    />
+                    <rect
+                      x="56"
+                      y="150"
+                      width="40"
+                      height="16"
+                      rx="6"
+                      class="a-amber"
+                    />
+                    <text
+                      x="76"
+                      y="161.5"
+                      text-anchor="middle"
+                      font-size="7.5"
+                      font-weight="600"
+                      fill="#3A2A0C"
+                    >
+                      POST
+                    </text>
+                    <text x="104" y="162" font-size="9.5" class="a-dim">
+                      /developers
+                    </text>
+                    <rect
+                      x="48"
+                      y="182"
+                      width="160"
+                      height="36"
+                      rx="9"
+                      fill="rgba(255,255,255,.03)"
+                    />
+                    <rect
+                      x="56"
+                      y="192"
+                      width="40"
+                      height="16"
+                      rx="6"
+                      class="a-soft"
+                    />
+                    <text
+                      x="76"
+                      y="203.5"
+                      text-anchor="middle"
+                      font-size="8"
+                      font-weight="600"
+                      class="a-teal-t"
+                    >
+                      PUT
+                    </text>
+                    <text x="104" y="204" font-size="9.5" class="a-dim">
+                      /developers/:id
+                    </text>
+                    <rect
+                      x="48"
+                      y="224"
+                      width="160"
+                      height="36"
+                      rx="9"
+                      fill="rgba(255,255,255,.03)"
+                    />
+                    <rect
+                      x="56"
+                      y="234"
+                      width="40"
+                      height="16"
+                      rx="6"
+                      fill="rgba(227,140,127,.16)"
+                    />
+                    <text
+                      x="76"
+                      y="245.5"
+                      text-anchor="middle"
+                      font-size="7"
+                      font-weight="600"
+                      fill="#E38C7F"
+                    >
+                      DELETE
+                    </text>
+                    <text x="104" y="246" font-size="9.5" class="a-dim">
+                      /developers/:id
+                    </text>
+                    <!-- response panel -->
+                    <rect
+                      x="228"
+                      y="64"
+                      width="292"
+                      height="220"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="242"
+                      y="76"
+                      width="36"
+                      height="16"
+                      rx="6"
+                      class="a-fill"
+                    />
+                    <text
+                      x="260"
+                      y="87.5"
+                      text-anchor="middle"
+                      font-size="8"
+                      font-weight="600"
+                      fill="#06201B"
+                    >
+                      GET
+                    </text>
+                    <text
+                      x="286"
+                      y="88"
+                      font-size="10"
+                      class="a-white"
+                      opacity=".88"
+                    >
+                      /api/v1/developers/1024
+                    </text>
+                    <rect
+                      x="444"
+                      y="74"
+                      width="62"
+                      height="20"
+                      rx="10"
+                      class="a-soft"
+                    />
+                    <text
+                      x="475"
+                      y="88"
+                      text-anchor="middle"
+                      font-size="8.5"
+                      font-weight="600"
+                      class="a-teal-t"
+                    >
+                      200 OK
+                    </text>
+                    <path d="M242 104H506" stroke="rgba(255,255,255,.06)" />
+                    <g font-size="10.5">
+                      <text x="252" y="128" class="a-dim">{</text>
+                      <text x="264" y="145" class="a-teal-t">"id"</text>
+                      <text x="292" y="145" class="a-dim">: 1024,</text>
+                      <text x="264" y="162" class="a-teal-t">"name"</text>
+                      <text x="308" y="162" class="a-amber">: "Karthik",</text>
+                      <text x="264" y="179" class="a-teal-t">"role"</text>
+                      <text x="302" y="179" class="a-amber">
+                        : "Java Full Stack Developer",
+                      </text>
+                      <text x="264" y="196" class="a-teal-t">"stack"</text>
+                      <text x="312" y="196" class="a-dim">
+                        : ["Java", "Spring", "React"],
+                      </text>
+                      <text x="264" y="213" class="a-teal-t">"openToWork"</text>
+                      <text x="348" y="213" class="a-white">: true</text>
+                      <text x="252" y="230" class="a-dim">}</text>
+                    </g>
+                    <g>
+                      <rect
+                        x="242"
+                        y="242"
+                        width="82"
+                        height="32"
+                        rx="8"
+                        fill="rgba(255,255,255,.035)"
+                      />
+                      <rect
+                        x="252"
+                        y="250"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="252"
+                        y="268"
+                        font-size="10"
+                        class="a-white"
+                        opacity=".9"
+                      >
+                        42 ms
+                      </text>
+                      <rect
+                        x="332"
+                        y="242"
+                        width="82"
+                        height="32"
+                        rx="8"
+                        fill="rgba(255,255,255,.035)"
+                      />
+                      <rect
+                        x="342"
+                        y="250"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text x="342" y="268" font-size="10" class="a-teal-t">
+                        99.98%
+                      </text>
+                      <rect
+                        x="422"
+                        y="242"
+                        width="84"
+                        height="32"
+                        rx="8"
+                        fill="rgba(255,255,255,.035)"
+                      />
+                      <rect
+                        x="432"
+                        y="250"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="432"
+                        y="268"
+                        font-size="10"
+                        class="a-white"
+                        opacity=".9"
+                      >
+                        1.2k req/s
+                      </text>
+                    </g>
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Backend <span>·</span> Developer Tools
+                  </p>
+                  <h3 class="project-card__title">
+                    DevConnect — Developer API Hub
+                  </h3>
+                  <p class="project-card__desc">
+                    An API-first platform with OAuth2, JWT security, rate
+                    limiting and auto-generated OpenAPI documentation.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>Spring Boot</li>
+                    <li>Spring Security</li>
+                    <li>JWT</li>
+                    <li>PostgreSQL</li>
+                    <li>OpenAPI</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://example.com/devconnect"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05 · MediTrack -->
+            <article
+              class="project-card reveal"
+              data-cat="fullstack"
+              data-tilt
+              style="--delay: 0.08s"
+            >
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the MediTrack appointment scheduling interface"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <defs>
+                      <linearGradient id="medGlow" x1="0" y1="0" x2="1" y2="1">
+                        <stop
+                          offset="0"
+                          style="stop-color: var(--accent); stop-opacity: 0.2"
+                        />
+                        <stop
+                          offset="1"
+                          style="stop-color: var(--accent); stop-opacity: 0.03"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="24"
+                      y="22"
+                      width="512"
+                      height="276"
+                      rx="16"
+                      class="a-panel"
+                      stroke="rgba(var(--accent-rgb),.22)"
+                    />
+                    <circle cx="46" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="60" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="74" cy="44" r="4.5" class="a-dim" />
+                    <rect
+                      x="190"
+                      y="34"
+                      width="180"
+                      height="20"
+                      rx="10"
+                      fill="rgba(255,255,255,.05)"
+                    />
+                    <circle cx="204" cy="44" r="3" class="a-fill" />
+                    <text
+                      x="284"
+                      y="47.5"
+                      text-anchor="middle"
+                      class="art-dim"
+                      font-size="9"
+                    >
+                      meditrack.health/schedule
+                    </text>
+                    <!-- calendar -->
+                    <rect
+                      x="40"
+                      y="64"
+                      width="150"
+                      height="220"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="54"
+                      y="78"
+                      width="58"
+                      height="8"
+                      rx="4"
+                      class="a-white"
+                      opacity=".85"
+                    />
+                    <path
+                      d="M156 82l4-4 4 4M170 82l-4-4-4 4"
+                      fill="none"
+                      stroke="rgba(255,255,255,.3)"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <g fill="rgba(255,255,255,.14)">
+                      <rect x="54" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="72" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="90" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="108" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="126" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="144" y="100" width="12" height="5" rx="2.5" />
+                      <rect x="162" y="100" width="12" height="5" rx="2.5" />
+                    </g>
+                    <g fill="rgba(255,255,255,.06)">
+                      <rect x="54" y="114" width="12" height="13" rx="4" />
+                      <rect x="72" y="114" width="12" height="13" rx="4" />
+                      <rect x="90" y="114" width="12" height="13" rx="4" />
+                      <rect x="108" y="114" width="12" height="13" rx="4" />
+                      <rect x="126" y="114" width="12" height="13" rx="4" />
+                      <rect x="144" y="114" width="12" height="13" rx="4" />
+                      <rect x="162" y="114" width="12" height="13" rx="4" />
+                      <rect x="54" y="133" width="12" height="13" rx="4" />
+                      <rect x="72" y="133" width="12" height="13" rx="4" />
+                      <rect x="90" y="133" width="12" height="13" rx="4" />
+                      <rect x="108" y="133" width="12" height="13" rx="4" />
+                      <rect x="126" y="133" width="12" height="13" rx="4" />
+                      <rect x="144" y="133" width="12" height="13" rx="4" />
+                      <rect x="162" y="133" width="12" height="13" rx="4" />
+                      <rect x="54" y="152" width="12" height="13" rx="4" />
+                      <rect x="72" y="152" width="12" height="13" rx="4" />
+                      <rect x="90" y="152" width="12" height="13" rx="4" />
+                      <rect x="126" y="152" width="12" height="13" rx="4" />
+                      <rect x="144" y="152" width="12" height="13" rx="4" />
+                      <rect x="162" y="152" width="12" height="13" rx="4" />
+                      <rect x="54" y="171" width="12" height="13" rx="4" />
+                      <rect x="72" y="171" width="12" height="13" rx="4" />
+                      <rect x="90" y="171" width="12" height="13" rx="4" />
+                      <rect x="108" y="171" width="12" height="13" rx="4" />
+                      <rect x="126" y="171" width="12" height="13" rx="4" />
+                      <rect x="162" y="171" width="12" height="13" rx="4" />
+                      <rect x="54" y="190" width="12" height="13" rx="4" />
+                      <rect x="72" y="190" width="12" height="13" rx="4" />
+                      <rect x="90" y="190" width="12" height="13" rx="4" />
+                      <rect x="108" y="190" width="12" height="13" rx="4" />
+                      <rect x="126" y="190" width="12" height="13" rx="4" />
+                      <rect x="144" y="190" width="12" height="13" rx="4" />
+                      <rect x="162" y="190" width="12" height="13" rx="4" />
+                    </g>
+                    <rect
+                      x="106"
+                      y="152"
+                      width="16"
+                      height="16"
+                      rx="5"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="144"
+                      y="171"
+                      width="16"
+                      height="16"
+                      rx="5"
+                      class="a-soft"
+                      stroke="rgba(var(--accent-rgb),.5)"
+                    />
+                    <circle cx="152" cy="179" r="2.5" class="a-fill" />
+                    <circle cx="60" cy="232" r="4" class="a-fill" />
+                    <rect
+                      x="72"
+                      y="229"
+                      width="60"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle cx="60" cy="252" r="4" class="a-amber" />
+                    <rect
+                      x="72"
+                      y="249"
+                      width="44"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <!-- schedule -->
+                    <rect
+                      x="206"
+                      y="64"
+                      width="314"
+                      height="220"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="222"
+                      y="78"
+                      width="98"
+                      height="9"
+                      rx="4.5"
+                      class="a-white"
+                      opacity=".88"
+                    />
+                    <rect
+                      x="222"
+                      y="93"
+                      width="58"
+                      height="5"
+                      rx="2.5"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="442"
+                      y="76"
+                      width="62"
+                      height="22"
+                      rx="11"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="453"
+                      y="83"
+                      width="40"
+                      height="7"
+                      rx="3.5"
+                      class="a-fill"
+                    />
+                    <!-- appointment 1 (active) -->
+                    <rect
+                      x="220"
+                      y="108"
+                      width="286"
+                      height="42"
+                      rx="10"
+                      fill="url(#medGlow)"
+                      stroke="rgba(var(--accent-rgb),.55)"
+                    />
+                    <text
+                      x="232"
+                      y="133"
+                      font-size="10"
+                      font-weight="600"
+                      class="a-teal-t"
+                    >
+                      09:00
+                    </text>
+                    <circle
+                      cx="286"
+                      cy="129"
+                      r="11"
+                      fill="rgba(var(--accent-rgb),.28)"
+                    />
+                    <circle
+                      cx="286"
+                      cy="126"
+                      r="3.5"
+                      fill="rgba(255,255,255,.6)"
+                    />
+                    <path
+                      d="M279 136a7.5 7.5 0 0 1 14 0"
+                      fill="rgba(255,255,255,.45)"
+                    />
+                    <rect
+                      x="306"
+                      y="121"
+                      width="86"
+                      height="6"
+                      rx="3"
+                      class="a-white"
+                      opacity=".85"
+                    />
+                    <rect
+                      x="306"
+                      y="132"
+                      width="54"
+                      height="5"
+                      rx="2.5"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="452"
+                      y="120"
+                      width="44"
+                      height="18"
+                      rx="9"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="461"
+                      y="126.5"
+                      width="26"
+                      height="5"
+                      rx="2.5"
+                      class="a-ink"
+                    />
+                    <!-- appointment 2 -->
+                    <rect
+                      x="220"
+                      y="158"
+                      width="286"
+                      height="42"
+                      rx="10"
+                      fill="rgba(255,255,255,.035)"
+                    />
+                    <text
+                      x="232"
+                      y="183"
+                      font-size="10"
+                      font-weight="600"
+                      class="a-dim"
+                    >
+                      10:30
+                    </text>
+                    <circle
+                      cx="286"
+                      cy="179"
+                      r="11"
+                      fill="rgba(233,198,137,.22)"
+                    />
+                    <circle
+                      cx="286"
+                      cy="176"
+                      r="3.5"
+                      fill="rgba(255,255,255,.55)"
+                    />
+                    <path
+                      d="M279 186a7.5 7.5 0 0 1 14 0"
+                      fill="rgba(255,255,255,.4)"
+                    />
+                    <rect
+                      x="306"
+                      y="171"
+                      width="72"
+                      height="6"
+                      rx="3"
+                      class="a-white"
+                      opacity=".7"
+                    />
+                    <rect
+                      x="306"
+                      y="182"
+                      width="60"
+                      height="5"
+                      rx="2.5"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="452"
+                      y="170"
+                      width="44"
+                      height="18"
+                      rx="9"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="461"
+                      y="176.5"
+                      width="26"
+                      height="5"
+                      rx="2.5"
+                      class="a-fill"
+                    />
+                    <!-- appointment 3 -->
+                    <rect
+                      x="220"
+                      y="208"
+                      width="286"
+                      height="42"
+                      rx="10"
+                      fill="rgba(255,255,255,.035)"
+                    />
+                    <text
+                      x="232"
+                      y="233"
+                      font-size="10"
+                      font-weight="600"
+                      class="a-dim"
+                    >
+                      11:15
+                    </text>
+                    <circle
+                      cx="286"
+                      cy="229"
+                      r="11"
+                      fill="rgba(127,183,232,.22)"
+                    />
+                    <circle
+                      cx="286"
+                      cy="226"
+                      r="3.5"
+                      fill="rgba(255,255,255,.55)"
+                    />
+                    <path
+                      d="M279 236a7.5 7.5 0 0 1 14 0"
+                      fill="rgba(255,255,255,.4)"
+                    />
+                    <rect
+                      x="306"
+                      y="221"
+                      width="92"
+                      height="6"
+                      rx="3"
+                      class="a-white"
+                      opacity=".7"
+                    />
+                    <rect
+                      x="306"
+                      y="232"
+                      width="48"
+                      height="5"
+                      rx="2.5"
+                      class="a-dim"
+                    />
+                    <rect
+                      x="452"
+                      y="220"
+                      width="44"
+                      height="18"
+                      rx="9"
+                      class="a-soft"
+                    />
+                    <rect
+                      x="461"
+                      y="226.5"
+                      width="26"
+                      height="5"
+                      rx="2.5"
+                      class="a-fill"
+                    />
+                    <rect
+                      x="220"
+                      y="258"
+                      width="286"
+                      height="16"
+                      rx="8"
+                      fill="none"
+                      stroke="rgba(255,255,255,.1)"
+                      stroke-dasharray="4 4"
+                    />
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Full Stack <span>·</span> HealthTech
+                  </p>
+                  <h3 class="project-card__title">
+                    MediTrack — Appointment System
+                  </h3>
+                  <p class="project-card__desc">
+                    A clinic scheduling platform with smart slot allocation,
+                    automated SMS reminders and admin reporting.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>Spring Boot</li>
+                    <li>React</li>
+                    <li>MySQL</li>
+                    <li>Twilio</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://example.com/meditrack"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06 · PulseBoard -->
+            <article
+              class="project-card reveal"
+              data-cat="frontend"
+              data-tilt
+              style="--delay: 0.16s"
+            >
+              <div class="project-card__inner card">
+                <div class="project-card__art">
+                  <svg
+                    class="art"
+                    viewBox="0 0 560 320"
+                    role="img"
+                    aria-label="Preview of the PulseBoard analytics dashboard with charts and KPIs"
+                    preserveAspectRatio="xMidYMid slice"
+                  >
+                    <defs>
+                      <linearGradient id="pulseA" x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                          offset="0"
+                          style="stop-color: var(--accent); stop-opacity: 0.42"
+                        />
+                        <stop
+                          offset="1"
+                          style="stop-color: var(--accent); stop-opacity: 0"
+                        />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="24"
+                      y="22"
+                      width="512"
+                      height="276"
+                      rx="16"
+                      class="a-panel"
+                      stroke="rgba(var(--accent-rgb),.22)"
+                    />
+                    <circle cx="46" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="60" cy="44" r="4.5" class="a-dim" />
+                    <circle cx="74" cy="44" r="4.5" class="a-dim" />
+                    <rect
+                      x="190"
+                      y="34"
+                      width="180"
+                      height="20"
+                      rx="10"
+                      fill="rgba(255,255,255,.05)"
+                    />
+                    <circle cx="204" cy="44" r="3" class="a-fill" />
+                    <text
+                      x="284"
+                      y="47.5"
+                      text-anchor="middle"
+                      class="art-dim"
+                      font-size="9"
+                    >
+                      pulseboard.io/overview
+                    </text>
+                    <!-- KPI cards -->
+                    <g>
+                      <rect
+                        x="44"
+                        y="64"
+                        width="109"
+                        height="56"
+                        rx="10"
+                        fill="#0F1B1A"
+                        stroke="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="54"
+                        y="75"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="54"
+                        y="104"
+                        font-size="17"
+                        font-weight="600"
+                        class="a-white"
+                      >
+                        98.2%
+                      </text>
+                      <rect
+                        x="111"
+                        y="73"
+                        width="32"
+                        height="11"
+                        rx="5.5"
+                        class="a-soft"
+                      />
+                      <rect
+                        x="165"
+                        y="64"
+                        width="109"
+                        height="56"
+                        rx="10"
+                        fill="#0F1B1A"
+                        stroke="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="175"
+                        y="75"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="175"
+                        y="104"
+                        font-size="17"
+                        font-weight="600"
+                        class="a-white"
+                      >
+                        24.5K
+                      </text>
+                      <rect
+                        x="232"
+                        y="73"
+                        width="32"
+                        height="11"
+                        rx="5.5"
+                        class="a-soft"
+                      />
+                      <rect
+                        x="286"
+                        y="64"
+                        width="109"
+                        height="56"
+                        rx="10"
+                        fill="#0F1B1A"
+                        stroke="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="296"
+                        y="75"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="296"
+                        y="104"
+                        font-size="17"
+                        font-weight="600"
+                        class="a-white"
+                      >
+                        1.8s
+                      </text>
+                      <rect
+                        x="353"
+                        y="73"
+                        width="32"
+                        height="11"
+                        rx="5.5"
+                        class="a-soft"
+                      />
+                      <rect
+                        x="407"
+                        y="64"
+                        width="109"
+                        height="56"
+                        rx="10"
+                        fill="#0F1B1A"
+                        stroke="rgba(255,255,255,.05)"
+                      />
+                      <rect
+                        x="417"
+                        y="75"
+                        width="34"
+                        height="5"
+                        rx="2.5"
+                        class="a-dim"
+                      />
+                      <text
+                        x="417"
+                        y="104"
+                        font-size="17"
+                        font-weight="600"
+                        class="a-teal-t"
+                      >
+                        +64%
+                      </text>
+                      <rect
+                        x="474"
+                        y="73"
+                        width="32"
+                        height="11"
+                        rx="5.5"
+                        class="a-soft"
+                      />
+                    </g>
+                    <!-- line chart -->
+                    <rect
+                      x="44"
+                      y="132"
+                      width="300"
+                      height="150"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <rect
+                      x="58"
+                      y="145"
+                      width="56"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle cx="296" cy="148" r="3.5" class="a-fill" />
+                    <rect
+                      x="304"
+                      y="145"
+                      width="16"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle cx="326" cy="148" r="3.5" class="a-amber" />
+                    <rect x="334" y="145" width="0" height="0" />
+                    <path
+                      d="M58 190H330M58 216H330M58 242H330"
+                      stroke="rgba(255,255,255,.05)"
+                      stroke-dasharray="3 5"
+                    />
+                    <path
+                      d="M58 256 C80 246 92 250 112 232 C132 214 146 226 168 212 C190 198 202 206 224 190 C246 174 262 184 286 170 C304 160 318 164 330 156 L330 270 L58 270 Z"
+                      fill="url(#pulseA)"
+                    />
+                    <path
+                      d="M58 256 C80 246 92 250 112 232 C132 214 146 226 168 212 C190 198 202 206 224 190 C246 174 262 184 286 170 C304 160 318 164 330 156"
+                      fill="none"
+                      class="a-teal-s"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M58 264 C86 258 100 260 126 248 C150 238 170 244 196 234 C222 224 238 230 262 216 C286 204 306 208 330 196"
+                      fill="none"
+                      stroke="#F2C46B"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      opacity=".55"
+                    />
+                    <path
+                      d="M244 168V270"
+                      stroke="rgba(var(--accent-rgb),.5)"
+                      stroke-dasharray="3 4"
+                    />
+                    <circle
+                      cx="244"
+                      cy="180"
+                      r="5"
+                      class="a-fill"
+                      stroke="#0F1B1A"
+                      stroke-width="2.5"
+                    />
+                    <rect
+                      x="214"
+                      y="146"
+                      width="60"
+                      height="20"
+                      rx="10"
+                      class="a-fill"
+                    />
+                    <text
+                      x="244"
+                      y="159.5"
+                      text-anchor="middle"
+                      font-size="9"
+                      font-weight="600"
+                      fill="#06201B"
+                    >
+                      12.4K
+                    </text>
+                    <!-- donut -->
+                    <rect
+                      x="356"
+                      y="132"
+                      width="160"
+                      height="150"
+                      rx="12"
+                      fill="#0F1B1A"
+                      stroke="rgba(255,255,255,.05)"
+                    />
+                    <circle
+                      cx="436"
+                      cy="192"
+                      r="28"
+                      fill="none"
+                      stroke="rgba(255,255,255,.07)"
+                      stroke-width="11"
+                    />
+                    <circle
+                      cx="436"
+                      cy="192"
+                      r="28"
+                      fill="none"
+                      class="a-teal-s"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-dasharray="112 176"
+                      transform="rotate(-90 436 192)"
+                    />
+                    <circle
+                      cx="436"
+                      cy="192"
+                      r="28"
+                      fill="none"
+                      stroke="#F2C46B"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-dasharray="36 176"
+                      stroke-dashoffset="-120"
+                      transform="rotate(-90 436 192)"
+                      opacity=".85"
+                    />
+                    <text
+                      x="436"
+                      y="197"
+                      text-anchor="middle"
+                      font-size="13"
+                      font-weight="600"
+                      class="a-white"
+                    >
+                      64%
+                    </text>
+                    <circle cx="376" cy="250" r="4" class="a-fill" />
+                    <rect
+                      x="386"
+                      y="247"
+                      width="38"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle cx="446" cy="250" r="4" class="a-amber" />
+                    <rect
+                      x="456"
+                      y="247"
+                      width="38"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                    <circle
+                      cx="376"
+                      cy="266"
+                      r="4"
+                      fill="rgba(255,255,255,.2)"
+                    />
+                    <rect
+                      x="386"
+                      y="263"
+                      width="28"
+                      height="6"
+                      rx="3"
+                      class="a-dim"
+                    />
+                  </svg>
+                  <span class="project-card__glare" aria-hidden="true"></span>
+                </div>
+                <div class="project-card__body">
+                  <p class="project-card__cat">
+                    Frontend <span>·</span> Data Visualization
+                  </p>
+                  <h3 class="project-card__title">
+                    PulseBoard — Analytics Dashboard
+                  </h3>
+                  <p class="project-card__desc">
+                    A real-time KPI dashboard with drag-and-drop widgets, theme
+                    switching and buttery-smooth data visualizations.
+                  </p>
+                  <ul class="chips" aria-label="Technologies used">
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Chart.js</li>
+                    <li>Tailwind CSS</li>
+                  </ul>
+                  <div class="project-card__links">
+                    <a
+                      class="text-link text-link--strong"
+                      href="https://example.com/pulseboard"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo
+                      <svg aria-hidden="true"><use href="#i-arrow-ur" /></svg
+                    ></a>
+                    <a
+                      class="text-link"
+                      href="https://github.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg aria-hidden="true"><use href="#i-github" /></svg
+                      >Source Code</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="portfolio-more reveal">
+            <p>Want to see more experiments, snippets and open-source work?</p>
+            <a
+              class="btn btn--ghost"
+              href="https://github.com/karthikmitikiri"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+              ><svg class="btn__lead" aria-hidden="true">
+                <use href="#i-github" /></svg
+              >Browse GitHub
+              <span class="btn__icon btn__icon--line" aria-hidden="true"
+                ><svg><use href="#i-arrow-ur" /></svg></span
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         SERVICES
+    ============================================================= -->
+      <section
+        class="section section--tint"
+        id="services"
+        aria-labelledby="services-title"
+      >
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 05. services</p>
+              <h2 class="section-title" id="services-title">
+                How I can help you <em>ship faster</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              From a single API to a complete product, I plug into your team and
+              take ownership of delivery.
+            </p>
+          </header>
+
+          <div class="services-grid">
+            <article class="service-card card reveal">
+              <span class="service-card__num" aria-hidden="true">01</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-server" /></svg
+              ></span>
+              <h3>Backend Engineering</h3>
+              <p>
+                Secure, well-tested APIs and business logic built with Java,
+                Spring Boot and clean architecture.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+
+            <article class="service-card card reveal" style="--delay: 0.07s">
+              <span class="service-card__num" aria-hidden="true">02</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-layers" /></svg
+              ></span>
+              <h3>Full Stack Web Applications</h3>
+              <p>
+                End-to-end product development, from pixel-perfect React
+                interfaces to production-ready services.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+
+            <article class="service-card card reveal" style="--delay: 0.14s">
+              <span class="service-card__num" aria-hidden="true">03</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-cloud" /></svg
+              ></span>
+              <h3>Microservices &amp; Cloud</h3>
+              <p>
+                Scalable, containerized services on AWS with Docker,
+                event-driven messaging and CI/CD pipelines.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+
+            <article class="service-card card reveal">
+              <span class="service-card__num" aria-hidden="true">04</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-database" /></svg
+              ></span>
+              <h3>Database Design &amp; Optimization</h3>
+              <p>
+                Well-modelled SQL and NoSQL schemas, tuned queries and caching
+                strategies that stay fast at scale.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+
+            <article class="service-card card reveal" style="--delay: 0.07s">
+              <span class="service-card__num" aria-hidden="true">05</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-plug" /></svg
+              ></span>
+              <h3>API Development &amp; Integration</h3>
+              <p>
+                REST APIs, third-party integrations, payment gateways and
+                authentication implemented the right way.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+
+            <article class="service-card card reveal" style="--delay: 0.14s">
+              <span class="service-card__num" aria-hidden="true">06</span>
+              <span class="icon-box" aria-hidden="true"
+                ><svg><use href="#i-gauge" /></svg
+              ></span>
+              <h3>Performance &amp; Code Review</h3>
+              <p>
+                Audits, refactoring and hands-on mentoring to keep your codebase
+                fast, safe and maintainable.
+              </p>
+              <a class="text-link" href="#contact"
+                >Discuss this service
+                <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+         CONTACT
+    ============================================================= -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <header class="section-head reveal">
+            <div>
+              <p class="section-tag"><span></span> 06. contact</p>
+              <h2 class="section-title" id="contact-title">
+                Have a project in mind? <em>Let's build it.</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              Tell me a little about your idea, role or product — I usually
+              reply within 24 hours.
+            </p>
+          </header>
+
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <div class="contact-cards">
+                <div class="contact-card card">
+                  <span class="icon-box" aria-hidden="true"
+                    ><svg><use href="#i-mail" /></svg
+                  ></span>
+                  <div class="contact-card__body">
+                    <p class="eyebrow">Email</p>
+                    <a href="mailto:mitikirikarthik@gmail.com"
+                      >mitikirikarthik@gmail.com</a
+                    >
+                  </div>
+                  <button
+                    class="icon-btn icon-btn--sm"
+                    type="button"
+                    id="copy-email"
+                    data-copy="mitikirikarthik@gmail.com"
+                    aria-label="Copy email address to clipboard"
+                  >
+                    <svg aria-hidden="true"><use href="#i-copy" /></svg>
+                  </button>
+                </div>
+
+                <div class="contact-card card">
+                  <span class="icon-box" aria-hidden="true"
+                    ><svg><use href="#i-phone" /></svg
+                  ></span>
+                  <div class="contact-card__body">
+                    <p class="eyebrow">Phone</p>
+                    <a href="tel:+918247766836">+91 8247766836</a>
+                  </div>
+                </div>
+
+                <div class="contact-card card">
+                  <span class="icon-box" aria-hidden="true"
+                    ><svg><use href="#i-pin" /></svg
+                  ></span>
+                  <div class="contact-card__body">
+                    <p class="eyebrow">Location</p>
+                    <p>
+                      Bengaluru / Hyderabad, India
+                      <span class="contact-card__note">· Remote friendly</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-availability card">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Currently available for new projects</h3>
+                  <p>
+                    Freelance, contract or full-time — let's find the right fit.
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-socials">
+                <p class="eyebrow">Find me online</p>
+                <div class="socials">
+                  <a
+                    class="social"
+                    href="https://github.com/karthikmitikiri"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    ><svg aria-hidden="true"><use href="#i-github" /></svg
+                  ></a>
+                  <a
+                    class="social"
+                    href="https://www.linkedin.com/in/karthikmitikiri"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    ><svg aria-hidden="true"><use href="#i-linkedin" /></svg
+                  ></a>
+                  <a
+                    class="social"
+                    href="https://x.com/karthikmitikiri"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X, formerly Twitter, profile"
+                    ><svg aria-hidden="true"><use href="#i-x" /></svg
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form card reveal" id="contact-form" novalidate>
+              <h3 class="contact-form__title">Send a message</h3>
+              <p class="contact-form__sub">
+                Fill in the form and your email app will open with everything
+                ready to send.
+              </p>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="cf-name">Full name</label>
+                  <input
+                    id="cf-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Your name"
+                    required
+                    aria-describedby="cf-name-err"
+                  />
+                  <p
+                    class="field__error"
+                    id="cf-name-err"
+                    aria-live="polite"
+                  ></p>
+                </div>
+                <div class="field">
+                  <label for="cf-email">Email address</label>
+                  <input
+                    id="cf-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="you@company.com"
+                    required
+                    aria-describedby="cf-email-err"
+                  />
+                  <p
+                    class="field__error"
+                    id="cf-email-err"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cf-subject">Subject</label>
+                <input
+                  id="cf-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Project inquiry, role opportunity…"
+                  required
+                  aria-describedby="cf-subject-err"
+                />
+                <p
+                  class="field__error"
+                  id="cf-subject-err"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <div class="field">
+                <label for="cf-message">Message</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me about your project, timeline and goals…"
+                  required
+                  minlength="10"
+                  aria-describedby="cf-message-err"
+                ></textarea>
+                <p
+                  class="field__error"
+                  id="cf-message-err"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <button
+                class="btn btn--primary btn--full"
+                type="submit"
+                id="cf-submit"
+              >
+                <span class="btn__label">Send Message</span>
+                <span class="btn__icon" aria-hidden="true"
+                  ><svg><use href="#i-send" /></svg
+                ></span>
+              </button>
+              <p
+                class="form-status"
+                id="form-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a
+              class="logo"
+              href="#home"
+              aria-label="Karthik dot dev — back to top"
+            >
+              <span class="logo__mark" aria-hidden="true"
+                ><svg viewBox="0 0 32 32"><use href="#i-hex" /></svg
+              ></span>
+              <span class="logo__text"
+                >Karthik<span class="logo__dot">.dev</span></span
+              >
+            </a>
+            <p>
+              Java Full Stack Developer crafting clean, scalable digital
+              experiences — from Bengaluru to the world.
+            </p>
+            <div class="socials">
+              <a
+                class="social"
+                href="https://github.com/karthikmitikiri"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                ><svg aria-hidden="true"><use href="#i-github" /></svg
+              ></a>
+              <a
+                class="social"
+                href="https://www.linkedin.com/in/karthikmitikiri"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                ><svg aria-hidden="true"><use href="#i-linkedin" /></svg
+              ></a>
+              <a
+                class="social"
+                href="https://x.com/karthikmitikiri"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X, formerly Twitter, profile"
+                ><svg aria-hidden="true"><use href="#i-x" /></svg
+              ></a>
+              <a
+                class="social"
+                href="mailto:mitikirikarthik@gmail.com"
+                aria-label="Send an email"
+                ><svg aria-hidden="true"><use href="#i-mail" /></svg
+              ></a>
+            </div>
+          </div>
+
+          <nav class="footer__col" aria-label="Footer navigation">
+            <h3>Navigate</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="footer__col">
+            <h3>Services</h3>
+            <ul>
+              <li><a href="#services">Backend Engineering</a></li>
+              <li><a href="#services">Full Stack Web Apps</a></li>
+              <li><a href="#services">Microservices &amp; Cloud</a></li>
+              <li><a href="#services">Database Design</a></li>
+              <li><a href="#services">API Integration</a></li>
+              <li><a href="#services">Code Review</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3>Get in touch</h3>
+            <ul class="footer__contact">
+              <li>
+                <a href="mailto:mitikirikarthik@gmail.com"
+                  >mitikirikarthik@gmail.com</a
+                >
+              </li>
+              <li><a href="tel:+918247766836">+91 8247766836</a></li>
+              <li>Bengaluru, India</li>
+              <li>
+                <span class="footer__status"
+                  ><i class="pulse-dot" aria-hidden="true"></i>Open to
+                  opportunities</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p>© <span id="year">2026</span> Karthik. All rights reserved.</p>
+          <p class="footer__code" aria-hidden="true">
+            // built with clean code &amp; strong coffee
+          </p>
+          <a class="footer__top-link" href="#home"
+            >Back to top <svg aria-hidden="true"><use href="#i-arrow-up" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+      <svg aria-hidden="true"><use href="#i-arrow-up" /></svg>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
