@@ -2,838 +2,3383 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>FactoryIQ - Project Presentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FACTORYIQ - Project Presentation</title>
     <style>
+      :root {
+        --bg: #050e0b;
+        --line: rgba(126, 220, 179, 0.16);
+        --line2: rgba(126, 220, 179, 0.34);
+        --text: #e9f6ef;
+        --muted: #93ad9f;
+        --green: #35d08a;
+        --lime: #c6f36b;
+        --gold: #f5b544;
+        --radius: 16px;
+        --font: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+      html,
       body {
-        background:
-          radial-gradient(900px 600px at 10% -10%, #35d06a29, transparent),
-          radial-gradient(800px 500px at 100% 110%, #f5b5441f, transparent),
-          #050b07;
-        color: #e9f6ec;
-        font:
-          16px/1.55 "Segoe UI",
-          system-ui,
-          sans-serif;
-        height: 100dvh;
-        overflow: hidden;
+        height: 100%;
       }
-      section {
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.55;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .backdrop::before {
+        content: "";
         position: absolute;
         inset: 0;
+        background:
+          radial-gradient(
+            900px 600px at 12% -10%,
+            rgba(53, 208, 138, 0.17),
+            transparent 62%
+          ),
+          radial-gradient(
+            800px 500px at 95% 110%,
+            rgba(198, 243, 107, 0.08),
+            transparent 60%
+          ),
+          radial-gradient(
+            600px 420px at 86% 0%,
+            rgba(245, 181, 68, 0.06),
+            transparent 62%
+          ),
+          linear-gradient(180deg, #07130e, #050e0b 55%, #040906);
+      }
+      .backdrop::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.35;
+        background-image:
+          linear-gradient(rgba(126, 220, 179, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(126, 220, 179, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(
+          ellipse at center,
+          #000 20%,
+          transparent 78%
+        );
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.22;
+      }
+      .orb-a {
+        width: 420px;
+        height: 420px;
+        background: #0f7a5a;
+        top: -140px;
+        left: -100px;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      .orb-b {
+        width: 360px;
+        height: 360px;
+        background: #6f8a1f;
+        bottom: -160px;
+        right: -80px;
+        animation: drift 22s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes drift {
+        to {
+          transform: translate3d(48px, 34px, 0) scale(1.12);
+        }
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
         display: flex;
-        padding: 40px 5vw 110px;
-        overflow: auto;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(64px, 8vh, 104px) clamp(20px, 5vw, 72px)
+          clamp(82px, 10vh, 112px);
         opacity: 0;
-        visibility: hidden;
-        transform: translateX(40px);
-        transition: 0.5s;
+        transform: translateX(var(--enter-x, 5%)) scale(0.985);
+        transition:
+          opacity 0.5s ease,
+          transform 0.62s var(--ease);
+        pointer-events: none;
       }
-      section.on {
+      .slide.is-active {
         opacity: 1;
-        visibility: visible;
         transform: none;
+        pointer-events: auto;
       }
-      section > div {
+      .slide-inner {
         width: min(1180px, 100%);
-        margin: auto;
+        max-height: calc(100dvh - 200px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(126, 220, 179, 0.25) transparent;
+        padding-right: 4px;
       }
-      .title {
-        text-align: center;
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
       }
-      h1 {
-        font-size: clamp(3rem, 10vw, 8rem);
-        line-height: 1.05;
+      .slide.is-active .reveal {
+        animation: rise 0.66s var(--ease) forwards;
+        animation-delay: calc(var(--d, 0) * 70ms + 90ms);
       }
-      h1 span {
-        color: #35d06a;
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
-      h2 {
-        font-size: clamp(1.6rem, 3.2vw, 2.6rem);
-      }
-      h3 {
-        font-size: 1.05rem;
-        margin-bottom: 6px;
-      }
-      .tag {
-        color: #35d06a;
-        font-size: 0.75rem;
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+        font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 22px;
+        height: 2px;
+        background: var(--green);
+        border-radius: 2px;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 3.1vw, 2.55rem);
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        font-weight: 700;
       }
       .lead {
-        color: #93ab9b;
-        font-size: 1.1rem;
-        margin: 10px 0 22px;
+        color: var(--muted);
+        font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+        max-width: 76ch;
+        margin-top: 12px;
       }
-      .g,
-      .flow {
+      .slide-head {
+        margin-bottom: clamp(18px, 2.6vh, 28px);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .green {
+        color: var(--green);
+      }
+      .lime {
+        color: var(--lime);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      .grid {
         display: grid;
         gap: 14px;
-        margin-bottom: 14px;
       }
-      .g2 {
-        grid-template-columns: repeat(2, 1fr);
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .g3 {
-        grid-template-columns: repeat(3, 1fr);
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .g4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .flow {
-        grid-template-columns: repeat(5, 1fr);
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .card {
-        background: #ffffff0b;
-        border: 1px solid #7edc9b29;
-        border-radius: 16px;
-        padding: 20px;
+        background: linear-gradient(
+          158deg,
+          rgba(255, 255, 255, 0.062),
+          rgba(255, 255, 255, 0.018)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: clamp(14px, 1.8vw, 20px);
+        box-shadow: 0 24px 50px -34px #000;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
       }
-      .card p {
-        color: #93ab9b;
-        font-size: 0.93rem;
+      .card:hover {
+        border-color: var(--line2);
+        transform: translateY(-3px);
       }
-      .card small {
-        color: #f5b544;
+      .card h3 {
+        font-size: clamp(0.98rem, 1.4vw, 1.12rem);
+        margin-bottom: 8px;
       }
-      aside {
-        display: none;
+      .card p,
+      .card li {
+        color: var(--muted);
+        font-size: clamp(0.83rem, 1.15vw, 0.94rem);
       }
-      #notes {
+      .card ul {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+      }
+      .card ul li {
+        position: relative;
+        padding-left: 16px;
+      }
+      .card ul li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        opacity: 0.75;
+      }
+      .card-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .route {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--green);
+        background: rgba(53, 208, 138, 0.09);
+        border: 1px solid rgba(53, 208, 138, 0.24);
+        border-radius: 7px;
+        padding: 2px 8px;
+        margin-bottom: 10px;
+      }
+      .route.gold {
+        color: var(--gold);
+        background: rgba(245, 181, 68, 0.08);
+        border-color: rgba(245, 181, 68, 0.24);
+      }
+      .route.lime {
+        color: var(--lime);
+        background: rgba(198, 243, 107, 0.08);
+        border-color: rgba(198, 243, 107, 0.22);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.74rem;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .chip b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+      }
+      :not(pre) > code {
+        font-size: 0.84em;
+        color: #c4f5d6;
+        background: rgba(53, 208, 138, 0.08);
+        border: 1px solid rgba(53, 208, 138, 0.16);
+        border-radius: 6px;
+        padding: 1px 6px;
+      }
+      pre.code {
+        font-family: var(--mono);
+        font-size: clamp(0.68rem, 1.05vw, 0.8rem);
+        line-height: 1.75;
+        color: #cbead7;
+        background: rgba(2, 10, 6, 0.7);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        overflow-x: auto;
+      }
+      pre.code .k {
+        color: var(--green);
+      }
+      pre.code .c {
+        color: var(--muted);
+      }
+      pre.code .a {
+        color: var(--gold);
+      }
+      pre.code .l {
+        color: var(--lime);
+      }
+      .slide-title {
+        padding-top: clamp(56px, 7vh, 84px);
+      }
+      .title-inner {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .title-brand {
+        font-size: clamp(3.4rem, 10.5vw, 8rem);
+        line-height: 0.98;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        margin: 6px 0 8px;
+        color: #fff;
+      }
+      .title-brand span {
+        background: linear-gradient(120deg, #c6f36b, #35d08a 45%, #f5b544);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 26px rgba(53, 208, 138, 0.25));
+      }
+      .title-sub {
+        color: var(--muted);
+        font-size: clamp(0.98rem, 1.7vw, 1.3rem);
+        max-width: 62ch;
+        margin-bottom: 22px;
+      }
+      .title-stack {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .title-stack span {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.035);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        color: #cfe6d9;
+      }
+      .title-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 26px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .title-meta span:first-child {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .title-hint {
+        margin-top: 26px;
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        color: rgba(147, 173, 159, 0.7);
+      }
+      .title-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(53, 208, 138, 0.3);
+        background: rgba(53, 208, 138, 0.08);
+        border-radius: 999px;
+        padding: 6px 14px;
+        color: #c0f5d4;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .title-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+      }
+      .slide.is-active .title-badge::before {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.4;
+        }
+      }
+</style>
+</head>
+<body>
+    <style>
+      .arch {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .arch-node {
+        flex: 1 1 0;
+        min-width: 0;
+        text-align: center;
+        background: linear-gradient(
+          170deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 10px;
+        transition:
+          border-color 0.3s,
+          transform 0.3s;
+      }
+      .arch-node:hover {
+        border-color: var(--line2);
+        transform: translateY(-2px);
+      }
+      .arch-node strong {
+        display: block;
+        font-size: clamp(0.86rem, 1.25vw, 1rem);
+      }
+      .arch-node small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        margin-top: 5px;
+      }
+      .node-tag {
+        display: block;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+        margin-bottom: 7px;
+      }
+      .arch-node.db .node-tag {
+        color: var(--gold);
+      }
+      .arch-arrow {
+        position: relative;
+        flex: 0 0 26px;
+        align-self: center;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(53, 208, 138, 0.1),
+          rgba(53, 208, 138, 0.7)
+        );
+        border-radius: 2px;
+      }
+      .arch-arrow::after {
+        content: "";
+        position: absolute;
+        right: -1px;
+        top: -4px;
+        border-left: 7px solid var(--green);
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+      }
+      .arch-arrow::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        box-shadow: 0 0 10px var(--green);
+        animation: travel 2.2s linear infinite;
+      }
+      .arch-arrow:nth-of-type(2)::before {
+        animation-delay: 0.35s;
+      }
+      .arch-arrow:nth-of-type(4)::before {
+        animation-delay: 0.7s;
+      }
+      .arch-arrow:nth-of-type(6)::before {
+        animation-delay: 1.05s;
+      }
+      @keyframes travel {
+        from {
+          left: -4px;
+          opacity: 0;
+        }
+        12% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        to {
+          left: calc(100% - 2px);
+          opacity: 0;
+        }
+      }
+      .branch {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: linear-gradient(
+          90deg,
+          rgba(53, 208, 138, 0.07),
+          rgba(198, 243, 107, 0.04)
+        );
+        border: 1px dashed rgba(126, 220, 179, 0.26);
+        border-radius: 14px;
+        padding: 12px 16px;
+      }
+      .branch-icon {
+        flex: 0 0 auto;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--green);
+        border: 1px solid rgba(53, 208, 138, 0.24);
+        border-radius: 8px;
+        padding: 5px 9px;
+        background: rgba(53, 208, 138, 0.07);
+      }
+      .branch p {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .branch strong {
+        color: var(--text);
+      }
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 9px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(
+          rgba(53, 208, 138, 0.75),
+          rgba(53, 208, 138, 0.06)
+        );
+        transform: scaleY(0);
+        transform-origin: top;
+        border-radius: 2px;
+      }
+      .slide.is-active .timeline::before {
+        animation: grow 0.95s 0.18s var(--ease) forwards;
+      }
+      @keyframes grow {
+        to {
+          transform: scaleY(1);
+        }
+      }
+      .step {
+        position: relative;
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #0b1711;
+        border: 1px solid var(--line2);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        z-index: 1;
+        box-shadow: 0 0 0 4px rgba(5, 14, 11, 0.9);
+      }
+      .step-body {
+        background: linear-gradient(
+          150deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.014)
+        );
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .step-body strong {
+        font-size: 0.88rem;
+      }
+      .step-body span {
+        color: var(--muted);
+        font-size: 0.79rem;
+      }
+      .step-body code {
+        font-size: 0.74rem;
+      }
+      .mini-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .stat {
+        flex: 1 1 120px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 14px;
+      }
+      .stat b {
+        display: block;
+        font-size: 1.45rem;
+        line-height: 1.1;
+        color: var(--green);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat.big b {
+        font-size: 1.1rem;
+        line-height: 1.3;
+      }
+      .stat span {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .progress-track {
         position: fixed;
+        top: 0;
         left: 0;
         right: 0;
-        bottom: 60px;
-        background: #07100af7;
-        border-top: 1px solid #7edc9b55;
-        padding: 16px 5vw;
-        display: none;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        z-index: 90;
       }
-      #notes.on {
-        display: block;
+      .progress-fill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--green), var(--lime), var(--gold));
+        box-shadow: 0 0 12px rgba(53, 208, 138, 0.5);
+        transition: width 0.5s var(--ease);
       }
-      footer {
+      .chrome-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 16px clamp(18px, 3vw, 38px);
+        font-size: 0.66rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: rgba(147, 173, 159, 0.7);
+        pointer-events: none;
+      }
+      .brand-mini {
+        color: var(--text);
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+      }
+      .brand-mini span {
+        color: var(--lime);
+      }
+      #chrome-title {
+        max-width: 46ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+      }
+      .chrome-bottom {
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        height: 60px;
+        z-index: 85;
         display: flex;
-        justify-content: flex-end;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px clamp(18px, 3vw, 38px);
+        background: linear-gradient(transparent, rgba(5, 14, 11, 0.88));
+        pointer-events: none;
+      }
+      .nav-hint {
+        color: rgba(147, 173, 159, 0.65);
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+      }
+      .controls {
+        display: flex;
         align-items: center;
         gap: 8px;
-        padding: 0 5vw;
+        pointer-events: auto;
       }
-      button {
-        background: #ffffff0d;
-        border: 1px solid #7edc9b40;
-        color: inherit;
+      .counter {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        padding-right: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+      .ctrl {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--text);
         border-radius: 9px;
-        padding: 7px 12px;
+        padding: 7px 11px;
+        font: inherit;
+        font-size: 0.72rem;
         cursor: pointer;
-      }
-      #bar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #35d06a, #f5b544);
-        transition: width 0.5s;
-      }
-      @media (max-width: 800px) {
-        .g,
-        .flow {
-          grid-template-columns: 1fr;
-        }
-      }
-      @media print {
-        body {
-          overflow: visible;
-          height: auto;
-        }
-        section {
-          position: static;
-          opacity: 1;
-          visibility: visible;
-          transform: none;
-          break-after: page;
-          min-height: 100vh;
-        }
-        footer,
-        #notes,
-        #bar {
-          display: none !important;
-        }
-        body {
-          -webkit-print-color-adjust: exact;
-          print-color-adjust: exact;
-        }
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background-image:
-          linear-gradient(#7edc9b12 1px, transparent 1px),
-          linear-gradient(90deg, #7edc9b12 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: radial-gradient(ellipse, #000 20%, transparent 78%);
-      }
-      body::after {
-        content: "";
-        position: fixed;
-        width: 460px;
-        height: 460px;
-        left: -150px;
-        top: -160px;
-        border-radius: 50%;
-        background: #1f9d4d;
-        filter: blur(90px);
-        opacity: 0.25;
-        pointer-events: none;
-        animation: drift 16s ease-in-out infinite alternate;
-      }
-      @keyframes drift {
-        to {
-          transform: translate(70px, 50px) scale(1.15);
-        }
-      }
-      section {
-        transform: translateX(5%) scale(0.98);
         transition:
-          opacity 0.5s,
-          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-          visibility 0.5s;
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
-      section.on {
+      .ctrl:hover {
+        background: rgba(53, 208, 138, 0.12);
+        border-color: rgba(53, 208, 138, 0.38);
+        transform: translateY(-1px);
+      }
+      .ctrl:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+      .ctrl kbd {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 0 4px;
+      }
+      #notes-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 82;
+        max-height: 46vh;
+        display: flex;
+        flex-direction: column;
+        background: rgba(7, 18, 13, 0.975);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--line);
+        transform: translateY(106%);
+        transition: transform 0.42s var(--ease);
+        box-shadow: 0 -30px 60px -30px #000;
+      }
+      #notes-panel.open {
         transform: none;
       }
-      .tag {
+      .notes-head {
         display: flex;
         align-items: center;
-        gap: 10px;
+        justify-content: space-between;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--line);
       }
-      .tag::before {
-        content: "";
-        width: 28px;
-        height: 2px;
-        background: #35d06a;
+      .notes-head strong {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--green);
       }
-      .title .tag {
-        justify-content: center;
+      .notes-close {
+        appearance: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.7rem;
+        padding: 4px 10px;
+        cursor: pointer;
       }
-      h1 {
-        font-weight: 800;
-        letter-spacing: -0.045em;
+      .notes-close:hover {
+        color: var(--text);
+        border-color: var(--line2);
       }
-      h1 span {
-        background: linear-gradient(120deg, #7bf0a3, #35d06a 45%, #f5b544);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 28px #35d06a55);
+      #notes-content {
+        padding: 16px 22px 26px;
+        overflow-y: auto;
+        color: #bccfc3;
+        font-size: 0.86rem;
+        line-height: 1.7;
       }
-      h2 {
-        letter-spacing: -0.025em;
+      #notes-content p {
+        margin-bottom: 9px;
       }
-      .lead {
-        max-width: 70ch;
+      #notes-content strong {
+        color: var(--text);
       }
-      .title .lead {
-        margin-inline: auto;
+      #notes-content .time {
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
       }
-      .title p:nth-last-child(2) {
-        display: inline-block;
-        border: 1px solid #7edc9b40;
-        border-radius: 99px;
-        padding: 8px 20px;
-        margin-bottom: 22px;
-        font-size: 0.85rem;
-        background: #ffffff08;
+      #notes-content ul {
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        margin: 4px 0 10px;
       }
-      .card {
+      #notes-content li {
+        padding-left: 14px;
         position: relative;
-        overflow: hidden;
-        background: linear-gradient(158deg, #ffffff12, #ffffff04);
-        box-shadow: 0 26px 50px -34px #000;
-        transition:
-          transform 0.3s,
-          border-color 0.3s,
-          box-shadow 0.3s;
       }
-      .card::before {
+      #notes-content li::before {
         content: "";
         position: absolute;
-        inset: 0 0 auto;
-        height: 2px;
-        background: linear-gradient(90deg, #35d06a, #f5b544, transparent);
+        left: 0;
+        top: 0.65em;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green);
         opacity: 0.7;
       }
-      .card:hover {
-        transform: translateY(-5px);
-        border-color: #7edc9b77;
-        box-shadow: 0 26px 50px -24px #35d06a55;
+      #notes-content em {
+        color: #d8eadf;
+        font-style: normal;
       }
-      .flow {
-        gap: 24px;
+      .notes {
+        display: none;
       }
-      .flow .card {
-        overflow: visible;
-      }
-      .flow .card small {
-        display: inline-grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        border: 1px solid #f5b54466;
-        background: #f5b54414;
-        margin-bottom: 12px;
-        font-weight: 700;
-      }
-      .flow .card:not(:last-child)::after {
-        content: "→";
-        position: absolute;
-        right: -20px;
-        top: 42%;
-        color: #35d06a;
-      }
-      section.on .card {
-        animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      }
-      .card:nth-child(2) {
-        animation-delay: 0.09s !important;
-      }
-      .card:nth-child(3) {
-        animation-delay: 0.18s !important;
-      }
-      .card:nth-child(4) {
-        animation-delay: 0.27s !important;
-      }
-      .card:nth-child(5) {
-        animation-delay: 0.36s !important;
-      }
-      .card:nth-child(6) {
-        animation-delay: 0.45s !important;
-      }
-      @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
+      @media (max-width: 900px) {
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .arch {
+          flex-wrap: wrap;
+        }
+        .arch-node {
+          flex: 1 1 150px;
+        }
+        .arch-arrow {
+          display: none;
+        }
+        .slide-inner {
+          max-height: calc(100dvh - 190px);
         }
       }
-      footer {
-        background: linear-gradient(transparent, #050b07ee);
-      }
-      #count {
-        margin-right: auto;
-        font-family: monospace;
-        color: #93ab9b;
-      }
-      button {
-        transition: 0.2s;
-      }
-      button:hover {
-        background: #35d06a26;
-        transform: translateY(-2px);
-      }
-      @media (max-width: 800px) {
-        .flow .card::after {
+      @media (max-width: 620px) {
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .nav-hint {
           display: none;
+        }
+        .slide {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        #chrome-title {
+          display: none;
+        }
+        .title-meta {
+          flex-direction: column;
+          gap: 4px;
+        }
+        .step-body {
+          display: block;
         }
       }
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
         *::after {
-          animation: none !important;
-          transition: none !important;
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+    <style>
+      .flow {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .flow-node {
+        flex: 1 1 0;
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px 12px;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .flow-node:hover {
+        border-color: var(--line2);
+        transform: translateY(-2px);
+      }
+      .flow-node .n {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        color: var(--green);
+        letter-spacing: 0.12em;
+      }
+      .flow-node strong {
+        display: block;
+        font-size: 0.86rem;
+        margin: 4px 0;
+      }
+      .flow-node small {
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        display: block;
+      }
+      .flow-arrow {
+        align-self: center;
+        color: rgba(126, 220, 179, 0.6);
+        font-size: 1.05rem;
+        flex: 0 0 auto;
+      }
+      .decisions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 18px;
+        margin-top: 14px;
+      }
+      .decision {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        color: var(--muted);
+        font-size: 0.83rem;
+        position: relative;
+        padding-left: 15px;
+      }
+      .decision::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .decision b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .sec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px 16px;
+      }
+      .sec-item {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+      }
+      .tick {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(53, 208, 138, 0.1);
+        border: 1px solid rgba(53, 208, 138, 0.3);
+        color: var(--green);
+        font-size: 0.7rem;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+      .sec-item strong {
+        display: block;
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+      }
+      .sec-item p {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+      .sec-foot {
+        margin-top: 16px;
+        border-left: 2px solid var(--green);
+        padding: 4px 0 4px 14px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .erd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .entity {
+        flex: 1 1 0;
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.014)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 12px 13px;
+      }
+      .entity h4 {
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--green);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .entity h4 em {
+        font-style: normal;
+        color: var(--muted);
+        font-size: 0.56rem;
+        letter-spacing: 0.06em;
+      }
+      .entity ul {
+        list-style: none;
+        display: grid;
+        gap: 3px;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--muted);
+      }
+      .entity li b {
+        color: #d9eee2;
+        font-weight: 500;
+      }
+      .key {
+        color: var(--gold);
+      }
+      .rel {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        text-align: center;
+        line-height: 1.2;
+      }
+      .rel span {
+        display: block;
+        width: 32px;
+        height: 1px;
+        background: rgba(126, 220, 179, 0.3);
+        position: relative;
+      }
+      .rel span::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -2px;
+        border-left: 5px solid rgba(126, 220, 179, 0.55);
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+      }
+      .erd-foot {
+        display: grid;
+        grid-template-columns: 1.15fr 0.9fr 1fr;
+        gap: 12px;
+        margin-top: 12px;
+        align-items: stretch;
+      }
+      .note-card {
+        background: rgba(198, 243, 107, 0.045);
+        border: 1px solid rgba(198, 243, 107, 0.18);
+        border-radius: 13px;
+        padding: 12px 14px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .note-card strong {
+        color: var(--lime);
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .demo-panel {
+        background: linear-gradient(
+          158deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.016)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+      }
+      .demo-panel h3 {
+        font-size: 0.78rem;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 10px;
+      }
+      .demo-list {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+        counter-reset: demo;
+      }
+      .demo-list li {
+        position: relative;
+        padding-left: 28px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        counter-increment: demo;
+      }
+      .demo-list li::before {
+        content: counter(demo);
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--green);
+        background: rgba(53, 208, 138, 0.08);
+        border: 1px solid rgba(53, 208, 138, 0.24);
+      }
+      .demo-list code {
+        font-size: 0.9em;
+      }
+      .fallback {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px dashed rgba(245, 181, 68, 0.28);
+        background: rgba(245, 181, 68, 0.045);
+        border-radius: 12px;
+        padding: 11px 14px;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .fallback b {
+        color: var(--gold);
+        font-weight: 600;
+      }
+      .roadmap {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .roadmap .card {
+        padding: 13px 15px;
+      }
+      .roadmap .card h3 {
+        font-size: 0.88rem;
+        margin-bottom: 3px;
+      }
+      .roadmap .card p {
+        font-size: 0.74rem;
+      }
+      .closing {
+        margin-top: 22px;
+        padding: 20px 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: linear-gradient(
+          120deg,
+          rgba(53, 208, 138, 0.09),
+          rgba(198, 243, 107, 0.04)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .closing p {
+        font-size: clamp(0.92rem, 1.4vw, 1.06rem);
+        max-width: 66ch;
+      }
+      .closing p strong {
+        color: var(--green);
+      }
+      .thanks {
+        font-size: clamp(1.4rem, 2.6vw, 2rem);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .pipe {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .pipe-node {
+        flex: 1 1 0;
+        min-width: 0;
+        background: linear-gradient(
+          165deg,
+          rgba(255, 255, 255, 0.06),
+          rgba(255, 255, 255, 0.015)
+        );
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 13px;
+      }
+      .pipe-node .n {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        color: var(--green);
+        letter-spacing: 0.12em;
+      }
+      .pipe-node strong {
+        display: block;
+        font-size: 0.86rem;
+        margin: 4px 0;
+      }
+      .pipe-node small {
+        color: var(--muted);
+        font-size: 0.72rem;
+        line-height: 1.45;
+        display: block;
+      }
+      .tradeoff {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.83rem;
+      }
+      .tradeoff .tag {
+        flex: 0 0 auto;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+        border: 1px solid rgba(245, 181, 68, 0.28);
+        border-radius: 999px;
+        padding: 3px 9px;
+        background: rgba(245, 181, 68, 0.06);
+      }
+      .challenge h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.98rem;
+      }
+      .challenge h3::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--gold);
+        flex: 0 0 auto;
+      }
+      .challenge p {
+        font-size: 0.81rem;
+        margin-top: 4px;
+      }
+      .challenge .k {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .creds {
+        background: rgba(2, 10, 6, 0.55);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-top: 14px;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      .creds b {
+        color: var(--lime);
+        font-weight: 500;
+      }
+      .creds em {
+        color: var(--gold);
+        font-style: normal;
+      }
+      .two-col-foot {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 16px;
+        align-items: start;
+        margin-top: 16px;
+      }
+      @media (max-width: 900px) {
+        .roadmap {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .flow,
+        .pipe {
+          flex-wrap: wrap;
+        }
+        .flow-node,
+        .pipe-node {
+          flex: 1 1 150px;
+        }
+        .flow-arrow {
+          display: none;
+        }
+        .erd {
+          flex-wrap: wrap;
+        }
+        .entity {
+          flex: 1 1 180px;
+        }
+        .rel {
+          display: none;
+        }
+        .erd-foot,
+        .demo-grid,
+        .two-col-foot {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 620px) {
+        .roadmap,
+        .sec-grid,
+        .decisions {
+          grid-template-columns: 1fr;
+        }
+        .closing {
+          flex-direction: column;
+          align-items: flex-start;
         }
       }
       @media print {
-        body::before,
-        body::after {
-          display: none;
+        @page {
+          size: landscape;
+          margin: 0;
         }
-        .card {
+        body {
+          overflow: visible;
+          background: #fff;
+          color: #111;
+        }
+        .backdrop,
+        .progress-track,
+        .chrome-top,
+        .chrome-bottom,
+        #notes-panel {
+          display: none !important;
+        }
+        .slide {
+          position: static;
+          display: block;
+          opacity: 1;
+          transform: none;
+          page-break-after: always;
+          break-after: page;
+          padding: 32px;
+          min-height: 100vh;
+          pointer-events: auto;
+        }
+        .slide-inner {
+          max-height: none;
+          overflow: visible;
+          width: 100%;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
           animation: none !important;
+        }
+        .card,
+        .arch-node,
+        .flow-node,
+        .pipe-node,
+        .entity,
+        .note-card,
+        .demo-panel,
+        .stat,
+        .step-body {
+          background: #f7faf8 !important;
+          border-color: #cfe3d5 !important;
+          box-shadow: none !important;
+        }
+        .lead,
+        .card p,
+        .card li,
+        .step-body span,
+        .sec-item p,
+        .entity ul,
+        .pipe-node small,
+        .flow-node small,
+        .arch-node small {
+          color: #44564a !important;
+        }
+        h2,
+        .card h3,
+        .step-body strong,
+        .entity li b,
+        .pipe-node strong,
+        .flow-node strong,
+        .sec-item strong {
+          color: #111 !important;
+        }
+        .eyebrow,
+        .route,
+        .node-tag,
+        .entity h4,
+        .card-label,
+        .flow-node .n,
+        .pipe-node .n {
+          color: #1c7a3d !important;
+        }
+        pre.code {
+          background: #f1f6f3 !important;
+          color: #1d3325 !important;
+          border-color: #cfe3d5 !important;
+        }
+        .title-brand span {
+          color: #1c7a3d !important;
+          -webkit-text-fill-color: #1c7a3d;
         }
       }
     </style>
   </head>
   <body>
-    <div id="bar"></div>
-    <main>
-      <section class="title">
-        <div>
-          <p class="tag">Project presentation · 2026</p>
-          <h1>FACTORY<span>IQ</span></h1>
-          <p class="lead">
-            A manufacturing client portal, from R&amp;D to after-sales.
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+    <header class="chrome-top" aria-hidden="true">
+      <span class="brand-mini">FACTORY<span>IQ</span></span
+      ><span id="chrome-title"></span>
+    </header>
+    <main id="deck">
+      <section
+        class="slide slide-title is-active"
+        data-title="FactoryIQ"
+        aria-label="Title"
+      >
+        <div class="slide-inner title-inner">
+          <div class="title-badge reveal" style="--d: 0">
+            The project · 2026 · Manufacturing client portal
+          </div>
+          <h1 class="title-brand reveal" style="--d: 1">
+            FACTORY<span>IQ</span>
+          </h1>
+          <p class="title-sub reveal" style="--d: 2">
+            One live view for the manufacturer and its clients — from R&amp;D
+            and production through quality, supply chain and after-sales.
           </p>
-          <p>React · Spring Boot · Spring Security · MySQL</p>
-          <p><b>By Mitikiri Karthik</b> · December 2026</p>
+          <div class="title-stack reveal" style="--d: 3">
+            <span>React 18</span><span>Vite 5</span><span>Spring Boot 3.3.5</span
+            ><span>Spring Security + JWT</span><span>Spring Data JPA</span
+            ><span>MySQL 8</span><span>Java 17</span>
+          </div>
+          <div class="title-meta reveal" style="--d: 4">
+            <span>By Mitikiri Karthik</span><span>December 2026</span>
+          </div>
+          <p class="title-hint reveal" style="--d: 5">
+            Use → or Space to move · N for speaker notes · F for fullscreen
+          </p>
         </div>
-        <aside>Introduce yourself and the portal in two lines.</aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">02 · The brief</p>
-          <h2>One portal for clients and manufacturer</h2>
-          <p class="lead">
-            Clients should see where their product stands without asking by
-            email.
+        <div class="notes">
+          <p class="time">0:00-0:45 · Opening</p>
+          <p>
+            <strong>Say:</strong> "FactoryIQ is a manufacturing client portal.
+            One login lets a manufacturer and its client companies follow every
+            program from R&amp;D through production, quality, supply chain and
+            after-sales — and see the evidence behind the status."
           </p>
-          <div class="g g2">
-            <div class="card">
-              <h3>The problem</h3>
-              <p>
-                Program status, quality issues, stock and repairs sit in
-                different places.
-              </p>
+          <p>
+            Introduce yourself in one line and be upfront:
+            <em
+              >this is a full-stack prototype with sample data, built with AI
+              assistance; I am going to show how it works, where the guardrails
+              are, and what is still missing.</em
+            >
+          </p>
+          <p>
+            Set the roadmap: <em>brief, stack, architecture, one request,
+            accounts, modules, security, data model, build, lessons, live demo,
+            next steps.</em>
+          </p>
+          <p>
+            <strong>If you only have 10 minutes:</strong> slides 1, 2, 4, 5, 7,
+            11, 15, 16. Keep the demo to 90 seconds.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let me start with the problem it is
+            meant to solve."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="The brief" aria-label="The brief">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">02 · The brief</p>
+            <h2 class="reveal" style="--d: 1">
+              One portal for the manufacturer and its clients
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Program status usually lives in email threads and spreadsheets.
+              FactoryIQ puts programs, issues and evidence behind a single
+              role-aware login.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Where it started</div>
+              <ul>
+                <li>Clients chase program status over email and calls</li>
+                <li>
+                  Quality, supply, service and documents scattered across files
+                </li>
+                <li>No shared change history or audit trail</li>
+                <li>Internal and client views of the same program drift apart</li>
+              </ul>
             </div>
-            <div class="card">
-              <h3>The portal</h3>
-              <p>
-                One login shows programs from R&amp;D through production to
-                after-sales.
-              </p>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">What FactoryIQ is</div>
+              <ul>
+                <li>Eleven pages fed by one shared data model</li>
+                <li>
+                  Two roles: <b>ADMIN</b> sees every program; a client sees only
+                  its own company's data
+                </li>
+                <li>Every record, milestone, stock item and file links to a program</li>
+                <li>Live refresh every 8 seconds, with alerts and CSV evidence</li>
+              </ul>
             </div>
           </div>
-          <div class="g g3">
-            <div class="card">
-              <h3>11 pages</h3>
-              <p>From dashboard to alerts</p>
+          <div class="branch reveal" style="--d: 5">
+            <span class="branch-icon">scope</span>
+            <p>
+              <strong>Prototype with sample data, built with AI assistance.</strong>
+              Four seeded programs across three client companies make every
+              screen demonstrable before any real ERP integration exists.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 6">
+            <div class="stat">
+              <b><span class="count" data-count="11">0</span></b
+              ><span>Pages in the portal</span>
             </div>
-            <div class="card">
-              <h3>2 roles</h3>
-              <p>Admin and client</p>
+            <div class="stat">
+              <b><span class="count" data-count="4">0</span></b
+              ><span>Database tables</span>
             </div>
-            <div class="card">
-              <h3>3 companies</h3>
-              <p>In the sample data</p>
+            <div class="stat">
+              <b><span class="count" data-count="3">0</span></b
+              ><span>REST controllers</span>
+            </div>
+            <div class="stat">
+              <b><span class="count" data-count="4">0</span></b
+              ><span>Seed programs</span>
             </div>
           </div>
         </div>
-        <aside>
-          This is a prototype with sample data, built with AI assistance. Say so
-          early.
-        </aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">03 · Stack</p>
-          <h2>Three layers</h2>
-          <p class="lead">
-            A React front end, a Spring Boot REST API and a MySQL database.
+        <div class="notes">
+          <p class="time">0:45-1:45 · The brief</p>
+          <p>
+            <strong>The pain:</strong> a client wants to know where its board
+            build stands, what failed inspection, whether parts arrived, and
+            when the certificate expires. Without a portal, every answer is a
+            manual email.
           </p>
-          <div class="g g3">
-            <div class="card">
-              <h3>React 18 + Vite</h3>
-              <p>Screens, charts, search, dark mode and responsive layout.</p>
+          <p>
+            <strong>The goal in four verbs:</strong> track programs, surface
+            issues, collaborate on evidence, and isolate each client's data.
+          </p>
+          <p>
+            <strong>Numbers to point at:</strong> 11 pages, 4 tables, 3 REST
+            controllers, 4 seeded programs. Add that the seed data also includes
+            8 records and 28 generated entries.
+          </p>
+          <p>
+            <strong>Be honest early:</strong> "It is a prototype with sample
+            data, built with AI assistance — the value is the working workflow
+            and the architecture, not production readiness."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Here is the stack that delivers it."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Tech stack" aria-label="Tech stack">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">03 · Stack</p>
+            <h2 class="reveal" style="--d: 1">Two runtimes, one JSON contract</h2>
+            <p class="lead reveal" style="--d: 2">
+              React renders the workspace; Spring Boot owns the rules, the token
+              and the data. No router, no chart library, no ORM magic beyond
+              repositories.
+            </p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">Frontend</div>
+              <h3>React 18</h3>
+              <p>Hooks-based SPA; all 11 pages share one state tree in <code>App</code>.</p>
             </div>
-            <div class="card">
-              <h3>Spring Boot 3</h3>
-              <p>REST controllers on Java 17 or later, with Spring Data JPA.</p>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">Dev server</div>
+              <h3>Vite 5</h3>
+              <p>Fast dev server and static build; relative <code>/api</code> calls.</p>
             </div>
-            <div class="card">
+            <div class="card reveal" style="--d: 5">
+              <div class="card-label">API</div>
+              <h3>Spring Boot 3.3.5</h3>
+              <p>Java 17 REST controllers: <code>Api</code>, <code>Account</code>, <code>Extra</code>.</p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <div class="card-label">Data access</div>
+              <h3>Spring Data JPA</h3>
+              <p>Four repository interfaces; entities define the schema.</p>
+            </div>
+            <div class="card reveal" style="--d: 7">
+              <div class="card-label">Database</div>
               <h3>MySQL 8</h3>
-              <p>Stores users, programs, records and history.</p>
+              <p><code>factoryiq</code> schema auto-created via <code>createDatabaseIfNotExist</code>.</p>
             </div>
-            <div class="card">
-              <h3>Spring Security</h3>
-              <p>Filter chain that protects the API.</p>
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Security</div>
+              <h3>Spring Security + JWT</h3>
+              <p>OAuth2 resource server; HS256 tokens expire after 8 hours.</p>
             </div>
-            <div class="card">
-              <h3>JWT</h3>
-              <p>Signed tokens that expire after 8 hours.</p>
-            </div>
-            <div class="card">
+            <div class="card reveal" style="--d: 9">
+              <div class="card-label">Secrets</div>
               <h3>BCrypt</h3>
-              <p>Hashes passwords and recovery words.</p>
+              <p>Passwords and recovery words are stored hashed, never plain.</p>
+            </div>
+            <div class="card reveal" style="--d: 10">
+              <div class="card-label">Build</div>
+              <h3>Maven</h3>
+              <p>One <code>pom.xml</code> pulls web, JPA, security and the MySQL driver.</p>
             </div>
           </div>
-        </div>
-        <aside>Group them: screens, API, data, then security.</aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">04 · Architecture</p>
-          <h2>How the pieces connect</h2>
-          <p class="lead">The browser exchanges JSON with the API.</p>
-          <div class="flow">
-            <div class="card">
-              <small>01</small>
-              <h3>React</h3>
-              <p>Sends requests with a Bearer token</p>
-            </div>
-            <div class="card">
-              <small>02</small>
-              <h3>Security filter</h3>
-              <p>Validates the JWT</p>
-            </div>
-            <div class="card">
-              <small>03</small>
-              <h3>Controllers</h3>
-              <p>Api, Account, Extra</p>
-            </div>
-            <div class="card">
-              <small>04</small>
-              <h3>Repositories</h3>
-              <p>Spring Data JPA</p>
-            </div>
-            <div class="card">
-              <small>05</small>
-              <h3>MySQL</h3>
-              <p>Source of truth</p>
-            </div>
+          <div class="chips reveal" style="--d: 11; margin-top: 16px">
+            <span class="chip"
+              ><b>Deliberate omissions:</b> no React Router, no chart library, no
+              Redux</span
+            >
+            <span class="chip">Bars and health chart are CSS; icons are inline SVG</span>
+            <span class="chip">Trade-off: polling every 8s instead of WebSockets</span>
           </div>
         </div>
-        <aside>
-          Unlike server-rendered pages, the API returns data and React draws the
-          screen.
-        </aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">05 · One request</p>
-          <h2>Loading the dashboard</h2>
-          <p class="lead">What happens after sign-in.</p>
-          <div class="flow">
-            <div class="card">
-              <small>01</small>
-              <h3>Request</h3>
-              <p>GET /api/data with the token</p>
-            </div>
-            <div class="card">
-              <small>02</small>
-              <h3>Verify</h3>
-              <p>Signature and expiry are checked</p>
-            </div>
-            <div class="card">
-              <small>03</small>
-              <h3>Filter</h3>
-              <p>Clients get only their company’s programs</p>
-            </div>
-            <div class="card">
-              <small>04</small>
-              <h3>Respond</h3>
-              <p>Programs and records as JSON</p>
-            </div>
-            <div class="card">
-              <small>05</small>
-              <h3>Render</h3>
-              <p>Cards and graphs; refresh every 8 seconds</p>
-            </div>
-          </div>
-        </div>
-        <aside>The refresh is polling, not WebSockets.</aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">06 · Features</p>
-          <h2>What users can do</h2>
-          <p class="lead">All modules are linked to a program.</p>
-          <div class="g g3">
-            <div class="card">
-              <h3>Dashboard</h3>
-              <p>Key figures, output against plan and health graph.</p>
-            </div>
-            <div class="card">
-              <h3>Programs</h3>
-              <p>Stage, progress and Green, Yellow or Red health.</p>
-            </div>
-            <div class="card">
-              <h3>Operations</h3>
-              <p>Quality, supply chain, after-sales and documents.</p>
-            </div>
-            <div class="card">
-              <h3>Schedule and production</h3>
-              <p>Milestone timeline, work orders and defect Pareto.</p>
-            </div>
-            <div class="card">
-              <h3>Stock and certificates</h3>
-              <p>Low stock and expiry warnings.</p>
-            </div>
-            <div class="card">
-              <h3>Collaboration and alerts</h3>
-              <p>Comments, files, search and change history.</p>
-            </div>
-          </div>
-        </div>
-        <aside>Pick three to discuss; the demo shows the rest.</aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">07 · Accounts</p>
-          <h2>Register, sign in, recover</h2>
-          <p class="lead">Each account belongs to one company.</p>
-          <div class="flow">
-            <div class="card">
-              <small>01</small>
-              <h3>Register</h3>
-              <p>Name, email, contact, designation and company</p>
-            </div>
-            <div class="card">
-              <small>02</small>
-              <h3>Sign in</h3>
-              <p>Password checked against its hash</p>
-            </div>
-            <div class="card">
-              <small>03</small>
-              <h3>Token</h3>
-              <p>A signed JWT is returned</p>
-            </div>
-            <div class="card">
-              <small>04</small>
-              <h3>Profile</h3>
-              <p>Details shown from the top bar</p>
-            </div>
-            <div class="card">
-              <small>05</small>
-              <h3>Reset</h3>
-              <p>A recovery word sets a new password</p>
-            </div>
-          </div>
-        </div>
-        <aside>
-          The app sends no email, which is why it uses a recovery word.
-        </aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">08 · Security</p>
-          <h2>Access is enforced on the server</h2>
-          <p class="lead">Hiding a button is not protection.</p>
-          <div class="g g2">
-            <div class="card">
-              <h3>Open endpoints</h3>
-              <p>
-                Only login, register and password reset work without a token.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Admin rule</h3>
-              <p>Only admins can change record statuses.</p>
-            </div>
-            <div class="card">
-              <h3>Company segregation</h3>
-              <p>The API filters data by the client’s company.</p>
-            </div>
-            <div class="card">
-              <h3>Stored secrets</h3>
-              <p>Passwords and recovery words are BCrypt hashes.</p>
-            </div>
-          </div>
-        </div>
-        <aside>
-          Be open about gaps: no rate limiting or account approval, and HTTPS is
-          not set up.
-        </aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">09 · Data model</p>
-          <h2>Four tables</h2>
-          <p class="lead">
-            Records point to a program by its ID. No foreign keys are declared.
+        <div class="notes">
+          <p class="time">1:45-2:45 · Stack</p>
+          <p>
+            <strong>Group the eight cards into four pairs:</strong> UI (React +
+            Vite), API (Spring Boot + JPA), data (MySQL + repositories), trust
+            (Spring Security + BCrypt + Maven build).
           </p>
-          <div class="g g4">
-            <div class="card">
-              <h3>app_user</h3>
-              <p>Username, password hash, role, company and contact details.</p>
+          <p>
+            <strong>Emphasise the omissions:</strong> "No router means page
+            state is a single React state variable. No chart library means the
+            bars and the health graph are plain CSS. That keeps the bundle
+            small, but it is a trade-off."
+          </p>
+          <p>
+            If asked why JWT instead of sessions: the API is stateless; the token
+            carries the user, role and company claims and expires after 8 hours.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Here is how those layers fit
+            together."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Architecture" aria-label="Architecture">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">04 · Architecture</p>
+            <h2 class="reveal" style="--d: 1">SPA in front, stateless API behind</h2>
+            <p class="lead reveal" style="--d: 2">
+              A React request crosses one Spring Security filter chain, hits a
+              controller, reads a JPA repository and returns JSON. MySQL is the
+              only source of truth.
+            </p>
+          </div>
+          <div class="arch">
+            <div class="arch-node reveal" style="--d: 3">
+              <span class="node-tag">Client</span
+              ><strong>React 18 SPA</strong
+              ><small>11 pages, one state tree; token in sessionStorage</small>
             </div>
-            <div class="card">
-              <h3>program</h3>
-              <p>Name, company, site, owner, stage, health and output.</p>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 4">
+              <span class="node-tag">Edge</span
+              ><strong>JWT filter chain</strong
+              ><small>Spring Security verifies signature, expiry and scope</small>
             </div>
-            <div class="card">
-              <h3>item</h3>
-              <p>Quality, supply, service and document records.</p>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 5">
+              <span class="node-tag">Controller</span
+              ><strong>REST controllers ×3</strong
+              ><small>Api · Account · Extra; 9 endpoints</small>
             </div>
-            <div class="card">
-              <h3>entry</h3>
-              <p>
-                Milestones, stock, certificates, files, comments and history.
-              </p>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node reveal" style="--d: 6">
+              <span class="node-tag">Persistence</span
+              ><strong>JPA repositories ×4</strong
+              ><small>Users · Programs · Items · Entries</small>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node db reveal" style="--d: 7">
+              <span class="node-tag">Source of truth</span><strong>MySQL 8</strong
+              ><small>4 tables: app_user, program, item, entry</small>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 8">
+            <span class="branch-icon">JSON</span>
+            <p>
+              <strong>JSON, not HTML.</strong> Controllers return
+              <code>{ programs, items }</code> or entry lists; React renders
+              every screen, chart and CSV from that data. There is no template
+              engine and no server-side session.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 9">
+            <div class="stat big">
+              <b>Model</b><span>AppUser · Program · Item · Entry</span>
+            </div>
+            <div class="stat big">
+              <b>API</b
+              ><span>login · register · reset · profile · data · items · entries</span>
+            </div>
+            <div class="stat big">
+              <b>UI</b
+              ><span>main.jsx · Extra.jsx · three CSS files</span>
             </div>
           </div>
         </div>
-        <aside>
-          Foreign keys and JPA relationships are a sensible next improvement.
-        </aside>
+        <div class="notes">
+          <p class="time">2:45-4:00 · Architecture</p>
+          <p>
+            <strong>Follow the arrows left to right.</strong> React sends
+            <code>Authorization: Bearer &lt;token&gt;</code>. Spring Security's
+            resource server validates the HS256 token before any controller
+            runs. Controllers are <code>Api</code>, <code>Account</code> and
+            <code>Extra</code>. Repositories are Spring Data interfaces — no
+            hand-written SQL. MySQL holds everything.
+          </p>
+          <p>
+            <strong>Contrast with server-rendered apps:</strong> the API never
+            returns HTML. React owns layout, filtering, sorting, CSV generation
+            and every visual.
+          </p>
+          <p>
+            <strong>Say:</strong> "The architecture is deliberately shallow —
+            one filter chain, three controllers, four repositories — so I can
+            point at exactly where a rule lives."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let's trace one real request through
+            it."
+          </p>
+        </div>
       </section>
-      <section>
-        <div>
-          <p class="tag">10 · Lessons</p>
-          <h2>Problems I had to solve</h2>
-          <p class="lead">Each came up while getting the portal running.</p>
-          <div class="g g2">
-            <div class="card">
+
+      <section
+        class="slide"
+        data-title="One request"
+        aria-label="One request end to end"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">05 · One request</p>
+            <h2 class="reveal" style="--d: 1">GET /api/data, end to end</h2>
+            <p class="lead reveal" style="--d: 2">
+              Every screen starts from this call. <code>App.jsx</code> repeats
+              it every 8 seconds and after every write, so both roles stay
+              current.
+            </p>
+          </div>
+          <div class="timeline">
+            <div class="step reveal" style="--d: 3">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <strong>React api() helper</strong
+                ><span
+                  >sends <code>GET /api/data</code> with
+                  <code>Authorization: Bearer &lt;token&gt;</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 4">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <strong>Spring Security filter chain</strong
+                ><span
+                  >checks the HS256 signature and 8-hour expiry, then fills
+                  <code>SecurityContext</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 5">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <strong>Api.data()</strong
+                ><span
+                  >resolves the <code>AppUser</code> from the authenticated
+                  username</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 6">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <strong>visible(user)</strong
+                ><span
+                  >ADMIN gets all programs; a client gets only programs where
+                  <code>program.customer == user.customer</code></span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 7">
+              <span class="step-num">05</span>
+              <div class="step-body">
+                <strong>Scope the records</strong
+                ><span
+                  >items are filtered to the IDs of the visible programs</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 8">
+              <span class="step-num">06</span>
+              <div class="step-body">
+                <strong>Response JSON</strong
+                ><span
+                  ><code>{ "programs": [...], "items": [...] }</code> with
+                  only permitted rows</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 9">
+              <span class="step-num">07</span>
+              <div class="step-body">
+                <strong>React re-renders</strong
+                ><span
+                  >dashboard KPIs, tables, drawers; skeleton shown only on first
+                  load</span
+                >
+              </div>
+            </div>
+            <div class="step reveal" style="--d: 10">
+              <span class="step-num">08</span>
+              <div class="step-body">
+                <strong>Failure paths</strong
+                ><span
+                  ><code>401</code> signs the user out; a network error shows
+                  "Connection lost. Retrying…"</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">4:00-5:15 · Request lifecycle</p>
+          <p>
+            <strong>Trace it without reading every word.</strong> Point at step
+            2 (the token check) and step 4 (company filtering). That pair is the
+            heart of the portal's access model.
+          </p>
+          <p>
+            <strong>Explain the seed example:</strong> the demo client
+            <code>user</code> belongs to Acme Aerospace, so this call returns
+            two of the four programs and their six records. The admin gets all
+            four programs and all eight records.
+          </p>
+          <p>
+            <strong>Mention the loop:</strong> "Polling is deliberately simple.
+            It re-fetches on an 8-second interval and after every save. The
+            trade-off is extra requests versus WebSocket complexity."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Step 1 needs a token. Where does it
+            come from?"
+          </p>
+        </div>
+      </section>
+      <section class="slide" data-title="Accounts & access" aria-label="Accounts and access">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">06 · Accounts</p>
+            <h2 class="reveal" style="--d: 1">
+              Register, sign in, recover — without email
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              There is no mail server, so a hashed recovery word stands in for a
+              reset link. Login issues a signed token; the server keeps no
+              session.
+            </p>
+          </div>
+          <div class="flow">
+            <div class="flow-node reveal" style="--d: 3">
+              <span class="n">01</span><strong>Register</strong
+              ><small>Profile details, company allowlist, password + recovery word</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 3">→</span>
+            <div class="flow-node reveal" style="--d: 4">
+              <span class="n">02</span><strong>Sign in</strong
+              ><small><code>POST /api/login</code> verifies the BCrypt hash</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 4">→</span>
+            <div class="flow-node reveal" style="--d: 5">
+              <span class="n">03</span><strong>JWT token</strong
+              ><small>HS256, 8-hour expiry; claims: subject, scope = role</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 5">→</span>
+            <div class="flow-node reveal" style="--d: 6">
+              <span class="n">04</span><strong>sessionStorage</strong
+              ><small>Token, name, role and company held by the browser</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 6">→</span>
+            <div class="flow-node reveal" style="--d: 7">
+              <span class="n">05</span><strong>Profile</strong
+              ><small><code>GET /api/profile</code> fills the drawer</small>
+            </div>
+          </div>
+          <div class="grid grid-3" style="margin-top: 16px">
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Login response</div>
+              <p>
+                Returns <code>token</code>, <code>name</code>, <code>role</code>
+                and <code>customer</code>. Signing out clears
+                <code>sessionStorage</code>; the token itself expires after
+                8 hours.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 9">
+              <div class="card-label">Password reset</div>
+              <p>
+                <code>POST /api/reset</code> matches the recovery word against
+                its BCrypt hash and replaces the password. A wrong word returns
+                <code>403</code>.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 10">
+              <div class="card-label">Server-side validation</div>
+              <p>
+                Username unique, password ≥ 6 characters, recovery word
+                required, company in the three-company allowlist, email and
+                10–15 digit phone checked.
+              </p>
+            </div>
+          </div>
+          <div class="decisions reveal" style="--d: 11">
+            <div class="decision">
+              <span
+                ><b>Why a recovery word?</b> No email delivery exists in the
+                prototype, so reset cannot rely on a link.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Hashed too:</b> the recovery word is lower-cased, trimmed
+                and stored with BCrypt — not in plain text.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Role in the token:</b> the <code>scope</code> claim carries
+                ADMIN or CUSTOMER and becomes the OAuth2 authority.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Known shortcut:</b> registration is open; anyone can pick
+                any company without admin approval.</span
+              >
+            </div>
+          </div>
+          <div class="creds reveal" style="--d: 12">
+            <span class="k">ADMIN</span>    admin / admin123    ·  Nexgile<br />
+            <span class="k">CLIENT</span>   user / user123       ·  Acme Aerospace
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">5:15-6:15 · Accounts</p>
+          <p>
+            <strong>Walk the five steps quickly.</strong> The important part is
+            the token: it is signed, carries the role as a scope, and is sent on
+            every API call as a Bearer token.
+          </p>
+          <p>
+            <strong>Explain the recovery word:</strong> "I had no mail server,
+            so registering asks for a recovery word. It is hashed like the
+            password, and reset matches on it. It is a prototype trade-off, not
+            a production flow."
+          </p>
+          <p>
+            <strong>Validation to mention:</strong> duplicate username → 409,
+            bad credentials → 401, wrong recovery word → 403, other validation →
+            400. The UI maps each status to a friendly message.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Once signed in, you land on the
+            dashboard."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Dashboard & programs" aria-label="Dashboard and programs">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">07 · Dashboard &amp; programs</p>
+            <h2 class="reveal" style="--d: 1">
+              Portfolio health at a glance, drill-down in one click
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The landing page turns four seed programs into KPIs, output bars
+              and a health chart. Every number links to the page behind it.
+            </p>
+          </div>
+          <div class="mini-stats reveal" style="--d: 3; margin-top: 0">
+            <div class="stat">
+              <b>4</b><span>Active programs</span>
+            </div>
+            <div class="stat">
+              <b>2</b><span>At risk · 1 Yellow, 1 Red</span>
+            </div>
+            <div class="stat">
+              <b>84%</b><span>Output vs plan · 2,063 / 2,450</span>
+            </div>
+            <div class="stat">
+              <b>2</b><span>Open quality issues</span>
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: 14px">
+            <div class="card reveal" style="--d: 4">
+              <span class="route">Dashboard</span>
+              <h3>What the landing page computes</h3>
+              <ul>
+                <li>
+                  Four clickable KPIs: active programs, at-risk count, output vs
+                  plan, open quality issues
+                </li>
+                <li>Output against plan bar per program (actual ÷ planned)</li>
+                <li>
+                  Portfolio health chart: 2 Green, 1 Yellow, 1 Red
+                </li>
+                <li>
+                  "Needs attention" lists high-priority, non-closed records —
+                  three in the seed data
+                </li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <span class="route">/ Programs</span>
+              <h3>Program register with a drill-down drawer</h3>
+              <ul>
+                <li>
+                  Sortable table: Program, Site, Stage, Progress, Health; search
+                  and Green / Yellow / Red chips
+                </li>
+                <li>
+                  Clicking a row opens a drawer with an R&amp;D → NPI →
+                  Production stepper
+                </li>
+                <li>
+                  Shows customer, site, owner, progress, output and every record
+                  linked to the program
+                </li>
+                <li>
+                  Clients only ever receive their own company's programs and
+                  records
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 6">
+            <span class="branch-icon">live</span>
+            <p>
+              <strong>Polling keeps both sides in sync:</strong> the client
+              refetches <code>/api/data</code> every 8 seconds, so an admin
+              status change appears in a client's browser without a manual
+              reload. The header shows a live dot and the last state.
+            </p>
+          </div>
+          <div class="chips reveal" style="--d: 7; margin-top: 12px">
+            <span class="chip"><b>Seed:</b> Avionics Control Board · 82% · Green</span>
+            <span class="chip"><b>Sensor Hub Gen 2</b> · 55% · Yellow</span>
+            <span class="chip"><b>EV Battery Monitor</b> · 64% · Red</span>
+            <span class="chip"><b>Infusion Pump PCB</b> · 25% · Green</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">6:15-7:15 · Dashboard and programs</p>
+          <p>
+            <strong>Start with the numbers as computed from seed data:</strong>
+            4 active programs; 2 at risk (Sensor Hub Gen 2 is Yellow, EV Battery
+            Monitor is Red); output is 2,063 of 2,450 planned, rounded to 84%;
+            2 quality records are not yet closed.
+          </p>
+          <p>
+            <strong>Say:</strong> "Nothing here is hard-coded in the UI. The KPI
+            cards and bars are derived from the JSON returned by
+            <code>/api/data</code>."
+          </p>
+          <p>
+            <strong>Demo the drill-down verbally:</strong> clicking a program
+            opens a drawer with its stage stepper and linked records. Clients
+            only see their company's programs — for Acme Aerospace that is 2 of
+            4.
+          </p>
+          <p>
+            <strong>Transition:</strong> "The dashboard is the summary. The
+            work happens in the record modules."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Operations modules" aria-label="Operations modules">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">08 · Operations</p>
+            <h2 class="reveal" style="--d: 1">
+              Four record books, one uniform table
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Quality, supply chain, after-sales and documents share the same
+              table, filters and edit rules — only the record types and icons
+              differ.
+            </p>
+          </div>
+          <div class="grid grid-4">
+            <div class="card reveal" style="--d: 3">
+              <div class="card-label">QUALITY</div>
+              <h3>NCR · CAPA / 8D</h3>
+              <p>
+                Seed: "Solder bridging on U14" and "Reflow profile correction".
+                Open issues feed the dashboard KPI.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <div class="card-label">SUPPLY</div>
+              <h3>PO · Shipment</h3>
+              <p>
+                Seed: "PO-4471 microcontrollers delayed" and "Lot 22 cleared
+                customs".
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <div class="card-label">SERVICE</div>
+              <h3>RMA · Warranty claim</h3>
+              <p>
+                Seed: "Intermittent power fault" and "Connector replacement"
+                after-sales records.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 6">
+              <div class="card-label">DOCUMENT</div>
+              <h3>ECO · Certification</h3>
+              <p>
+                Seed: "Rev C capacitor change" and "AS9100 renewal due" for
+                document control.
+              </p>
+            </div>
+          </div>
+          <div class="grid grid-2" style="margin-top: 14px">
+            <div class="card reveal" style="--d: 7">
+              <div class="card-label">Same toolbar everywhere</div>
+              <ul>
+                <li>Search across title, type and program name</li>
+                <li>Status chips: All · Open · In progress · Closed</li>
+                <li>Sortable columns: Title, Type, Program, Priority, Status</li>
+                <li>
+                  <b>Export CSV</b> downloads exactly the filtered rows via a
+                  browser Blob
+                </li>
+              </ul>
+            </div>
+            <div class="card reveal" style="--d: 8">
+              <div class="card-label">Who can do what</div>
+              <ul>
+                <li>
+                  <b>Admin:</b> add records in every module and change status
+                  inline from the table
+                </li>
+                <li>
+                  <b>Client:</b> add records only in QUALITY and SERVICE; sees
+                  status as a read-only badge
+                </li>
+                <li>
+                  New records always start as <code>Open</code>; IDs are
+                  assigned by the server
+                </li>
+                <li>
+                  Each create or status change writes a <code>HISTORY</code>
+                  entry with author and timestamp
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 9">
+            <span class="branch-icon">POST /api/items</span>
+            <p>
+              <strong>Server rules, not just hidden buttons:</strong> the API
+              rejects a record whose program is not visible to the caller, and
+              rejects a client trying to create SUPPLY or DOCUMENT records with
+              <code>403</code>. Only admins may call
+              <code>PUT /api/items/{id}</code>.
+            </p>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">7:15-8:15 · Operations modules</p>
+          <p>
+            <strong>Don't read all four cards.</strong> Say: "Four modules,
+            same table component. Each record has a type, title, program,
+            priority and status."
+          </p>
+          <p>
+            <strong>Point at the role split:</strong> clients raise quality and
+            service issues; admins own supply and document records and change
+            status. The rule lives in both the controller and the UI.
+          </p>
+          <p>
+            <strong>Mention the audit trail:</strong> creating a record logs
+            "Added &lt;title&gt;", and changing status logs "&lt;title&gt;:
+            Open to In progress". That trail is what ACTIVITY later shows.
+          </p>
+          <p>
+            <strong>Transition:</strong> "The other three pages visualise data
+            instead of tabulating it."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Schedule, production & stock" aria-label="Schedule production and stock">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">09 · Derived views</p>
+            <h2 class="reveal" style="--d: 1">
+              Timelines, Pareto and warnings computed from entries
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The Extra page reuses the same entry table but changes how rows
+              are visualised — and which kinds each role can create.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            <div class="card reveal" style="--d: 3">
+              <span class="route">SCHEDULE</span>
+              <h3>Milestone timeline</h3>
+              <p>
+                Three milestones per program — Design review, Prototype build,
+                Qualification — drawn as Gantt bars over one shared span. An
+                overdue, unfinished milestone turns red and shows its reason
+                ("Component shortage") instead of status.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <span class="route">PRODUCTION</span>
+              <h3>Work orders &amp; defect Pareto</h3>
+              <p>
+                Work orders WO-1001…WO-1004 compare actual output against plan.
+                Defects are sorted by quantity into a Pareto — solder bridge 18,
+                missing part 15, misalignment 12, cold joint 9.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <span class="route">STOCK &amp; CERTIFICATES</span>
+              <h3>Threshold warnings</h3>
+              <p>
+                Inventory is checked against its minimum: 120 in stock against
+                500 flags red, 900 passes green. Certificates show days left;
+                anything under 30 days turns yellow (AS9100 renewal at 20 days).
+              </p>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 6">
+            <span class="branch-icon">lazy seed</span>
+            <p>
+              <strong>Seeded on first read:</strong> the first
+              <code>GET /api/entries</code> creates 7 entries for each of the 4
+              programs — 3 milestones, 1 work order, 1 defect, 1 inventory row,
+              1 certificate = <b>28 rows</b>. Everything after that is real
+              database data.
+            </p>
+          </div>
+          <div class="decisions reveal" style="--d: 7">
+            <div class="decision">
+              <span
+                ><b>Program filter:</b> every derived page can be narrowed to a
+                single program or "All programs".</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Admin-only kinds:</b> MILESTONE, WORKORDER, DEFECT,
+                INVENTORY, CERT and ARTICLE can only be added by admins.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>No chart library:</b> bars are div widths and the Gantt is
+                percentage offsets computed from dates.</span
+              >
+            </div>
+            <div class="decision">
+              <span
+                ><b>Why it matters:</b> the same 28 rows power three views
+                without denormalising the table.</span
+              >
+            </div>
+          </div>
+          <div class="chips reveal" style="--d: 8; margin-top: 12px">
+            <span class="chip"><b>Evidence pack:</b> Download evidence pack (CSV)</span>
+            <span class="chip">Print or save PDF using the browser</span>
+            <span class="chip">Clients stay read-only on these pages</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">8:15-9:15 · Derived views</p>
+          <p>
+            <strong>Frame these as different lenses on one table.</strong>
+            "Milestones, work orders, defects, inventory and certificates all
+            live in <code>entry</code> with a <code>kind</code>. The page decides
+            whether to draw a Gantt bar, a progress bar or a badge."
+          </p>
+          <p>
+            <strong>Point at the overdue milestone:</strong> an unfinished
+            milestone whose due date is in the past turns red and reports the
+            shortage reason. That is the seed's "Component shortage" on
+            alternate programs.
+          </p>
+          <p>
+            <strong>Mention lazy seeding:</strong> entries are created only when
+            <code>/api/entries</code> is first called, so a freshly started
+            database has users, programs and items immediately and entries
+            shortly after.
+          </p>
+          <p>
+            <strong>Transition:</strong> "These views are read-only for clients.
+            Where do clients contribute?"
+          </p>
+        </div>
+      </section>
+      <section class="slide" data-title="Collaboration & alerts" aria-label="Collaboration and alerts">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">10 · Collaboration</p>
+            <h2 class="reveal" style="--d: 1">
+              Talk, attach, search and export the evidence
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              The HUB and ACTIVITY pages close the loop: comments and files on a
+              program, global search, automatic alerts and a readable change
+              trail.
+            </p>
+          </div>
+          <div class="grid grid-3">
+            <div class="card reveal" style="--d: 3">
+              <span class="route">HUB</span>
+              <h3>Threads, files and knowledge</h3>
+              <p>
+                Comments, uploaded files and admin knowledge articles per
+                program, newest first. Files become base64 data URLs stored in
+                <code>entry.detail</code>; uploads are capped at 700 KB and
+                listed as download links.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 4">
+              <span class="route">ACTIVITY</span>
+              <h3>Search, alerts and history</h3>
+              <p>
+                One search box looks across programs, records and entries.
+                Alerts roll up delayed milestones, low stock, certificates
+                expiring within 30 days and high-priority open records. Change
+                history shows every status edit newest first.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
+              <span class="route">EVIDENCE</span>
+              <h3>Pack it up and share</h3>
+              <p>
+                Download evidence pack writes all visible entries and records as
+                CSV (<code>Program, Type, Title, Status</code>). Print or save
+                PDF delegates to the browser's print dialog.
+              </p>
+            </div>
+          </div>
+          <div class="branch reveal" style="--d: 6">
+            <span class="branch-icon">same rules</span>
+            <p>
+              <strong>Access rules follow the caller.</strong>
+              <code>GET /api/entries</code> only returns entries for programs the
+              user can see. On <code>POST /api/entries</code>, clients may add
+              only <code>COMMENT</code> and <code>FILE</code>; admins can add
+              every kind. The author and timestamp are set server-side.
+            </p>
+          </div>
+          <div class="chips reveal" style="--d: 7; margin-top: 12px">
+            <span class="chip"><b>Write path:</b> every create and status change writes HISTORY</span>
+            <span class="chip">Alerts are derived on render, not stored</span>
+            <span class="chip">Swap polling for SSE in a later version</span>
+          </div>
+          <div class="mini-stats reveal" style="--d: 8">
+            <div class="stat">
+              <b>700 KB</b><span>Max upload size</span>
+            </div>
+            <div class="stat">
+              <b>30 days</b><span>Certificate warning window</span>
+            </div>
+            <div class="stat">
+              <b>4</b><span>Alert sources combined</span>
+            </div>
+            <div class="stat">
+              <b>8 s</b><span>Entry refresh interval</span>
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">9:15-10:00 · Collaboration and alerts</p>
+          <p>
+            <strong>Show the human loop:</strong> a client posts a comment or a
+            photo of a defect in HUB; the admin sees it on the same program. A
+            client cannot add admin-only entry kinds — the controller enforces
+            that.
+          </p>
+          <p>
+            <strong>Explain alerts:</strong> they are not stored rows; they are
+            computed each render from milestones, inventory, certificates and
+            high-priority items. Same for the change history, which reads
+            <code>HISTORY</code> entries created by the API.
+          </p>
+          <p>
+            <strong>Be honest about files:</strong> "Base64 in a LONGTEXT
+            column was quick and keeps one source of truth. It is not how I
+            would store large files in production."
+          </p>
+          <p>
+            <strong>Transition:</strong> "All of these rules depend on the
+            token and the role in it — let's look at security."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Security" aria-label="Authentication and security">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">11 · Security</p>
+            <h2 class="reveal" style="--d: 1">
+              Stateless by design, authorized at two layers
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Spring Security guards the filter chain; controllers re-check scope
+              against the authenticated user and the company.
+            </p>
+          </div>
+          <div class="sec-grid">
+            <div class="sec-item reveal" style="--d: 3">
+              <span class="tick">✓</span>
+              <div>
+                <strong>JWT HS256, 8-hour expiry</strong>
+                <p>
+                  Claims carry the subject, the role as <code>scope</code>,
+                  issued-at and expiry. No server-side session store.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 4">
+              <span class="tick">✓</span>
+              <div>
+                <strong>BCrypt at rest</strong>
+                <p>
+                  Passwords and recovery words are hashed, never stored in
+                  plain text. Reset compares against the lower-cased word.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 5">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Public endpoint allowlist</strong>
+                <p>
+                  Only <code>/api/login</code>, <code>/api/register</code>,
+                  <code>/api/reset</code> and <code>/error</code> are open;
+                  every other route needs a valid token.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 6">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Admin-only writes</strong>
+                <p>
+                  <code>PUT /api/items/**</code> requires
+                  <code>SCOPE_ADMIN</code> in the filter chain and an admin check
+                  again inside the controller.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 7">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Company segregation</strong>
+                <p>
+                  <code>visible()</code> filters programs, items and entries to
+                  the caller's customer; writes validate program visibility
+                  before saving.
+                </p>
+              </div>
+            </div>
+            <div class="sec-item reveal" style="--d: 8">
+              <span class="tick">✓</span>
+              <div>
+                <strong>Validation and forced defaults</strong>
+                <p>
+                  Allowlisted companies, email and phone regex, password ≥ 6,
+                  non-blank titles, status forced to <code>Open</code> on
+                  create, IDs cleared.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="sec-foot reveal" style="--d: 9">
+            Defense in depth: validate at the edge, hash at rest, sign the token,
+            authorize in the filter, and re-scope every query to the caller's
+            company.
+          </p>
+          <div class="chips reveal" style="--d: 10; margin-top: 14px">
+            <span class="chip">Not shown: CSRF protection — disabled for the stateless API</span>
+            <span class="chip">Not shown: rate limiting or login lockout</span>
+            <span class="chip">Not shown: HTTPS, HSTS, secure headers</span>
+            <span class="chip">Gap: company segregation lives in Java, not the database</span>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">10:00-11:15 · Security</p>
+          <p>
+            <strong>Pick three to explain:</strong> JWT claims, BCrypt, and
+            company segregation. Then mention that admin-only
+            <code>PUT</code> is enforced in both the filter chain and the
+            controller, and that create requests are defaulted server-side
+            (<code>id = null</code>, <code>status = "Open"</code>).
+          </p>
+          <p>
+            <strong>Explain the two layers:</strong> the filter chain answers
+            "are you logged in, and do you have the admin role for this
+            endpoint?" The controller answers "does this row belong to a program
+            this user may see?"
+          </p>
+          <p>
+            <strong>Be honest about gaps:</strong> "CSRF is disabled because
+            the API is stateless and expects a Bearer header, which also
+            reduces CSRF risk — but there is no rate limiting, no account
+            approval, no HTTPS enforcement, and isolation is implemented in
+            Java rather than database row policies."
+          </p>
+          <p>
+            <strong>Transition:</strong> "Those rules protect four tables.
+            Here is how they are organised."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Data model" aria-label="Data model">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">12 · Data model</p>
+            <h2 class="reveal" style="--d: 1">
+              Four tables, related by convention
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Hibernate generates the schema from four entities
+              (<code>ddl-auto=update</code>). Cross-table links are plain IDs
+              and company strings — no foreign keys yet.
+            </p>
+          </div>
+          <div class="erd">
+            <div class="entity reveal" style="--d: 3">
+              <h4>app_user <em>auth</em></h4>
+              <ul>
+                <li><b class="key">username</b> PK</li>
+                <li><b>password</b> BCrypt hash</li>
+                <li><b>role</b> ADMIN / CUSTOMER</li>
+                <li><b>customer</b> company name</li>
+                <li><b>recovery</b> BCrypt hash</li>
+                <li><b>fullName</b> · <b>email</b></li>
+                <li><b>phone</b> · <b>designation</b></li>
+              </ul>
+            </div>
+            <div class="rel reveal" style="--d: 3"><span></span>customer</div>
+            <div class="entity reveal" style="--d: 4">
+              <h4>program <em>portfolio</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b>name</b></li>
+                <li><b>customer</b> company name</li>
+                <li><b>site</b> · <b>owner</b></li>
+                <li><b>stage</b> R&amp;D / NPI / Production</li>
+                <li><b>health</b> Green / Yellow / Red</li>
+                <li><b>progress</b> · <b>planned</b> · <b>actual</b></li>
+              </ul>
+            </div>
+            <div class="rel reveal" style="--d: 4"><span></span>1 ─ *</div>
+            <div class="entity reveal" style="--d: 5">
+              <h4>item <em>records</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK</li>
+                <li><b class="key">programId</b> plain Long</li>
+                <li><b>module</b> QUALITY / SUPPLY / SERVICE / DOCUMENT</li>
+                <li><b>type</b> NCR · PO · RMA · ECO…</li>
+                <li><b>title</b> · <b>status</b></li>
+                <li><b>priority</b> Low / Medium / High</li>
+                <li><b>created</b> date</li>
+              </ul>
+            </div>
+          </div>
+          <div class="erd-foot">
+            <div class="entity reveal" style="--d: 6">
+              <h4>entry <em>history &amp; evidence</em></h4>
+              <ul>
+                <li><b class="key">id</b> PK · <b class="key">programId</b> plain Long</li>
+                <li><b>kind</b> MILESTONE · WORKORDER · DEFECT</li>
+                <li><b>…</b> INVENTORY · CERT · COMMENT · FILE</li>
+                <li><b>…</b> ARTICLE · HISTORY</li>
+                <li><b>title</b> · <b>status</b> · <b>author</b></li>
+                <li><b>detail</b> LONGTEXT (notes, base64 file)</li>
+                <li><b>start</b> · <b>due</b> · <b>qty</b> · <b>target</b></li>
+                <li><b>created</b> timestamp</li>
+              </ul>
+            </div>
+            <div class="note-card reveal" style="--d: 7">
+              <strong>Seeded on first run:</strong> 2 users, 4 programs and 8
+              items. Entries are seeded lazily on the first
+              <code>GET /api/entries</code> — 7 rows per program (28 total).
+            </div>
+            <div class="note-card reveal" style="--d: 8">
+              <strong>No foreign keys yet.</strong>
+              <code>programId</code> is a plain <code>Long</code> and
+              <code>customer</code> is a string match, so integrity and cascade
+              rules are application concerns — real <code>@ManyToOne</code>
+              relations are a next step.
+            </div>
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">11:15-12:00 · Data model</p>
+          <p>
+            <strong>Walk the chain:</strong>
+            <code>app_user → program → item / entry</code>. A user's company
+            string matches a program's customer string; programs own many items
+            and entries by <code>programId</code>.
+          </p>
+          <p>
+            <strong>Highlight the entry table's breadth:</strong> milestones,
+            work orders, defects, inventory, certificates, comments, files,
+            articles and history all share <code>entry</code> with a
+            <code>kind</code>. That is why one controller can serve five Extra
+            pages.
+          </p>
+          <p>
+            <strong>Acknowledge the design trade-off:</strong> "No foreign keys
+            kept the prototype simple while the model changed, but it is the
+            first thing I would fix: orphan rows and cross-company integrity are
+            not enforced by the database."
+          </p>
+          <p>
+            <strong>Transition:</strong> "So how do you run it?"
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Build & run" aria-label="Build and run">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">13 · Build &amp; run</p>
+            <h2 class="reveal" style="--d: 1">Two terminals and a database</h2>
+            <p class="lead reveal" style="--d: 2">
+              Maven runs the API on port 8080; Vite serves the UI on port 5173.
+              <code>application.properties</code> creates the
+              <code>factoryiq</code> database and updates the schema on boot.
+            </p>
+          </div>
+          <div class="pipe">
+            <div class="pipe-node reveal" style="--d: 3">
+              <span class="n">01 · MySQL 8</span><strong>database</strong
+              ><small><code>factoryiq</code> auto-created from the JDBC URL.</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 3">→</span>
+            <div class="pipe-node reveal" style="--d: 4">
+              <span class="n">02 · backend</span><strong>mvn spring-boot:run</strong
+              ><small>Hibernate updates tables; seed users, programs and items.</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 4">→</span>
+            <div class="pipe-node reveal" style="--d: 5">
+              <span class="n">03 · frontend</span><strong>npm install &amp; run dev</strong
+              ><small>Vite serves React at <code>localhost:5173</code>.</small>
+            </div>
+            <span class="flow-arrow reveal" style="--d: 5">→</span>
+            <div class="pipe-node reveal" style="--d: 6">
+              <span class="n">04 · sign in</span><strong>two demo accounts</strong
+              ><small><code>admin / admin123</code> · <code>user / user123</code></small>
+            </div>
+          </div>
+          <pre class="code reveal" style="--d: 7; margin-top: 16px"><span class="c"># terminal 1 — API (PowerShell)</span>
+cd backend
+<span class="l">$env:JWT_SECRET</span>="replace-with-a-long-random-secret"   <span class="c"># optional, 32+ bytes</span>
+<span class="a">mvn spring-boot:run</span>
+
+<span class="c"># terminal 2 — UI</span>
+cd frontend
+npm install
+npm run dev</pre>
+          <div class="tradeoff reveal" style="--d: 8">
+            <span class="tag">Trade-off</span
+            ><span
+              ><code>application.properties</code> hard-codes
+              <code>root / root</code> and <code>ddl-auto=update</code>; the
+              README's <code>DB_PASSWORD</code> variable is not wired into it yet.
+              Without <code>JWT_SECRET</code> (≥ 32 bytes) Spring generates a
+              random signing key on every boot, so each restart forces a fresh
+              sign-in.</span
+            >
+          </div>
+        </div>
+        <div class="notes">
+          <p class="time">12:00-12:45 · Build and run</p>
+          <p>
+            <strong>Walk the four steps:</strong> MySQL is the only prerequisite;
+            start the backend so Hibernate creates and seeds the schema; start
+            Vite for the UI; sign in with either demo account.
+          </p>
+          <p>
+            <strong>Configuration honesty:</strong> the backend reads
+            <code>JWT_SECRET</code> from the environment when present; otherwise
+            it generates a 32-byte random key at startup. That is why tokens
+            stop working after a restart in local development unless the secret
+            is set. The datasource credentials are still hard-coded — next fix.
+          </p>
+          <p>
+            <strong>Requirements:</strong> JDK 17+, Maven, Node 18+, MySQL 8.
+            For deployment, the frontend build uses the GitHub Pages base path.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Not everything worked first time.
+            Here are the lessons."
+          </p>
+        </div>
+      </section>
+      <section
+        class="slide"
+        data-title="Challenges & lessons"
+        aria-label="Challenges and lessons"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">14 · Lessons</p>
+            <h2 class="reveal" style="--d: 1">
+              Four problems that shaped the prototype
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Most were integration bugs between the two runtimes or
+              configuration gaps — each one left a clearer boundary behind.
+            </p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card challenge reveal" style="--d: 3">
               <h3>Maven not recognised</h3>
               <p>
-                Fixed the path and ran commands from the folder holding pom.xml.
+                Symptom: <code>mvn</code> failed because the tool was not on the
+                PATH, or ran from the wrong folder. <span class="k">Fix:</span>
+                configured the path and always run from <code>backend/</code>,
+                beside <code>pom.xml</code>. Lesson: the toolchain setup is part
+                of the build contract.
               </p>
             </div>
-            <div class="card">
+            <div class="card challenge reveal" style="--d: 4">
               <h3>Token header mismatch</h3>
               <p>
-                Moving to JWT meant the front end had to send Authorization:
-                Bearer.
+                Symptom: after moving to JWT, protected calls returned
+                <code>401</code>. <span class="k">Fix:</span> one
+                <code>api()</code> helper attaches
+                <code>Authorization: Bearer &lt;token&gt;</code> on every
+                request. Lesson: stateless auth is a contract on every call, not
+                a one-time login.
               </p>
             </div>
-            <div class="card">
-              <h3>Misleading errors</h3>
+            <div class="card challenge reveal" style="--d: 5">
+              <h3>Misleading validation errors</h3>
               <p>
-                A short contact number produced a message about the password.
+                Symptom: a short contact number produced the same catch-all
+                message as a password problem. <span class="k">Fix:</span> the
+                UI now lists every rule; the better next step is field-level
+                errors from the API. Lesson: error mapping is part of the user
+                experience.
               </p>
             </div>
-            <div class="card">
-              <h3>Vague server error</h3>
+            <div class="card challenge reveal" style="--d: 6">
+              <h3>Ephemeral signing key</h3>
               <p>
-                One message covered every failure, so check the backend
-                directly.
+                Symptom: every backend restart forced all users to sign in
+                again. <span class="k">Cause:</span> with no
+                <code>JWT_SECRET</code>, Spring generated a random key at boot.
+                <span class="k">Fix:</span> set a 32+ byte secret in the
+                environment. Lesson: configuration is part of security.
               </p>
             </div>
           </div>
+          <div class="branch reveal" style="--d: 7">
+            <span class="branch-icon">debug habit</span>
+            <p>
+              <strong>Test the API before blaming the UI.</strong> For each
+              problem, the fastest path was one direct <code>curl</code> or REST
+              call to see whether the failure lived in the token, the
+              controller, or the browser state.
+            </p>
+          </div>
         </div>
-        <aside>Tell one as symptom, cause, fix and lesson.</aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">11 · Demo</p>
-          <h2>Three minutes, two roles</h2>
-          <p class="lead">
-            Start MySQL, the backend and the front end beforehand.
+        <div class="notes">
+          <p class="time">12:45-13:30 · Lessons</p>
+          <p>
+            <strong>Tell one or two stories</strong> in symptom → diagnosis →
+            fix → lesson format. The token header mismatch is the clearest
+            full-stack story; the ephemeral signing key is the strongest
+            security/config story.
           </p>
-          <div class="g g2">
-            <div class="card">
-              <h3>As a client</h3>
-              <p>
-                Register, sign in, view the dashboard, raise a quality issue and
-                open your profile.
-              </p>
+          <p>
+            <strong>On errors:</strong> "The frontend maps 400, 401, 403 and 409
+            to friendly messages, but a 400 is still one generic checklist.
+            Returning field-level errors from Spring would be better."
+          </p>
+          <p>
+            <strong>Don't rush this slide</strong> — evaluators often care more
+            about how you debug than about the feature list.
+          </p>
+          <p>
+            <strong>Transition:</strong> "Let me show the result rather than
+            tell you."
+          </p>
+        </div>
+      </section>
+
+      <section class="slide" data-title="Live demo" aria-label="Live demo plan">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">15 · Demo</p>
+            <h2 class="reveal" style="--d: 1">
+              Three minutes, two roles, one program
+            </h2>
+            <p class="lead reveal" style="--d: 2">
+              Follow a quality issue from a client raising it to the admin
+              resolving it, with the change history as the receipt.
+            </p>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-panel reveal" style="--d: 3">
+              <h3>As the client — user / user123</h3>
+              <ol class="demo-list">
+                <li>
+                  Sign in. The header shows <strong>Acme Aerospace</strong>; the
+                  Programs page lists only 2 of the 4 programs.
+                </li>
+                <li>
+                  Open the Dashboard and the <strong>Sensor Hub Gen 2</strong>
+                  (Yellow) drawer to show stage and output.
+                </li>
+                <li>
+                  Go to <strong>QUALITY</strong>, add "AOI false call" (High),
+                  then click Export CSV to show the filtered row.
+                </li>
+                <li>
+                  Open <strong>HUB</strong> to post a comment and show the file
+                  upload rule (under 700 KB).
+                </li>
+              </ol>
             </div>
-            <div class="card">
-              <h3>As admin</h3>
-              <p>
-                Sign in, find the new issue, change its status and show the
-                change history.
-              </p>
+            <div class="demo-panel reveal" style="--d: 4">
+              <h3>As the admin — admin / admin123</h3>
+              <ol class="demo-list">
+                <li>
+                  Sign out, then sign in as admin. All 4 programs are visible,
+                  including <strong>EV Battery Monitor</strong> (Red).
+                </li>
+                <li>
+                  In <strong>QUALITY</strong>, change "AOI false call" from Open
+                  to In progress using the inline status dropdown.
+                </li>
+                <li>
+                  Open <strong>ACTIVITY</strong>: the change history reads
+                  "AOI false call: Open to In progress".
+                </li>
+                <li>
+                  Show <strong>SCHEDULE / STOCK</strong> warnings, then click
+                  Download evidence pack.
+                </li>
+              </ol>
             </div>
           </div>
+          <div class="fallback reveal" style="--d: 5">
+            <b>Before the demo:</b> start MySQL, the Spring Boot API and Vite;
+            sign in once with each role and test the flow. Keep a backup screen
+            recording. If the live demo breaks, switch to the code walkthrough —
+            never debug live.
+          </div>
         </div>
-        <aside>
-          Register a client under Acme Aerospace. Demo admin: admin / admin123.
-          Test the flow once before presenting.
-        </aside>
+        <div class="notes">
+          <p class="time">13:30-15:30 · Demo</p>
+          <p>
+            <strong>Preparation before the talk:</strong> MySQL running, backend
+            on 8080, frontend on 5173, and a second tab or incognito window for
+            the second role. Do one dry run of the whole flow.
+          </p>
+          <p>
+            <strong>Narrate the access control:</strong> "As user I only see
+            Acme Aerospace's two programs; as admin I see all four." That single
+            contrast is the clearest proof of the role model.
+          </p>
+          <p>
+            <strong>Keep it snappy:</strong> type short titles, not paragraphs.
+            If something fails, say "I'll show the same flow in the code" and
+            move on.
+          </p>
+          <p>
+            <strong>Transition:</strong> "That is the prototype. Here is what I
+            would build next."
+          </p>
+        </div>
       </section>
-      <section>
-        <div>
-          <p class="tag">12 · Next steps</p>
-          <h2>What I would build next</h2>
-          <p class="lead">Gaps to close before real use.</p>
-          <div class="g g3">
-            <div class="card">
-              <h3>Account approval</h3>
-              <p>Stop anyone joining any company.</p>
+
+      <section
+        class="slide"
+        data-title="Next steps"
+        aria-label="Next steps and questions"
+      >
+        <div class="slide-inner">
+          <div class="slide-head">
+            <p class="eyebrow reveal" style="--d: 0">16 · Next steps</p>
+            <h2 class="reveal" style="--d: 1">What I would build next</h2>
+            <p class="lead reveal" style="--d: 2">
+              The core workflow works end to end. These are the gaps between a
+              good prototype and a product I would hand to a real client.
+            </p>
+          </div>
+          <div class="roadmap">
+            <div class="card reveal" style="--d: 3">
+              <h3>Approval workflow</h3>
+              <p>
+                New users currently pick any company; add admin approval and an
+                invite flow.
+              </p>
             </div>
-            <div class="card">
+            <div class="card reveal" style="--d: 4">
+              <h3>Real relations</h3>
+              <p>
+                Replace plain <code>programId</code> and company strings with
+                <code>@ManyToOne</code> keys and database constraints.
+              </p>
+            </div>
+            <div class="card reveal" style="--d: 5">
               <h3>Automated tests</h3>
-              <p>Cover the access rules.</p>
+              <p>
+                Cover company isolation, admin-only writes and entry validation
+                before changing anything.
+              </p>
             </div>
-            <div class="card">
-              <h3>Integrations</h3>
-              <p>Connect ERP and factory systems.</p>
+            <div class="card reveal" style="--d: 6">
+              <h3>Object storage</h3>
+              <p>
+                Move base64 files out of the LONGTEXT column into blob storage
+                with signed download links.
+              </p>
             </div>
-            <div class="card">
-              <h3>Full workflows</h3>
-              <p>NCR/CAPA, repair and warranty steps.</p>
+            <div class="card reveal" style="--d: 7">
+              <h3>Real-time &amp; routing</h3>
+              <p>
+                Swap 8-second polling for SSE or WebSockets and add a router so
+                pages are linkable and survive refresh.
+              </p>
             </div>
-            <div class="card">
-              <h3>Better storage</h3>
-              <p>Move uploads out of the database.</p>
-            </div>
-            <div class="card">
-              <h3>Deployment</h3>
-              <p>Docker, HTTPS and environment secrets.</p>
+            <div class="card reveal" style="--d: 8">
+              <h3>Integrations &amp; deploy</h3>
+              <p>
+                Connect ERP or MES systems, wire secrets from env, add Docker,
+                HTTPS and CI/CD.
+              </p>
             </div>
           </div>
+          <div class="closing reveal" style="--d: 9">
+            <p>
+              <strong>One portal, two roles, eleven pages.</strong> FactoryIQ
+              taught me that the hard part of full-stack is not drawing the
+              screen — it is enforcing who sees what, on every request and in
+              every query.
+            </p>
+            <span class="thanks">Thank you. Questions?</span>
+          </div>
         </div>
-        <aside>
-          3D viewers, control charts and predictive insights are also not built.
-        </aside>
-      </section>
-      <section>
-        <div>
-          <p class="tag">13 · Close</p>
-          <h2>Thank you. Questions?</h2>
-          <p class="lead">
-            A working prototype that brings program visibility into one place.
+        <div class="notes">
+          <p class="time">15:30-16:30 · Close and Q&amp;A</p>
+          <p>
+            <strong>Close on the learning outcome:</strong> "FactoryIQ is a
+            working prototype that proves one workflow: from R&amp;D to
+            after-sales visibility, with company segregation. The prototype is
+            honest about what it is: AI-assisted, sample data, and clear next
+            steps." Then invite questions and stop talking.
           </p>
-          <div class="g g3">
-            <div class="card">
-              <h3>Why JWT?</h3>
-              <p>The server keeps no session list.</p>
-            </div>
-            <div class="card">
-              <h3>Sign out on restart?</h3>
-              <p>Without JWT_SECRET, a new key is generated.</p>
-            </div>
-            <div class="card">
-              <h3>Production ready?</h3>
-              <p>No. It is a prototype with sample data.</p>
-            </div>
-          </div>
+          <p><strong>Likely questions:</strong></p>
+          <ul>
+            <li>
+              <strong>Why JWT instead of server sessions?</strong> The API is
+              stateless; the token carries subject, role and company and expires
+              after 8 hours. Spring Security's resource server validates it.
+            </li>
+            <li>
+              <strong>What happens to logins on restart?</strong> If
+              <code>JWT_SECRET</code> is unset, a random 32-byte key is created
+              at boot, so old tokens fail and users must sign in again.
+            </li>
+            <li>
+              <strong>How is one client kept from seeing another's data?</strong>
+              <code>visible()</code> filters programs by the caller's company,
+              then items and entries by visible program IDs; create endpoints
+              re-check program visibility. It is in Java, not in the database —
+              a known gap.
+            </li>
+            <li>
+              <strong>Is it production ready?</strong> No: sample data, no
+              automated tests, no foreign keys, open registration, base64 files
+              in MySQL, polling instead of push, and hard-coded datasource
+              credentials.
+            </li>
+            <li>
+              <strong>Where do uploaded files go?</strong> They are read as data
+              URLs (limit 700 KB) and stored in <code>entry.detail</code>
+              (LONGTEXT); the HUB renders them as download links.
+            </li>
+            <li>
+              <strong>Why no React Router?</strong> Eleven pages are switched by
+              one state variable — enough for a prototype, but URLs are not
+              shareable across pages; routing is on the roadmap.
+            </li>
+            <li>
+              <strong>What was AI's role?</strong> The prototype was built with
+              AI assistance; I reviewed, debugged and tested the flows and can
+              explain every layer shown here.
+            </li>
+          </ul>
         </div>
-        <aside>Answer briefly, then stop.</aside>
       </section>
     </main>
-    <div id="notes"></div>
-    <footer>
-      <span id="count"></span><button id="prev">← Prev</button
-      ><button id="next">Next →</button><button id="nb">Notes (N)</button
-      ><button id="fb">Full (F)</button>
+
+    <footer class="chrome-bottom">
+      <span class="nav-hint"
+        >← → navigate · N speaker notes · F fullscreen</span
+      >
+      <div class="controls">
+        <span class="counter" id="counter">01 / 16</span>
+        <button
+          class="ctrl"
+          id="prev"
+          type="button"
+          aria-label="Previous slide"
+        >
+          ← Prev
+        </button>
+        <button class="ctrl" id="next" type="button" aria-label="Next slide">
+          Next →
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-notes"
+          type="button"
+          aria-pressed="false"
+        >
+          Notes <kbd>N</kbd>
+        </button>
+        <button
+          class="ctrl"
+          id="toggle-full"
+          type="button"
+          aria-label="Toggle fullscreen"
+        >
+          Full <kbd>F</kbd>
+        </button>
+      </div>
     </footer>
+
+    <aside id="notes-panel" aria-label="Speaker notes">
+      <div class="notes-head">
+        <strong>Speaker notes</strong
+        ><button class="notes-close" id="notes-close" type="button">
+          Close
+        </button>
+      </div>
+      <div id="notes-content"></div>
+    </aside>
+
     <script>
-      const s = [...document.querySelectorAll("section")],
-        $ = (id) => document.getElementById(id);
-      let i = 0;
-      function go(n) {
-        i = Math.max(0, Math.min(s.length - 1, n));
-        s.forEach((x, k) => x.classList.toggle("on", k === i));
-        $("count").textContent = i + 1 + " / " + s.length;
-        $("bar").style.width = ((i + 1) / s.length) * 100 + "%";
-        $("notes").textContent = s[i].querySelector("aside").textContent;
-      }
-      const notes = () => $("notes").classList.toggle("on"),
-        full = () =>
-          document.fullscreenElement
-            ? document.exitFullscreen()
-            : document.documentElement.requestFullscreen();
-      $("prev").onclick = () => go(i - 1);
-      $("next").onclick = () => go(i + 1);
-      $("nb").onclick = notes;
-      $("fb").onclick = full;
-      addEventListener("keydown", (e) => {
-        const k = e.key;
-        if (["ArrowRight", "PageDown", " "].includes(k)) {
-          e.preventDefault();
-          go(i + 1);
-        } else if (["ArrowLeft", "PageUp"].includes(k)) go(i - 1);
-        else if (k === "n" || k === "N") notes();
-        else if (k === "f" || k === "F") full();
-      });
-      go(0);
+      (function () {
+        var slides = Array.prototype.slice.call(
+          document.querySelectorAll(".slide"),
+        );
+        var total = slides.length;
+        var current = 0;
+        var notesOpen = false;
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var progress = document.getElementById("progress");
+        var counter = document.getElementById("counter");
+        var chromeTitle = document.getElementById("chrome-title");
+        var notesPanel = document.getElementById("notes-panel");
+        var notesContent = document.getElementById("notes-content");
+        var notesBtn = document.getElementById("toggle-notes");
+
+        slides.forEach(function (slide, i) {
+          if (i !== 0) {
+            slide.inert = true;
+            slide.setAttribute("aria-hidden", "true");
+          }
+        });
+
+        function animateCounts(slide) {
+          if (reduce) return;
+          var counters = slide.querySelectorAll("[data-count]");
+          Array.prototype.forEach.call(counters, function (el) {
+            if (el._raf) cancelAnimationFrame(el._raf);
+            var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+            var start = performance.now();
+            function step(now) {
+              var p = Math.min(1, (now - start) / 900);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) el._raf = requestAnimationFrame(step);
+            }
+            el._raf = requestAnimationFrame(step);
+          });
+        }
+
+        function updateNotes() {
+          var note = slides[current].querySelector(".notes");
+          notesContent.innerHTML = note
+            ? note.innerHTML
+            : "<p>No notes for this slide.</p>";
+          notesContent.scrollTop = 0;
+        }
+
+        function syncChrome() {
+          counter.textContent =
+            String(current + 1).padStart(2, "0") +
+            " / " +
+            String(total).padStart(2, "0");
+          progress.style.width = ((current + 1) / total) * 100 + "%";
+          chromeTitle.textContent =
+            slides[current].getAttribute("data-title") || "";
+          updateNotes();
+        }
+
+        function goTo(n, initial) {
+          n = Math.max(0, Math.min(total - 1, n));
+          if (n === current && !initial) return;
+          var dir = n > current ? 1 : -1;
+          var old = slides[current];
+          var next = slides[n];
+
+          if (old && old !== next) {
+            old.style.setProperty("--enter-x", dir > 0 ? "-5%" : "5%");
+            old.classList.remove("is-active");
+            old.setAttribute("aria-hidden", "true");
+            old.inert = true;
+          }
+
+          current = n;
+          next.style.setProperty("--enter-x", dir > 0 ? "5%" : "-5%");
+          void next.offsetWidth;
+          next.classList.add("is-active");
+          next.removeAttribute("aria-hidden");
+          next.inert = false;
+
+          var inner = next.querySelector(".slide-inner");
+          if (inner) inner.scrollTop = 0;
+
+          syncChrome();
+          animateCounts(next);
+
+          try {
+            history.replaceState(null, "", "#slide-" + (n + 1));
+          } catch (err) {}
+        }
+
+        function toggleNotes(force) {
+          notesOpen = typeof force === "boolean" ? force : !notesOpen;
+          notesPanel.classList.toggle("open", notesOpen);
+          notesBtn.setAttribute("aria-pressed", String(notesOpen));
+          if (notesOpen) updateNotes();
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement
+                .requestFullscreen()
+                .catch(function () {});
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+
+        document.getElementById("prev").addEventListener("click", function () {
+          goTo(current - 1);
+        });
+        document.getElementById("next").addEventListener("click", function () {
+          goTo(current + 1);
+        });
+        notesBtn.addEventListener("click", function () {
+          toggleNotes();
+        });
+        document
+          .getElementById("notes-close")
+          .addEventListener("click", function () {
+            toggleNotes(false);
+          });
+        document
+          .getElementById("toggle-full")
+          .addEventListener("click", toggleFullscreen);
+
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.target instanceof Element &&
+            e.target.closest("input, textarea, select")
+          )
+            return;
+          switch (e.key) {
+            case "ArrowRight":
+            case "PageDown":
+            case " ":
+              e.preventDefault();
+              goTo(current + 1);
+              break;
+            case "ArrowLeft":
+            case "PageUp":
+              e.preventDefault();
+              goTo(current - 1);
+              break;
+            case "Home":
+              e.preventDefault();
+              goTo(0);
+              break;
+            case "End":
+              e.preventDefault();
+              goTo(total - 1);
+              break;
+            case "n":
+            case "N":
+              toggleNotes();
+              break;
+            case "f":
+            case "F":
+              toggleFullscreen();
+              break;
+            case "Escape":
+              if (notesOpen) toggleNotes(false);
+              break;
+          }
+        });
+
+        var startX = null;
+        var startY = null;
+        var deck = document.getElementById("deck");
+
+        deck.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse") return;
+          startX = e.clientX;
+          startY = e.clientY;
+        });
+
+        deck.addEventListener("pointerup", function (e) {
+          if (startX === null) return;
+          var dx = e.clientX - startX;
+          var dy = e.clientY - startY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            goTo(current + (dx < 0 ? 1 : -1));
+          }
+          startX = null;
+        });
+
+        var match = location.hash.match(/slide-(\d+)/);
+        var start = match
+          ? Math.max(0, Math.min(total - 1, parseInt(match[1], 10) - 1))
+          : 0;
+        if (start === 0) {
+          syncChrome();
+          animateCounts(slides[0]);
+        } else {
+          goTo(start, true);
+        }
+      })();
     </script>
   </body>
 </html>
