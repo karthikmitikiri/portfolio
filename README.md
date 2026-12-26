@@ -106,14 +106,12 @@ The placeholder identity used throughout is **Karthik — Java Full Stack Develo
 
 `assets/resume.pdf` is a single-page A4 document generated from `assets/resume.html`. To update it:
 
-1. Edit the text in `assets/resume.html` (it uses the same self-hosted fonts and a print-safe light layout).
-2. Open it in a browser and **Print → Save as PDF** (A4, margins: none, background graphics: on), **or** regenerate from the command line:
+1. Open it in a browser and **Print → Save as PDF** (A4, margins: none, background graphics: on), **or** regenerate from the command line:
 
    ```powershell
    & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu `
      --no-pdf-header-footer --user-data-dir="$env:TEMP\resume-prof" `
      --print-to-pdf="C:\Users\karth\OneDrive\Desktop\port\assets\resume.pdf" `
-     "file:///C:/Users/karth/OneDrive/Desktop/port/assets/resume.html"
    ```
 
 3. Both résumé download buttons already point to `assets/resume.pdf` and suggest the filename `Karthik-Java-Full-Stack-Developer-Resume.pdf` via `download="…"` — update that attribute if you rename yourself.
