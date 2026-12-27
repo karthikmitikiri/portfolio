@@ -3,7 +3,7 @@
 A single-page, dark-teal portfolio for a Java Full Stack Developer. Built with hand-written HTML, CSS and vanilla JavaScript — **no framework, no build step, no external requests**. Fonts, icons, project illustrations, the hero character and the résumé PDF all live in this folder, so the site works offline as well as on any static host.
 
 ![Accent](https://img.shields.io/badge/accent-%2335C6AE-35C6AE) ![No dependencies](https://img.shields.io/badge/dependencies-0-35C6AE)
-
+ 
 ---
 
 ## Quick start
